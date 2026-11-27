@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TeleStore — Accessories</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc><template data-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+*{box-sizing:border-box}
+a{color:#89cff0;text-decoration:none}a:hover{color:#b5e2f7;text-decoration:underline}
+.page{min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#e6ebf1;background:url(assets/4507224203605b741344311305d3d040.jpg) center center/cover no-repeat fixed,#0f1626}
+.wrap{width:980px;max-width:calc(100% - 48px);margin:0 auto}
+.nav-wrap{border-bottom:1px solid rgba(160,180,205,.22);background:rgba(12,18,31,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.nav{height:52px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:8px;font-size:17px;font-weight:600;color:#eef1f5}
+.logo:hover{color:#ffffff;text-decoration:none}
+.menu{display:flex;align-items:center;gap:26px}
+.menu a{font-size:13px;color:#d9e0e8}
+.menu a:hover{color:#ffffff;text-decoration:none}
+.menu a.active{color:#89cff0}
+.promo{padding:14px 0;text-align:center;font-size:14px;color:#c9d3df;border-bottom:1px solid rgba(160,180,205,.12)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 20px;border-radius:999px;background:#89cff0;color:#0f2a44;font-size:15px;font-weight:500;border:0;cursor:pointer;font-family:inherit}
+.pill:hover{background:#a3dbf5;color:#0f2a44;text-decoration:none}
+.pill-ghost{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 20px;border-radius:999px;background:transparent;color:#89cff0;font-size:15px;font-weight:500;border:1px solid #89cff0;cursor:pointer;font-family:inherit}
+.pill-ghost:hover{background:rgba(137,207,240,.12);color:#b5e2f7;text-decoration:none}
+.more{font-size:15px;color:#89cff0}
+.h-sec{margin:0;font-size:40px;line-height:1.1;font-weight:600;letter-spacing:-.6px;color:#f2f5f8}
+.h-sec span{color:#9aa8ba}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12)}
+.seg button{min-height:36px;padding:0 18px;border-radius:999px;border:0;font-family:inherit;font-size:14px;cursor:pointer}
+.ctrl{width:44px;height:44px;border-radius:50%;border:0;display:inline-flex;align-items:center;justify-content:center;background:rgba(255,255,255,.12);color:#e6ebf1;cursor:pointer}
+.ctrl:hover{background:rgba(255,255,255,.2)}
+.dots{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border-radius:999px;background:rgba(255,255,255,.12)}
+.big-back{position:absolute;border-radius:44px;box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 30px 60px rgba(0,0,0,.45)}
+.big-cams{position:absolute;top:22px;left:20px;width:118px;height:118px;border-radius:30px;background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 2px rgba(255,255,255,.4)}
+.lens{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 38%,#56708f 0%,#121a28 48%,#05080e 72%);box-shadow:0 0 0 4px rgba(20,28,42,.55),0 0 0 5px rgba(255,255,255,.25)}
+.big-front{position:absolute;border-radius:46px;background:#0b1019;padding:9px;box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,255,255,.12)}
+.big-screen{display:block;width:100%;height:100%;border-radius:38px}
+.island{position:absolute;top:20px;left:50%;transform:translateX(-50%);width:76px;height:22px;border-radius:12px;background:#05080e}
+.track-view{overflow:hidden;margin-right:min(0px, calc((980px - 100vw) / 2))}
+.track{display:flex;gap:20px;transition:transform .45s ease}
+.lcard{flex:none;width:372px;display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:0 0 28px}
+.lcard-img{display:block;position:relative;width:372px;height:420px;border-radius:18px;overflow:hidden}
+.swatches{display:flex;gap:8px;margin-top:10px}
+.swatches span{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.badge{font-size:12px;font-weight:600;color:#f0a35e}
+.lname{margin:0;font-size:26px;font-weight:600;color:#f2f5f8}
+.ltag{margin:0;font-size:17px;line-height:1.4;color:#e6ebf1;min-height:48px}
+.lprice{margin:0;font-size:14px;color:#c9d3df}
+.icard{flex:none;width:480px;height:500px;border-radius:18px;padding:32px;display:flex;flex-direction:column;gap:12px;background:#fbfcfd;color:#1b2430;box-shadow:0 14px 34px rgba(0,0,0,.4);overflow:hidden;position:relative}
+.icard .kicker{margin:0;font-size:13px;font-weight:600;color:#5a6b7d}
+.icard h3{margin:0;font-size:28px;line-height:1.15;font-weight:600;letter-spacing:-.3px}
+.icard p{margin:0;font-size:16px;line-height:1.5;color:#3d4b5b}
+.bento{display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-auto-rows:minmax(250px,auto);gap:20px}
+.why{position:relative;display:flex;flex-direction:column;gap:10px;padding:28px;border-radius:18px;background:rgba(14,22,38,.78);border:1px solid rgba(137,207,240,.22);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 14px 34px rgba(0,0,0,.35);transition:transform .2s ease,border-color .2s ease}
+.why:hover{transform:translateY(-3px);border-color:rgba(137,207,240,.5)}
+.why-main{grid-row:span 2;background:linear-gradient(160deg,rgba(29,51,82,.92),rgba(14,22,38,.86));gap:12px}
+.why-icon{width:44px;height:44px;border-radius:50%;background:#89cff0;display:flex;align-items:center;justify-content:center;margin-bottom:6px}
+.why-kicker{margin:0;font-size:13px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#89cff0}
+.why-text{margin:0;font-size:15px;line-height:1.55;color:#c9d3df}
+.chat{display:flex;flex-direction:column;gap:8px;margin:14px 0 18px;padding:16px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+.bubble{max-width:82%;padding:9px 13px;border-radius:14px;font-size:14px;line-height:1.4}
+.bubble.me{align-self:flex-end;background:#89cff0;color:#0f2a44;border-bottom-right-radius:4px}
+.bubble.them{align-self:flex-start;background:#f2f5f8;color:#1b2430;border-bottom-left-radius:4px}
+@media (max-width:860px){.bento{grid-template-columns:1fr}.why-main{grid-row:auto}}
+.arch{flex:1 1 440px;min-height:600px;padding:64px 48px 48px;border-radius:260px 260px 28px 28px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;box-shadow:0 20px 44px rgba(0,0,0,.4);transition:transform .25s ease}
+.arch:hover{transform:translateY(-4px)}
+.arch-blue{background:radial-gradient(circle at 50% 18%,#e6f6fd 0%,#b5e2f7 40%,#89cff0 100%);color:#0f2a44}
+.arch-sakura{background:radial-gradient(circle at 50% 18%,#fff1f5 0%,#f8d3df 45%,#eeb3c6 100%);color:#2d1622}
+.orbit{position:relative;width:250px;height:200px;margin-bottom:22px}
+.orb{position:absolute;width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.78);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(15,42,68,.15),inset 0 0 0 1px rgba(255,255,255,.9)}
+.orb-sm{width:84px;height:84px}
+.arch-kicker{margin:0;font-size:13px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#1d5a80}
+.arch-title{margin:0;font-size:32px;line-height:1.1;font-weight:600;letter-spacing:-.4px;color:#0f2a44}
+.arch-text{margin:0;font-size:16px;line-height:1.55;color:#24405a;max-width:340px}
+.arch-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;margin-top:auto;border-radius:999px;background:#0f2a44;color:#ffffff;font-size:15px;font-weight:500}
+.arch-btn:hover{color:#ffffff;text-decoration:none;filter:brightness(1.2)}
+.glass-sec{position:relative;width:1080px;max-width:calc(100% - 32px);margin:0 auto 28px;border-radius:28px;border:1px solid rgba(255,255,255,.07);backdrop-filter:blur(10px) saturate(110%);-webkit-backdrop-filter:blur(10px) saturate(110%);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 20px 50px rgba(0,0,0,.18);overflow:hidden}
+.glass-sec .wrap{width:auto;max-width:none}
+.glass-sec .track-view{margin-right:-50px}
+.g-sky{background:linear-gradient(160deg,rgba(137,207,240,.09),rgba(137,207,240,.03))}
+.g-lilac{background:linear-gradient(160deg,rgba(176,156,230,.08),rgba(176,156,230,.03))}
+.g-teal{background:linear-gradient(160deg,rgba(110,205,190,.07),rgba(110,205,190,.025))}
+.g-indigo{background:linear-gradient(160deg,rgba(120,140,230,.08),rgba(120,140,230,.03))}
+.g-rose{background:linear-gradient(160deg,rgba(238,170,195,.07),rgba(238,170,195,.025))}
+.g-mint{background:linear-gradient(160deg,rgba(160,225,170,.06),rgba(160,225,170,.02))}
+.solid-sec{position:relative;width:100%;margin:0 0 28px;overflow:hidden}
+.solid-sec .wrap{width:auto;max-width:none}
+.solid-sec .track-view{margin-right:0}
+.s-sky{background:#17293b}
+.s-teal{background:#142b2e}
+.s-rose{background:#2a1f2c}
+.ecard{flex:1 1 470px;min-height:560px;border-radius:18px;padding:40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;background:#fbfcfd;color:#1b2430;box-shadow:0 14px 34px rgba(0,0,0,.4)}
+.acc-item{border-top:1px solid rgba(160,180,205,.22)}
+.acc-btn{display:flex;justify-content:space-between;align-items:center;width:100%;min-height:64px;padding:0;background:transparent;border:0;color:#f2f5f8;font-family:inherit;font-size:20px;font-weight:600;cursor:pointer;text-align:left}
+.footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:22px 0 30px;border-top:1px solid rgba(160,180,205,.22);font-size:13px;color:#a9b5c4}
+.footer a{color:#dde3ea}
+
+/* ===== TeleStore shared light theme (matches Home) ===== */
+.page{background:#f2f6fa !important;color:#0f1b2d;font-family:Inter,system-ui,sans-serif}
+.ts-wrap{width:1240px;max-width:calc(100% - 48px);margin:0 auto}
+.ts-ticker{height:32px;background:#0d1117;color:#e6ebf1;overflow:hidden;display:flex;align-items:center}
+.ts-track{display:flex;flex:none;gap:36px;padding-right:36px;white-space:nowrap;animation:ts-slide 40s linear infinite}
+.ts-tick{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;color:#e6ebf1}
+.ts-dot{width:6px;height:6px;border-radius:50%;background:#34c46b}
+.ts-nav-wrap{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e4e9ef}
+.ts-nav{height:64px;display:flex;align-items:center;gap:28px}
+.ts-logo{display:flex;align-items:center;gap:10px;color:#0f1b2d;flex:none;text-decoration:none}
+.ts-logo:hover{color:#0f1b2d;text-decoration:none}
+.ts-logo-name{display:block;font-size:18px;font-weight:700;line-height:1.1;letter-spacing:-.2px}
+.ts-logo-tag{display:block;font-size:11px;font-weight:500;color:#2a6f9e}
+.ts-menu{display:flex;align-items:center;gap:24px}
+.ts-menu a{font-size:14px;font-weight:500;color:#1f2a37;text-decoration:none}
+.ts-menu a:hover{color:#1d6590;text-decoration:none}
+.ts-menu a.ts-active{color:#1d6590;font-weight:700}
+.ts-right{margin-left:auto;display:flex;align-items:center;gap:12px}
+.ts-search{display:flex;align-items:center;gap:8px;width:300px;height:40px;padding:0 14px;border-radius:12px;border:1px solid #dde4ec;background:#ffffff;color:#5a6b7d}
+.ts-search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font-family:inherit;font-size:14px;color:#0f1b2d}
+.ts-search input::placeholder{color:#6b7a8c}
+.ts-icon{position:relative;width:44px;height:44px;border-radius:12px;border:1px solid #dde4ec;background:#ffffff;color:#1f2a37;display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+.ts-icon:hover{background:#f3f7fb;color:#0f1b2d;text-decoration:none}
+.ts-badge{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:#0f1b2d;color:#ffffff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ts-wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:12px;background:#178a47;color:#ffffff;font-size:14px;font-weight:600;white-space:nowrap;text-decoration:none;transition:background .2s ease,transform .2s ease}
+.ts-wa:hover{background:#127a3e;color:#ffffff;text-decoration:none;transform:translateY(-1px)}
+.ts-foot{margin-top:88px;background:#0d1117;color:#c9d3df;font-family:Inter,system-ui,sans-serif}
+.ts-foot-in{max-width:1240px;margin:0 auto;padding:48px 24px 28px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:32px}
+.ts-foot .ts-logo,.ts-foot .ts-logo:hover{color:#ffffff}
+.ts-foot .ts-logo-tag{color:#89cff0}
+.ts-foot-text{margin:14px 0 0;max-width:300px;font-size:14px;line-height:1.55;color:#9aa8ba}
+.ts-foot-col{display:flex;flex-direction:column;gap:10px;font-size:14px;color:#c9d3df}
+.ts-foot-col a{color:#c9d3df;text-decoration:none}
+.ts-foot-col a:hover{color:#89cff0;text-decoration:none}
+.ts-foot-head{margin:0 0 4px;font-size:13px;font-weight:600;color:#ffffff}
+.ts-foot-bottom{max-width:1240px;margin:0 auto;padding:16px 24px 26px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid rgba(160,180,205,.14);font-size:13px;color:#8794a6}
+.ts-foot-bottom a{color:#9aa8ba;text-decoration:none}
+.ts-chat{position:fixed;right:24px;bottom:24px;z-index:40;display:flex;align-items:center;gap:10px}
+.ts-bubble{padding:9px 14px;border-radius:12px;background:#ffffff;box-shadow:0 8px 24px rgba(15,40,80,.15);font-size:13px;font-weight:600;color:#0f1b2d}
+.ts-fab{width:56px;height:56px;border-radius:50%;background:#178a47;color:#ffffff;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(23,138,71,.4);transition:transform .2s ease}
+.ts-fab:hover{color:#ffffff;transform:scale(1.06)}
+@keyframes ts-slide{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){.ts-track{animation:none}}
+@media (max-width:1100px){.ts-search{display:none}}
+@media (max-width:760px){.ts-menu{display:none}.ts-wa .ts-wa-label{display:none}.ts-foot-in{grid-template-columns:1fr 1fr}.ts-bubble{display:none}}
+
+/* ===== light theme: brand pages ===== */
+a{color:#1d6590}a:hover{color:#155074}
+.pill{background:#0f1b2d;color:#ffffff;border-radius:12px;font-weight:600}
+.pill:hover{background:#1d2b40;color:#ffffff}
+.pill-ghost{background:#ffffff;color:#0f1b2d;border:1.5px solid #cfd8e2;border-radius:12px;font-weight:600}
+.pill-ghost:hover{background:#f3f7fb;color:#0f1b2d}
+.more{color:#1d6590;font-weight:600}
+.h-sec{color:#0f1b2d;font-weight:800;letter-spacing:-1.2px}
+.h-sec span{color:#5a6b7d}
+.seg{background:#ffffff;border:1px solid #dde4ec}
+.ctrl{background:#ffffff;border:1px solid #dde4ec;color:#0f1b2d}
+.ctrl:hover{background:#f3f7fb}
+.dots{background:#ffffff;border:1px solid #dde4ec}
+.big-back{box-shadow:inset 0 0 0 3px rgba(255,255,255,.35),0 30px 60px rgba(15,40,80,.25)}
+.big-front{box-shadow:0 30px 60px rgba(15,40,80,.3),inset 0 0 0 2px rgba(255,255,255,.12)}
+.lcard-img{border:1px solid #e3e8ee}
+.swatches span{box-shadow:inset 0 0 0 1px rgba(15,27,45,.2)}
+.badge{color:#b4621a}
+.lname{color:#0f1b2d}
+.ltag{color:#3a4656}
+.lprice{color:#5a6b7d}
+.icard{background:#ffffff;border:1px solid #e3e8ee;box-shadow:0 10px 30px rgba(15,40,80,.08)}
+.why{background:#ffffff;border:1px solid #e3e8ee;box-shadow:0 8px 24px rgba(15,40,80,.06);backdrop-filter:none;-webkit-backdrop-filter:none}
+.why:hover{border-color:#b9d4ea}
+.why-main{background:linear-gradient(160deg,#e6f1fb,#ffffff)}
+.why-kicker{color:#155074}
+.why-text{color:#3d4b5b}
+.chat{background:#f2f6fa;border:1px solid #e3e8ee}
+.bubble.me{background:#178a47;color:#ffffff}
+.bubble.them{background:#ffffff;color:#0f1b2d;box-shadow:0 1px 2px rgba(15,27,45,.08)}
+.arch{box-shadow:0 20px 44px rgba(15,40,80,.12)}
+.glass-sec{width:1240px;max-width:calc(100% - 48px);background:#ffffff !important;border:1px solid #e3e8ee;box-shadow:0 10px 30px rgba(15,40,80,.06);backdrop-filter:none;-webkit-backdrop-filter:none}
+.solid-sec{width:1240px;max-width:calc(100% - 48px);margin:24px auto 28px;border-radius:32px;border:1px solid #e3e8ee}
+.s-sky{background:radial-gradient(ellipse 40% 22% at 72% 12%,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 70%),radial-gradient(ellipse 35% 18% at 20% 92%,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#9fcdf3 0%,#c2e0f8 55%,#e4f1fc 100%);border:0}
+.s-teal{background:#ffffff}
+.s-rose{background:#ffffff}
+.ecard{background:#ffffff;border:1px solid #e3e8ee;box-shadow:0 10px 30px rgba(15,40,80,.08)}
+.acc-item{border-top:1px solid #e3e8ee}
+.acc-btn{color:#0f1b2d}
+</style>
+</helmet>
+<div class="page">
+  <div class="ts-ticker" aria-label="Store highlights"><div class="ts-track" aria-hidden="false"><span class="ts-tick"><span class="ts-dot"></span>Island-wide delivery [CONFIRM]</span><span class="ts-tick"><span class="ts-dot"></span>Genuine products</span><span class="ts-tick"><span class="ts-dot"></span>Expert advice</span><span class="ts-tick"><span class="ts-dot"></span>Divulapitiya, Gampaha</span><span class="ts-tick"><span class="ts-dot"></span>Order on WhatsApp</span><span class="ts-tick"><span class="ts-dot"></span>Company warranty</span></div><div class="ts-track" aria-hidden="true"><span class="ts-tick"><span class="ts-dot"></span>Island-wide delivery [CONFIRM]</span><span class="ts-tick"><span class="ts-dot"></span>Genuine products</span><span class="ts-tick"><span class="ts-dot"></span>Expert advice</span><span class="ts-tick"><span class="ts-dot"></span>Divulapitiya, Gampaha</span><span class="ts-tick"><span class="ts-dot"></span>Order on WhatsApp</span><span class="ts-tick"><span class="ts-dot"></span>Company warranty</span></div></div>
+  <div class="ts-nav-wrap">
+    <header class="ts-wrap ts-nav">
+      <a class="ts-logo" href="/" aria-label="TeleStore home">
+        <img src="assets/14c5c83979c4c431c6bb61c3d1c45528.png" alt="" width="48" height="48" style="display: block; flex: none; width: 48px; height: 48px; border-radius: 50%">
+        <span><span class="ts-logo-name">TeleStore</span><span class="ts-logo-tag">Let's Relish The Technology</span></span>
+      </a>
+      <nav class="ts-menu" aria-label="Main">
+        <a href="/iphone">iPhone</a>
+        <a href="/android">Android</a>
+        <a class="ts-active" href="/accessories" aria-current="page">Accessories</a>
+        <a href="/about">Contact</a>
+      </nav>
+      <div class="ts-right">
+        <label class="ts-search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg>
+          <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search products</span>
+          <input type="search" placeholder="Search iPhone, Galaxy, earbuds, chargers…">
+        </label>
+        <a class="ts-icon" href="/products" aria-label="Wishlist, 0 items">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
+          <span class="ts-badge" aria-hidden="true">0</span>
+        </a>
+        <a class="ts-wa" href="https://wa.me/94741354166"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"></path></svg><span class="ts-wa-label">Chat on WhatsApp</span></a>
+      </div>
+    </header>
+  </div>
+
+
+  
+  <section aria-label="Featured" class="solid-sec s-sky" style="padding: 56px max(24px, calc((100% - 980px) / 2)) 0; text-align: center">
+    <p style="margin: 0 0 18px; font-size: 15px; font-weight: 600; letter-spacing: .4px; color: #155074">Accessories at TeleStore</p>
+    <div class="seg" role="tablist" aria-label="Featured">
+      <sc-for list="{{ slides }}" as="s" hint-placeholder-count="2">
+        <button type="button" role="tab" aria-selected="{{ s.pressed }}" onClick="{{ s.pick }}" style="{{ s.tabStyle }}">{{ s.name }}</button>
+      </sc-for>
+    </div>
+
+    <div style="position: relative; height: 760px">
+      <div style="padding-top: 44px; display: flex; flex-direction: column; align-items: center; gap: 8px">
+        <h1 style="margin: 0; font-size: 56px; line-height: 1.05; font-weight: 600; letter-spacing: -1px; color: #0f1b2d">{{ hero.name }}</h1>
+        <p style="margin: 0; font-size: 26px; color: #3a4656">{{ hero.tagline }}</p>
+        <div style="display: flex; gap: 14px; margin-top: 16px">
+          <a class="pill" href="{{ hero.href }}">Buy</a>
+          <a class="pill-ghost" href="{{ hero.href }}">Learn more</a>
+        </div>
+      </div>
+      <div role="img" aria-label="{{ hero.name }}" style="position: relative; width: 560px; max-width: 100%; height: 470px; margin: 40px auto 0">
+        <sc-if value="{{ hero.isPhone }}" hint-placeholder-val="{{ true }}">
+          <div class="big-back" style="left: 90px; top: 18px; width: 196px; height: 420px; background: {{ hero.back }}; transform: rotate(-8deg)">
+            <div class="big-cams">
+              <span class="lens" style="left: 12px; top: 12px; width: 44px; height: 44px"></span>
+              <span class="lens" style="left: 12px; top: 62px; width: 44px; height: 44px"></span>
+              <sc-if value="{{ hero.three }}" hint-placeholder-val="{{ true }}"><span class="lens" style="left: 62px; top: 37px; width: 44px; height: 44px"></span></sc-if>
+            </div>
+          </div>
+          <div class="big-front" style="left: 270px; top: 0; width: 210px; height: 440px; transform: rotate(6deg)">
+            <span class="big-screen" style="background: {{ hero.screen }}"></span><span class="island"></span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ hero.isFold }}" hint-placeholder-val="{{ false }}">
+          <div class="big-back" style="left: 40px; top: 30px; width: 170px; height: 400px; background: {{ hero.back }}; transform: rotate(-6deg)">
+            <div class="big-cams" style="width: 70px; height: 118px"><span class="lens" style="left: 12px; top: 12px; width: 44px; height: 44px"></span><span class="lens" style="left: 12px; top: 62px; width: 44px; height: 44px"></span></div>
+          </div>
+          <div class="big-front" style="left: 190px; top: 10px; width: 340px; height: 420px; border-radius: 34px; padding: 10px">
+            <span class="big-screen" style="border-radius: 26px; background: {{ hero.screen }}"></span>
+            <span style="position: absolute; left: 50%; top: 10px; bottom: 10px; width: 2px; background: rgba(255,255,255,.12)"></span>
+          </div>
+        </sc-if>
+        <sc-if value="{{ hero.isAcc }}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; left: 50%; top: 20px; transform: translateX(-50%); width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle at 40% 30%,#ffffff 0%,#e6f4fc 55%,#bfe3f6 100%); box-shadow: 0 30px 60px rgba(15,40,80,.18); display: flex; align-items: center; justify-content: center">
+            <svg width="220" height="220" viewBox="0 0 24 24" fill="none" stroke="#1d5a80" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ hero.icon }}"></path></svg>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <div style="display: flex; justify-content: center; gap: 12px; padding-bottom: 72px">
+      <div class="dots" role="group" aria-label="Slides">
+        <sc-for list="{{ slides }}" as="s" hint-placeholder-count="2">
+          <button type="button" onClick="{{ s.pick }}" aria-label="Show {{ s.name }}" style="{{ s.dotStyle }}"></button>
+        </sc-for>
+      </div>
+      <button type="button" class="ctrl" onClick="{{ togglePlay }}" aria-label="{{ playLabel }}">
+        <sc-if value="{{ playing }}" hint-placeholder-val="{{ true }}">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><rect x="2" y="1" width="3.5" height="12" rx="1"></rect><rect x="8.5" y="1" width="3.5" height="12" rx="1"></rect></svg>
+        </sc-if>
+        <sc-if value="{{ paused }}" hint-placeholder-val="{{ false }}">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z"></path></svg>
+        </sc-if>
+      </button>
+    </div>
+  </section>
+
+  <section class="glass-sec g-lilac" style="padding: 56px 50px 40px">
+    <div class="wrap" style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 32px">
+      <h2 class="h-sec">Find your extras.</h2>
+      <a class="more" href="/products">Shop all accessories ›</a>
+    </div>
+    <div class="wrap">
+      <div class="track-view">
+        <div class="track" style="transform: translateX({{ lineupX }})">
+          <sc-for list="{{ lineup }}" as="l" hint-placeholder-count="5">
+            <article class="lcard">
+              <a class="lcard-img" href="{{ l.href }}" aria-label="View {{ l.name }}" style="background: {{ l.tile }}">
+                <sc-if value="{{ l.isPhone }}" hint-placeholder-val="{{ true }}">
+                  <span style="position: absolute; left: 70px; top: 60px; width: 112px; height: 240px; border-radius: 26px; background: {{ l.back }}; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 20px 34px rgba(15,40,80,.2); transform: rotate(-6deg)">
+                    <span style="position: absolute; left: 10px; top: 10px; width: 56px; height: 56px; border-radius: 16px; background: rgba(255,255,255,.18)">
+                      <span class="lens" style="left: 6px; top: 6px; width: 20px; height: 20px"></span>
+                      <span class="lens" style="left: 6px; top: 30px; width: 20px; height: 20px"></span>
+                    </span>
+                  </span>
+                  <span style="position: absolute; left: 170px; top: 44px; width: 126px; height: 262px; border-radius: 28px; background: #0b1019; padding: 6px; box-shadow: 0 20px 34px rgba(15,40,80,.22); transform: rotate(5deg)">
+                    <span class="big-screen" style="border-radius: 22px; background: {{ l.screen }}"></span>
+                  </span>
+                </sc-if>
+                <sc-if value="{{ l.isFold }}" hint-placeholder-val="{{ false }}">
+                  <span style="position: absolute; left: 40px; top: 70px; width: 100px; height: 230px; border-radius: 22px; background: {{ l.back }}; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 20px 34px rgba(15,40,80,.2); transform: rotate(-5deg)">
+                    <span style="position: absolute; left: 10px; top: 10px; width: 30px; height: 56px; border-radius: 12px; background: rgba(255,255,255,.18)"><span class="lens" style="left: 5px; top: 5px; width: 20px; height: 20px"></span><span class="lens" style="left: 5px; top: 30px; width: 20px; height: 20px"></span></span>
+                  </span>
+                  <span style="position: absolute; left: 130px; top: 54px; width: 200px; height: 250px; border-radius: 24px; background: #0b1019; padding: 6px; box-shadow: 0 20px 34px rgba(15,40,80,.22)">
+                    <span class="big-screen" style="border-radius: 18px; background: {{ l.screen }}"></span>
+                    <span style="position: absolute; left: 50%; top: 6px; bottom: 6px; width: 1px; background: rgba(255,255,255,.14)"></span>
+                  </span>
+                </sc-if>
+                <sc-if value="{{ l.isAcc }}" hint-placeholder-val="{{ false }}">
+                  <span style="position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 240px; height: 240px; border-radius: 50%; background: rgba(255,255,255,.75); box-shadow: 0 18px 34px rgba(20,40,70,.2); display: flex; align-items: center; justify-content: center">
+                    <svg width="140" height="140" viewBox="0 0 24 24" fill="none" stroke="{{ l.stroke }}" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ l.icon }}"></path></svg>
+                  </span>
+                </sc-if>
+              </a>
+              <div class="swatches" aria-label="Colours">
+                <sc-for list="{{ l.colors }}" as="c" hint-placeholder-count="4"><span style="background: {{ c }}"></span></sc-for>
+              </div>
+              <sc-if value="{{ l.isNew }}" hint-placeholder-val="{{ true }}"><span class="badge">New</span></sc-if>
+              <h3 class="lname">{{ l.name }}</h3>
+              <p class="ltag">{{ l.tagline }}</p>
+              <p class="lprice">From {{ l.price }}</p>
+              <div style="display: flex; align-items: center; gap: 18px; margin-top: 8px">
+                <a class="pill" href="{{ l.href }}" style="min-height: 36px; font-size: 14px">Buy</a>
+                <a class="more" href="{{ l.href }}">Learn more ›</a>
+              </div>
+            </article>
+          </sc-for>
+        </div>
+      </div>
+      <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 12px">
+        <button type="button" class="ctrl" onClick="{{ lineupPrev }}" aria-label="Previous models"><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2L2 8l6 6"></path></svg></button>
+        <button type="button" class="ctrl" onClick="{{ lineupNext }}" aria-label="Next models"><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 2l6 6-6 6"></path></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="glass-sec g-indigo" style="padding: 50px">
+    <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px; padding: 56px; border-radius: 18px; background: linear-gradient(120deg,#e6f1fb,#ffffff); border: 1px solid #dbe7f3">
+      <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 14px">
+        <h2 class="h-sec">See how easy it is to switch.</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 1.5; color: #3d4b5b">Bring your old phone in. We move your contacts, photos and chats to the new one before you leave.</p>
+        <a class="more" href="/about">Learn more about switching ›</a>
+      </div>
+      <div aria-hidden="true" style="flex: 1 1 360px; position: relative; height: 300px">
+        <span style="position: absolute; left: 40px; top: 30px; width: 120px; height: 250px; border-radius: 26px; background: #0b1019; padding: 6px; transform: rotate(-8deg); box-shadow: 0 20px 40px rgba(15,40,80,.22)"><span class="big-screen" style="border-radius: 21px; background: linear-gradient(170deg,#24324a,#3b4f70)"></span></span>
+        <svg width="70" height="30" viewBox="0 0 70 30" fill="none" stroke="#1d6590" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 170px; top: 130px"><path d="M4 15h60M50 4l14 11-14 11"></path></svg>
+        <span style="position: absolute; left: 250px; top: 10px; width: 130px; height: 270px; border-radius: 28px; background: #0b1019; padding: 6px; transform: rotate(6deg); box-shadow: 0 20px 40px rgba(15,40,80,.22)"><span class="big-screen" style="border-radius: 22px; background: {{ slidesData0 }}"></span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="glass-sec g-mint" style="padding: 56px 50px 64px">
+    <h2 class="h-sec" style="margin-bottom: 32px">Better together. <span>Your phone and everything around it.</span></h2>
+    <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+      <div style="flex: 1 1 380px">
+        <sc-for list="{{ together }}" as="t" hint-placeholder-count="3">
+          <div class="acc-item">
+            <button type="button" class="acc-btn" onClick="{{ t.pick }}" aria-expanded="{{ t.pressed }}">
+              <span>{{ t.title }}</span>
+              <span aria-hidden="true" style="font-size: 26px; font-weight: 300; color: #155074">{{ t.sign }}</span>
+            </button>
+            <sc-if value="{{ t.open }}" hint-placeholder-val="{{ false }}">
+              <p style="margin: 0 0 24px; font-size: 16px; line-height: 1.6; color: #3d4b5b">{{ t.text }}</p>
+            </sc-if>
+          </div>
+        </sc-for>
+      </div>
+      <div aria-hidden="true" style="flex: 1 1 420px; height: 380px; border-radius: 18px; background: #fbfcfd; display: flex; align-items: center; justify-content: center; gap: 30px; box-shadow: 0 10px 30px rgba(15,40,80,.08)">
+        <span style="width: 120px; height: 250px; border-radius: 26px; background: #0b1019; padding: 6px; box-shadow: 0 16px 30px rgba(20,40,70,.25)"><span class="big-screen" style="border-radius: 21px; background: linear-gradient(170deg,#0a1745 0%,#2f6af5 46%,#a9d8ff 56%,#0a1745 100%)"></span></span>
+        <svg width="130" height="130" viewBox="0 0 24 24" fill="none" stroke="#2a7fae" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"><path d="{{ togetherIcon }}"></path></svg>
+      </div>
+    </div>
+  </section>
+
+  <footer class="ts-foot">
+    <div class="ts-foot-in">
+      <div>
+        <a class="ts-logo" href="/">
+          <img src="assets/14c5c83979c4c431c6bb61c3d1c45528.png" alt="" width="48" height="48" style="display: block; flex: none; width: 48px; height: 48px; border-radius: 50%">
+          <span><span class="ts-logo-name">TeleStore</span><span class="ts-logo-tag">Let's Relish The Technology</span></span>
+        </a>
+        <p class="ts-foot-text">Brand-new phones and genuine accessories, with honest advice and help that doesn’t end at the counter.</p>
+      </div>
+      <nav class="ts-foot-col" aria-label="Shop">
+        <p class="ts-foot-head">Shop</p>
+        <a href="/iphone">iPhone</a>
+        <a href="/samsung">Samsung</a>
+        <a href="/honor">Honor</a>
+        <a href="/accessories">Accessories</a>
+      </nav>
+      <nav class="ts-foot-col" aria-label="Help">
+        <p class="ts-foot-head">Help</p>
+        <a href="/about">Delivery</a>
+        <a href="/about">Warranty</a>
+        <a href="/about">Contact us</a>
+      </nav>
+      <div class="ts-foot-col">
+        <p class="ts-foot-head">Visit us</p>
+        <span>Divulapitiya, Gampaha</span>
+        <span>[OPENING HOURS]</span>
+        <a href="https://wa.me/94741354166">074 135 4166 (WhatsApp)</a>
+      </div>
+    </div>
+    <div class="ts-foot-bottom">
+      <span>© [YEAR] TeleStore. All rights reserved.</span>
+      <span><a href="/about">Privacy</a> · <a href="/about">Terms</a></span>
+    </div>
+  </footer>
+
+  <div class="ts-chat">
+    <span class="ts-bubble">Hi! Ask us anything</span>
+    <a class="ts-fab" href="https://wa.me/94741354166" aria-label="Chat with TeleStore on WhatsApp"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"></path></svg></a>
+  </div>
+
+</div>
+</template></x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3600}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { slide: 0, playing: true, line: 0, perk: 0, open: 0 };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (this.state.playing) this.setState({ slide: (this.state.slide + 1) % 2 });
+    }, 6000);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const st = this.state;
+    const blueBack = 'linear-gradient(160deg,#c9d8e8 0%,#a3b8cf 55%,#8ca3bd 100%)';
+    const blueScreen = 'radial-gradient(ellipse 38% 9% at 50% 47%,#bfe2ff 0%,#4f9bff 40%,rgba(30,80,220,0) 100%),linear-gradient(135deg,rgba(0,0,0,0) 30%,rgba(90,160,255,.55) 42%,rgba(0,0,0,0) 54%),linear-gradient(170deg,#05124a 0%,#0d2fb0 45%,#09228a 70%,#040c33 100%)';
+    const darkBack = 'linear-gradient(160deg,#3a4458 0%,#1f2633 60%,#121821 100%)';
+    const pinkScreen = 'radial-gradient(ellipse 70% 40% at 30% 25%,#e2476f 0%,rgba(226,71,111,0) 70%),radial-gradient(ellipse 60% 45% at 70% 70%,#8a4fd6 0%,rgba(138,79,214,0) 70%),linear-gradient(160deg,#2a1630 0%,#3a2150 50%,#1b1230 100%)';
+    const S = {
+      blue: 'radial-gradient(ellipse 38% 9% at 50% 47%,#bfe2ff 0%,#4f9bff 40%,rgba(30,80,220,0) 100%),linear-gradient(135deg,rgba(0,0,0,0) 30%,rgba(90,160,255,.55) 42%,rgba(0,0,0,0) 54%),linear-gradient(170deg,#05124a 0%,#0d2fb0 45%,#09228a 70%,#040c33 100%)',
+      pink: 'radial-gradient(ellipse 70% 40% at 30% 25%,#e2476f 0%,rgba(226,71,111,0) 70%),radial-gradient(ellipse 60% 45% at 70% 70%,#8a4fd6 0%,rgba(138,79,214,0) 70%),linear-gradient(160deg,#2a1630 0%,#3a2150 50%,#1b1230 100%)',
+      teal: 'radial-gradient(ellipse 60% 45% at 30% 30%,#46d1c0 0%,rgba(70,209,192,0) 70%),radial-gradient(ellipse 60% 45% at 70% 70%,#2f6af5 0%,rgba(47,106,245,0) 70%),linear-gradient(160deg,#08202a 0%,#0c3350 100%)',
+      gold: 'radial-gradient(ellipse 60% 45% at 35% 30%,#ffcf8a 0%,rgba(255,207,138,0) 70%),radial-gradient(ellipse 60% 45% at 70% 72%,#e2476f 0%,rgba(226,71,111,0) 70%),linear-gradient(160deg,#2a1a10 0%,#3a2418 100%)'
+    };
+    const B = (a, b) => 'linear-gradient(160deg,' + a + ' 0%,' + b + ' 100%)';
+    const I = {
+      buds: 'M7 6a3 3 0 0 1 3 3v6a2 2 0 0 1-4 0V9M17 6a3 3 0 0 0-3 3v6a2 2 0 0 0 4 0V9M5 9a2 2 0 0 1 2-3M19 9a2 2 0 0 0-2-3',
+      watch: 'M9 2h6l1 4H8zM8 18h8l-1 4H9zM7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM12 9v3l2 1',
+      charger: 'M7 3h10v11a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3zM10 3V1M14 3V1M12 17v6M10 8l-1 3h3l-1 3',
+      case: 'M8 2h8a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zM9 5h2v2H9z',
+      glass: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
+      cable: 'M6 3v6a6 6 0 0 0 12 0V3M4 3h4M16 3h4M12 15v6',
+      bank: 'M4 7h14a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM22 11v2M11 9l-2 3h3l-2 3',
+      speaker: 'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM12 10a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 6h.01'
+    };
+    const SLIDES = [
+      { name: 'Breeze Buds', tagline: 'Sound that pairs in a tap.', isPhone: false, isFold: false, isAcc: true, three: false, icon: I.buds, href: '/products' },
+      { name: 'Drift Watch', tagline: 'Your phone, on your wrist.', isPhone: false, isFold: false, isAcc: true, three: false, icon: I.watch, href: '/products' }
+    ];
+    const LINEUP = [
+      { name: 'Breeze Buds', isNew: true, tagline: 'Wireless earbuds that pair in a tap.', price: '[PRICE]', isPhone: false, isFold: false, isAcc: true, icon: I.buds, stroke: '#0f2a44', tile: 'linear-gradient(180deg,#d7ecfa,#a9d8ef)', colors: [], href: '/products' },
+      { name: 'Drift Watch', isNew: true, tagline: 'Calls, messages and reminders on your wrist.', price: '[PRICE]', isPhone: false, isFold: false, isAcc: true, icon: I.watch, stroke: '#3b1f2e', tile: 'linear-gradient(180deg,#fde7ef,#f2c3d3)', colors: [], href: '/products' },
+      { name: 'Cloud Charge', isNew: false, tagline: 'A fast wall charger for any phone.', price: '[PRICE]', isPhone: false, isFold: false, isAcc: true, icon: I.charger, stroke: '#13281b', tile: 'linear-gradient(180deg,#e8f4ec,#bfe0c8)', colors: [], href: '/products' },
+      { name: 'Halo Case', isNew: false, tagline: 'Clear, cushioned protection.', price: '[PRICE]', isPhone: false, isFold: false, isAcc: true, icon: I.case, stroke: '#24183f', tile: 'linear-gradient(180deg,#ece6fa,#cdbdf0)', colors: [], href: '/products' },
+      { name: 'Skyshield Glass', isNew: false, tagline: 'Tempered glass that guards your screen.', price: '[PRICE]', isPhone: false, isFold: false, isAcc: true, icon: I.glass, stroke: '#0f2a44', tile: 'linear-gradient(180deg,#e3f4fd,#bfe3f6)', colors: [], href: '/products' },
+      { name: 'Jetstream Cable', isNew: false, tagline: 'Braided USB-C that won’t fray.', price: '[PRICE]', isPhone: false, isFold: false, isAcc: true, icon: I.cable, stroke: '#3a2410', tile: 'linear-gradient(180deg,#fbefe2,#f1d3ae)', colors: [], href: '/products' },
+      { name: 'Updraft Power Bank', isNew: false, tagline: 'A full charge that fits in a pocket.', price: '[PRICE]', isPhone: false, isFold: false, isAcc: true, icon: I.bank, stroke: '#0f2a44', tile: 'linear-gradient(180deg,#e3f4fd,#a9d8ef)', colors: [], href: '/products' },
+      { name: 'Gust Speaker', isNew: false, tagline: 'Big sound you can take anywhere.', price: '[PRICE]', isPhone: false, isFold: false, isAcc: true, icon: I.speaker, stroke: '#13281b', tile: 'linear-gradient(180deg,#e8f4ec,#bfe0c8)', colors: [], href: '/products' }
+    ];
+    const PERKS = [
+      { kicker: 'Order on WhatsApp', title: 'Chat, choose and order in minutes.', text: 'Message us your pick and we’ll confirm stock, price and delivery right in the chat.', icon: 'M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z', tint: '#e3f4fd' },
+      { kicker: 'Trade in', title: 'Put your old phone toward a new one.', text: 'Bring your current phone in for a trade-in quote on the spot.', icon: 'M4 7h13l-3-3M20 17H7l3 3', tint: '#eaf6ef' },
+      { kicker: 'Delivery and pickup', title: 'To your door, or ready in store.', text: 'Choose home delivery or pick up your order from the counter.', icon: 'M3 7h11v9H3zM14 10h4l3 3v3h-7M7 19a2 2 0 1 0 0-.1M17 19a2 2 0 1 0 0-.1', tint: '#fdf1e5' },
+      { kicker: 'Setup help', title: 'We set it up before you leave.', text: 'Contacts, photos and apps moved over, and the features that matter explained.', icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4', tint: '#efeafb' },
+      { kicker: 'Genuine stock', title: 'Official products with full warranty.', text: 'Every phone and accessory comes with its manufacturer warranty.', icon: 'M5 12l5 5L20 7', tint: '#e3f4fd' }
+    ];
+    const TOGETHER = [
+      { title: 'Phone and earbuds', text: 'Pair Breeze Buds with a tap and switch between calls and music without fiddling with settings.', icon: 'M7 6a3 3 0 0 1 3 3v6a2 2 0 0 1-4 0V9M17 6a3 3 0 0 0-3 3v6a2 2 0 0 0 4 0V9M5 9a2 2 0 0 1 2-3M19 9a2 2 0 0 0-2-3' },
+      { title: 'Phone and watch', text: 'See calls, messages and reminders on your wrist with Drift Watch, and find your phone when it goes missing.', icon: 'M9 2h6l1 4H8zM8 18h8l-1 4H9zM7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM12 9v3l2 1' },
+      { title: 'Phone and charger', text: 'Cloud Charge tops up your battery fast, so a short break is enough to get through the evening.', icon: 'M7 3h10v11a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3zM10 3V1M14 3V1M12 17v6M10 8l-1 3h3l-1 3' }
+    ];
+    const onTab = 'background: #0f1b2d; color: #ffffff; font-weight: 600';
+    const offTab = 'background: transparent; color: #3a4656';
+    const maxLine = LINEUP.length - 2;
+    return {
+      slides: SLIDES.map((s, i) => ({
+        name: s.name,
+        pressed: st.slide === i ? 'true' : 'false',
+        tabStyle: st.slide === i ? onTab : offTab,
+        dotStyle: 'width: ' + (st.slide === i ? '30px' : '8px') + '; height: 8px; border-radius: 4px; border: 0; padding: 0; cursor: pointer; transition: width .3s; background: ' + (st.slide === i ? '#0f1b2d' : 'rgba(15,27,45,.22)'),
+        pick: () => this.setState({ slide: i })
+      })),
+      hero: SLIDES[st.slide],
+      slidesData0: S.blue,
+      playing: st.playing,
+      paused: !st.playing,
+      playLabel: st.playing ? 'Pause slideshow' : 'Play slideshow',
+      togglePlay: () => this.setState({ playing: !st.playing }),
+      lineup: LINEUP,
+      lineupX: '-' + (st.line * 392) + 'px',
+      lineupPrev: () => this.setState({ line: Math.max(0, st.line - 1) }),
+      lineupNext: () => this.setState({ line: Math.min(maxLine, st.line + 1) }),
+      mainPerk: PERKS[0],
+      sidePerks: PERKS.slice(1),
+      together: TOGETHER.map((t, i) => ({
+        title: t.title, text: t.text, open: st.open === i,
+        pressed: st.open === i ? 'true' : 'false',
+        sign: st.open === i ? '−' : '+',
+        pick: () => this.setState({ open: st.open === i ? -1 : i })
+      })),
+      togetherIcon: TOGETHER[st.open >= 0 ? st.open : 0].icon
+    };
+  }
+}
+</script>
+</body>
+</html>

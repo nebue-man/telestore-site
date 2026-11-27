@@ -1,0 +1,41 @@
+{
+  "cleanUrls": false,
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/Main.dc.html"
+    },
+    {
+      "source": "/iphone",
+      "destination": "/iPhone.dc.html"
+    },
+    {
+      "source": "/android",
+      "destination": "/Android.dc.html"
+    },
+    {
+      "source": "/samsung",
+      "destination": "/Samsung.dc.html"
+    },
+    {
+      "source": "/honor",
+      "destination": "/Honor.dc.html"
+    },
+    {
+      "source": "/accessories",
+      "destination": "/Accessories.dc.html"
+    },
+    {
+      "source": "/products",
+      "destination": "/Products.dc.html"
+    },
+    {
+      "source": "/product",
+      "destination": "/ProductDetail.dc.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/About.dc.html"
+    }
+  ]
+}
