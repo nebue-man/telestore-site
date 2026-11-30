@@ -201,16 +201,13 @@ a{color:#1d6590}a:hover{color:#155074}
 .c-num,.card a.c-num{color:#0f1b2d;text-decoration:none;white-space:nowrap}
 .c-num:hover{color:#1d6590}
 .c-fact-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:auto 0 0;font-size:15px;font-weight:600}
-.c-stores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.c-stores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .c-store{padding:28px;display:flex;flex-direction:column;gap:10px}
-.c-shop{display:block;width:calc(100% + 56px);max-width:none;margin:-28px -28px 8px;aspect-ratio:16/10;object-fit:cover;border-radius:14px 14px 0 0}
+.c-shop{display:block;width:calc(100% + 56px);max-width:none;margin:-28px -28px 8px;aspect-ratio:16/9;object-fit:cover;border-radius:14px 14px 0 0}
 .c-shop-dummy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#e4f1fc 0%,#f4f9fe 100%);border-bottom:1px solid #e3e8ee;color:#45627f;font-size:13px;font-weight:700;letter-spacing:.6px}
 .c-shop-dummy svg{width:46%;max-width:180px;height:auto}
 .c-store-h{display:flex;align-items:center;gap:8px}
 .c-dir{align-self:flex-start;margin-top:auto;min-height:44px;font-size:15px}
-.c-social{display:flex;gap:12px;margin-top:auto}
-.c-social-i{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#ffffff;border:1px solid #e3e8ee;box-shadow:0 4px 12px rgba(15,40,80,.08)}
-.c-social-i img{display:block;width:22px;height:22px;object-fit:contain}
 .c-form{max-width:860px;padding:36px;display:flex;flex-direction:column;gap:16px}
 /* fact cards: one detail each */
 .c-slip{position:relative;margin:auto 0 0;padding:14px 14px 18px;border-radius:10px 10px 0 0;background:#f4f8fc;border:1px dashed #c3d4e6;border-bottom:0;display:flex;flex-direction:column;gap:10px;font-size:14px}
@@ -245,7 +242,7 @@ a{color:#1d6590}a:hover{color:#155074}
 @media (max-width:480px){.c-route{display:none}}
 @media (prefers-reduced-motion:reduce){.c-btn{transition:none}.c-btn:hover,.c-btn:active{transform:none}}
 @media (max-width:760px){.c-big-num span{font-size:48px}.c-num-big{font-size:19px}.c-btn{padding:0 8px;gap:6px;font-size:14px;white-space:nowrap}.c-slip{padding:12px 10px 16px}}
-@media (max-width:1000px){.c-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.c-stores{grid-template-columns:1fr 1fr}.c-follow{grid-column:1 / -1}}
+@media (max-width:1000px){.c-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){.top > section{padding:36px 24px !important}.c-sec{padding:0 0 40px}.c-sec.c-first{padding-top:32px}.c-stores{grid-template-columns:1fr}.c-form{padding:24px}.top > section > .card{min-height:200px !important}.c-facts{gap:12px}.c-fact{padding:18px}.c-fact-big{font-size:17px}}
 </style>
 </helmet>
@@ -366,17 +363,6 @@ a{color:#1d6590}a:hover{color:#155074}
           <a class="btn-outline c-dir" href="{{ s.map }}" target="_blank" rel="noopener">Get directions</a>
         </article>
       </sc-for>
-      <article class="card c-store c-follow">
-        <span class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b9ad0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 5v4h-4"></path></svg></span>
-        <h3 class="c-fact-h">Follow us</h3>
-        <p class="muted c-fact-p">New stock and offers, first.</p>
-        <!-- Social icons: plain icons until TeleStore sends its account links; then wrap each img in <a href="..." aria-label="TeleStore on ..."> -->
-        <div class="c-social">
-          <span class="c-social-i"><img src="assets/icons/tiktok.svg" alt="TikTok" width="22" height="22"></span>
-          <span class="c-social-i"><img src="assets/icons/facebook.svg" alt="Facebook" width="22" height="22"></span>
-          <span class="c-social-i"><img src="assets/icons/instagram.svg" alt="Instagram" width="22" height="22"></span>
-        </div>
-      </article>
     </div>
   </section>
 
