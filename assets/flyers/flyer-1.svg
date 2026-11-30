@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2480" height="1000" viewBox="0 0 2480 1000">
-<!-- Placeholder flyer 1. Replace with the shop's own flyer at 2480x1000 (JPG or PNG) and update its src in Main.dc.html. -->
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1f5fd6"/><stop offset="1" stop-color="#5b9cf8"/></linearGradient></defs>
-<rect width="2480" height="1000" fill="url(#g)"/>
-<rect x="60" y="60" width="2360" height="880" rx="36" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width="4" stroke-dasharray="18 14"/>
-<text x="1240" y="480" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="120" font-weight="800" fill="#ffffff">[FLYER 1]</text>
-<text x="1240" y="580" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="44" font-weight="600" fill="#ffffff" fill-opacity=".8">Shop promotion · 2480 × 1000</text>
-</svg>
