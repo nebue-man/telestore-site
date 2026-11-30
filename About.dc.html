@@ -203,6 +203,10 @@ a{color:#1d6590}a:hover{color:#155074}
 .c-fact-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:auto 0 0;font-size:15px;font-weight:600}
 .c-stores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .c-store{padding:28px;display:flex;flex-direction:column;gap:10px}
+.c-shop{display:block;width:calc(100% + 56px);max-width:none;margin:-28px -28px 8px;aspect-ratio:16/10;object-fit:cover;border-radius:14px 14px 0 0}
+.c-shop-dummy{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(180deg,#e4f1fc 0%,#f4f9fe 100%);border-bottom:1px solid #e3e8ee;color:#45627f;font-size:13px;font-weight:700;letter-spacing:.6px}
+.c-shop-dummy svg{width:46%;max-width:180px;height:auto}
+.c-store-h{display:flex;align-items:center;gap:8px}
 .c-dir{align-self:flex-start;margin-top:auto;min-height:44px;font-size:15px}
 .c-social{display:flex;gap:12px;margin-top:auto}
 .c-social-i{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#ffffff;border:1px solid #e3e8ee;box-shadow:0 4px 12px rgba(15,40,80,.08)}
@@ -350,8 +354,13 @@ a{color:#1d6590}a:hover{color:#155074}
       <!-- Store addresses: placeholders (road and town only) until TeleStore sends the real ones; update the directions links too -->
       <sc-for list="{{ stores }}" as="s" hint-placeholder-count="2">
         <article class="card c-store">
-          <span class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b9ad0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>
-          <h3 class="c-fact-h">{{ s.name }}</h3>
+          <!-- Shopfront photo: dummy frame until TeleStore sends photos. Replace this div with
+               <img class="c-shop" src="assets/stores/<store>.jpg" alt="TeleStore shopfront on <street>" width="1200" height="750" loading="lazy"> -->
+          <div class="c-shop c-shop-dummy" role="img" aria-label="{{ s.name }} shopfront">
+            <svg viewBox="0 0 120 80" fill="none" stroke="#3b9ad0" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M14 30v42h92V30"/><path d="M10 18h100l-4 12H14z" fill="#dff2fc"/><path d="M14 30 c3.1 5 8.4 5 11.5 0 c3.1 5 8.4 5 11.5 0 c3.1 5 8.4 5 11.5 0 c3.1 5 8.4 5 11.5 0 c3.1 5 8.4 5 11.5 0 c3.1 5 8.4 5 11.5 0 c3.1 5 8.4 5 11.5 0 c3.1 5 8.4 5 11.5 0"/><path d="M26 72V46h20v26M58 44h36v18H58z"/><path d="M6 72h108"/></svg>
+            <span>[SHOPFRONT PHOTO]</span>
+          </div>
+          <h3 class="c-fact-h c-store-h"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b9ad0" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>{{ s.name }}</h3>
           <p class="muted c-fact-p">{{ s.address }}</p>
           <p class="muted c-fact-p">Mon–Sat 9:00 AM – 7:30 PM<br>Sun 10:00 AM – 3:00 PM<br>074 135 4166</p>
           <a class="btn-outline c-dir" href="{{ s.map }}" target="_blank" rel="noopener">Get directions</a>
