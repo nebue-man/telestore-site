@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>TeleStore — About</title>
+<title>TeleStore — Contact</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="assets/cart.css">
 <script src="assets/cart.js" defer></script>
@@ -183,6 +183,33 @@ a{color:#1d6590}a:hover{color:#155074}
 .field{border-radius:12px;border:1px solid #dde4ec}
 .float-shadow{background:radial-gradient(closest-side,rgba(20,40,70,.3),rgba(20,40,70,0))}
 .float-phone{box-shadow:inset 0 0 0 3px rgba(225,236,247,.9),inset 8px 0 14px rgba(255,255,255,.45),24px 34px 44px rgba(20,50,90,.22)}
+
+/* ===== Contact page layout ===== */
+.c-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
+.hero-text a.c-wa{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:12px;background:#178a47;color:#ffffff;font-size:17px;font-weight:600;text-decoration:none}
+.hero-text a.c-wa:hover{background:#127a3e;color:#ffffff}
+.c-sec{padding:0 32px 56px;scroll-margin-top:88px}
+.c-sec.c-first{padding-top:48px}
+.c-head{display:flex;flex-direction:column;gap:8px;margin-bottom:24px}
+.c-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.c-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.c-fact{padding:26px;display:flex;flex-direction:column;gap:10px;scroll-margin-top:88px}
+.c-fact:target{outline:3px solid #89cff0;outline-offset:2px}
+.c-fact-h{margin:6px 0 0;font-size:14px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;color:#155074}
+.c-fact-big{margin:0;font-size:18px;line-height:1.35;font-weight:700;color:#0f1b2d}
+.c-fact-p{margin:0;font-size:15px;line-height:1.55}
+.c-num,.card a.c-num{color:#0f1b2d;text-decoration:none;white-space:nowrap}
+.c-num:hover{color:#1d6590}
+.c-fact-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin:auto 0 0;font-size:15px;font-weight:600}
+.c-stores{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.c-store{padding:28px;display:flex;flex-direction:column;gap:10px}
+.c-dir{align-self:flex-start;margin-top:auto;min-height:44px;font-size:15px}
+.c-social{display:flex;gap:12px;margin-top:auto}
+.c-social-i{display:inline-grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#ffffff;border:1px solid #e3e8ee;box-shadow:0 4px 12px rgba(15,40,80,.08)}
+.c-social-i img{display:block;width:22px;height:22px;object-fit:contain}
+.c-form{max-width:860px;padding:36px;display:flex;flex-direction:column;gap:16px}
+@media (max-width:1000px){.c-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.c-stores{grid-template-columns:1fr 1fr}.c-follow{grid-column:1 / -1}}
+@media (max-width:760px){.top > section{padding:36px 24px !important}.c-sec{padding:0 0 40px}.c-sec.c-first{padding-top:32px}.c-stores{grid-template-columns:1fr}.c-form{padding:24px}.top > section > .card{min-height:200px !important}.c-facts{gap:12px}.c-fact{padding:18px}.c-fact-big{font-size:17px}}
 </style>
 </helmet>
 <div class="page">
@@ -217,8 +244,12 @@ a{color:#1d6590}a:hover{color:#155074}
 
   <section style="padding: 56px 8px 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px">
     <div class="hero-text" style="flex: 1 1 440px; display: flex; flex-direction: column; gap: 18px">
-      <h1 style="margin: 0; font-size: clamp(38px, 4.8vw, 54px); line-height: 1.12; font-weight: 700; letter-spacing: -1px">Technology should feel as easy as a clear sky.</h1>
-      <p style="margin: 0; font-size: 24px; line-height: 1.4; font-weight: 300">Honest advice, genuine products, and help that doesn’t end at the counter.</p>
+      <h1 style="margin: 0; font-size: clamp(38px, 4.8vw, 54px); line-height: 1.12; font-weight: 700; letter-spacing: -1px">Contact &amp; store info</h1>
+      <p style="margin: 0; font-size: 22px; line-height: 1.4">Two stores, one number, island-wide delivery in 48 hours.</p>
+      <div class="c-ctas">
+        <a class="btn-hero" href="tel:+94741354166">Call 074 135 4166</a>
+        <a class="c-wa" href="https://wa.me/94741354166"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"></path></svg>Chat on WhatsApp</a>
+      </div>
     </div>
     <div class="card" style="flex: 1 1 360px; min-height: 320px; padding: 16px; display: flex">
       <div style="flex: 1; border-radius: 10px; border: 2px dashed #b9cde2; background: linear-gradient(180deg,#eaf2fb,#f7fbff); display: flex; align-items: center; justify-content: center; color: #45627f; font-weight: 600">[STORE PHOTO]</div>
@@ -227,7 +258,100 @@ a{color:#1d6590}a:hover{color:#155074}
 </div>
 <div class="panel">
 
-  <section style="padding: 56px 56px 56px">
+  <!-- Store facts. Placeholders stay in [BRACKETS] until TeleStore confirms them. -->
+  <section class="c-sec c-first" aria-labelledby="facts-h">
+    <h2 id="facts-h" class="c-vh">Store facts</h2>
+    <div class="c-facts">
+      <article class="card c-fact" id="warranty">
+        <span class="tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3b9ad0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4"></path></svg></span>
+        <h3 class="c-fact-h">Warranty</h3>
+        <p class="c-fact-big">Phones: [WARRANTY PERIOD] company warranty</p>
+        <p class="muted c-fact-p">Accessories: [ACCESSORY WARRANTY]. Keep your bill, it’s your warranty card. [CONFIRM]</p>
+      </article>
+      <article class="card c-fact" id="delivery">
+        <span class="tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3b9ad0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"></path><circle cx="7" cy="17.5" r="1.8"></circle><circle cx="17" cy="17.5" r="1.8"></circle></svg></span>
+        <h3 class="c-fact-h">Island-wide delivery</h3>
+        <p class="c-fact-big">Anywhere in Sri Lanka within 48 hours</p>
+        <p class="muted c-fact-p">[DELIVERY FEE]. Order through the Cart or on WhatsApp.</p>
+      </article>
+      <article class="card c-fact" id="hours">
+        <span class="tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3b9ad0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
+        <h3 class="c-fact-h">Opening hours</h3>
+        <!-- placeholder hours, same as assets/hours-bar.js and the footer -->
+        <p class="c-fact-big">Mon–Sat 9:00 AM – 7:30 PM<br>Sun 10:00 AM – 3:00 PM</p>
+        <p class="muted c-fact-p">Both stores.</p>
+      </article>
+      <article class="card c-fact" id="call">
+        <span class="tile"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#3b9ad0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></span>
+        <h3 class="c-fact-h">Call / WhatsApp</h3>
+        <p class="c-fact-big"><a class="c-num" href="tel:+94741354166">074 135 4166</a></p>
+        <p class="c-fact-links"><a class="foot-line" href="tel:+94741354166"><img class="foot-ic" src="assets/icons/phone.svg" alt="" width="16" height="16">Call</a><a class="foot-line" href="https://wa.me/94741354166"><img class="foot-ic" src="assets/icons/whatsapp.svg" alt="" width="16" height="16">WhatsApp</a></p>
+      </article>
+    </div>
+  </section>
+
+  <section class="c-sec" id="stores" aria-labelledby="stores-h">
+    <div class="c-head">
+      <p class="eyebrow">Visit us</p>
+      <h2 class="h2" id="stores-h">Our stores</h2>
+    </div>
+    <div class="c-stores">
+      <!-- Store addresses: placeholders (road and town only) until TeleStore sends the real ones; update the directions links too -->
+      <sc-for list="{{ stores }}" as="s" hint-placeholder-count="2">
+        <article class="card c-store">
+          <span class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b9ad0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>
+          <h3 class="c-fact-h">{{ s.name }}</h3>
+          <p class="muted c-fact-p">{{ s.address }}</p>
+          <p class="muted c-fact-p">Mon–Sat 9:00 AM – 7:30 PM<br>Sun 10:00 AM – 3:00 PM<br>074 135 4166</p>
+          <a class="btn-outline c-dir" href="{{ s.map }}" target="_blank" rel="noopener">Get directions</a>
+        </article>
+      </sc-for>
+      <article class="card c-store c-follow">
+        <span class="tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#3b9ad0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 5v4h-4"></path></svg></span>
+        <h3 class="c-fact-h">Follow us</h3>
+        <p class="muted c-fact-p">New stock and offers, first.</p>
+        <!-- Social icons: plain icons until TeleStore sends its account links; then wrap each img in <a href="..." aria-label="TeleStore on ..."> -->
+        <div class="c-social">
+          <span class="c-social-i"><img src="assets/icons/tiktok.svg" alt="TikTok" width="22" height="22"></span>
+          <span class="c-social-i"><img src="assets/icons/facebook.svg" alt="Facebook" width="22" height="22"></span>
+          <span class="c-social-i"><img src="assets/icons/instagram.svg" alt="Instagram" width="22" height="22"></span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="c-sec" id="message">
+    <!-- Sends through WhatsApp: the script at the end of this file turns the form into a WhatsApp message -->
+    <form class="card c-form" data-wa-form>
+      <p class="eyebrow">Contact</p>
+      <h2 style="margin: 0; font-size: 28px; font-weight: 700">Send us a message</h2>
+      <p class="muted" style="margin: 0">It opens WhatsApp with your message ready to send.</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px">
+        <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
+          <label for="c-name" style="font-size: 14px; font-weight: 600">Name</label>
+          <input id="c-name" name="name" class="field" type="text" placeholder="Your name" autocomplete="name">
+        </div>
+        <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
+          <label for="c-topic" style="font-size: 14px; font-weight: 600">Topic</label>
+          <select id="c-topic" name="topic" class="field">
+            <option>Buying a phone</option>
+            <option>Accessories</option>
+            <option>Trade-in</option>
+            <option>Repairs and support</option>
+            <option>Delivery</option>
+            <option>Warranty</option>
+          </select>
+        </div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <label for="c-msg" style="font-size: 14px; font-weight: 600">Message</label>
+        <textarea id="c-msg" name="message" class="field" rows="5" placeholder="How can we help?" required style="padding: 14px 16px; resize: vertical"></textarea>
+      </div>
+      <button type="submit" class="btn-soft" style="width: auto; align-self: flex-start; padding: 0 26px">Send on WhatsApp</button>
+    </form>
+  </section>
+
+  <section class="c-sec" id="story">
     <div class="card" style="padding: 44px; display: flex; flex-direction: column; gap: 16px; max-width: 860px">
       <p class="eyebrow">Our story</p>
       <h2 class="h2">From one small counter to your pocket</h2>
@@ -236,8 +360,8 @@ a{color:#1d6590}a:hover{color:#155074}
     </div>
   </section>
 
-  <section style="padding: 0 56px 56px">
-    <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 28px">
+  <section class="c-sec">
+    <div class="c-head">
       <p class="eyebrow">What we believe</p>
       <h2 class="h2">Three things we never cut corners on</h2>
     </div>
@@ -250,59 +374,6 @@ a{color:#1d6590}a:hover{color:#155074}
         </article>
       </sc-for>
     </div>
-  </section>
-
-  <section style="padding: 0 56px 64px; display: flex; flex-wrap: wrap; gap: 24px">
-    <div class="card" style="flex: 1 1 380px; padding: 36px; display: flex; flex-direction: column; gap: 20px">
-      <p class="eyebrow">Visit us</p>
-      <h2 style="margin: 0; font-size: 28px; font-weight: 700">Come say hello</h2>
-      <div style="display: flex; gap: 14px; align-items: flex-start">
-        <span class="tile" style="width: 44px; height: 44px; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b9ad0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"></path><circle cx="12" cy="10" r="2.5"></circle></svg></span>
-        <div><p style="margin: 0 0 2px; font-weight: 600">Stores</p><!-- placeholder addresses until TeleStore sends the real ones --><p class="muted" style="margin: 0">Divulapitiya store: Main Street, Divulapitiya<br>Second store: Negombo Road, Minuwangoda</p></div>
-      </div>
-      <div style="display: flex; gap: 14px; align-items: flex-start">
-        <span class="tile" style="width: 44px; height: 44px; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b9ad0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg></span>
-        <div><p style="margin: 0 0 2px; font-weight: 600">Opening hours</p><p class="muted" style="margin: 0">Mon–Sat 9:00 AM – 7:30 PM<br>Sun 10:00 AM – 3:00 PM</p></div>
-      </div>
-      <div style="display: flex; gap: 14px; align-items: flex-start">
-        <span class="tile" style="width: 44px; height: 44px; flex: none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#3b9ad0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg></span>
-        <div><p style="margin: 0 0 2px; font-weight: 600">Call or WhatsApp</p><p class="muted" style="margin: 0"><a class="foot-line" href="tel:+94741354166"><img class="foot-ic" src="assets/icons/phone.svg" alt="" width="16" height="16">074 135 4166 (Call)</a><br><a href="https://wa.me/94741354166">074 135 4166 (WhatsApp)</a></p></div>
-      </div>
-      <div style="flex: 1; min-height: 180px; border-radius: 10px; border: 2px dashed #b9cde2; display: flex; align-items: center; justify-content: center; color: #45627f; font-weight: 600; background: #f5f9fd">[MAP]</div>
-    </div>
-
-    <form class="card" style="flex: 1 1 440px; padding: 36px; display: flex; flex-direction: column; gap: 16px">
-      <p class="eyebrow">Contact</p>
-      <h2 style="margin: 0; font-size: 28px; font-weight: 700">Send us a message</h2>
-      <div style="display: flex; flex-wrap: wrap; gap: 14px">
-        <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
-          <label for="c-name" style="font-size: 14px; font-weight: 600">Name</label>
-          <input id="c-name" class="field" type="text" placeholder="Your name">
-        </div>
-        <div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 6px">
-          <label for="c-phone" style="font-size: 14px; font-weight: 600">Phone</label>
-          <input id="c-phone" class="field" type="tel" placeholder="Your number">
-        </div>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 6px">
-        <label for="c-email" style="font-size: 14px; font-weight: 600">Email</label>
-        <input id="c-email" class="field" type="email" placeholder="you@example.com">
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 6px">
-        <label for="c-topic" style="font-size: 14px; font-weight: 600">Topic</label>
-        <select id="c-topic" class="field">
-          <option>Buying a phone</option>
-          <option>Accessories</option>
-          <option>Trade-in</option>
-          <option>Repairs and support</option>
-        </select>
-      </div>
-      <div style="display: flex; flex-direction: column; gap: 6px">
-        <label for="c-msg" style="font-size: 14px; font-weight: 600">Message</label>
-        <textarea id="c-msg" class="field" rows="5" placeholder="How can we help?" style="padding: 14px 16px; resize: vertical"></textarea>
-      </div>
-      <button type="button" class="btn-primary" style="align-self: flex-start">Send message</button>
-    </form>
   </section>
 
   <footer class="ts-foot">
@@ -323,8 +394,8 @@ a{color:#1d6590}a:hover{color:#155074}
       </nav>
       <nav class="ts-foot-col" aria-label="Help">
         <p class="ts-foot-head">Help</p>
-        <a href="/about">Delivery</a>
-        <a href="/about">Warranty</a>
+        <a href="/about#delivery">Delivery</a>
+        <a href="/about#warranty">Warranty</a>
         <a href="/about">Contact us</a>
       </nav>
       <div class="ts-foot-col">
@@ -357,18 +428,37 @@ a{color:#1d6590}a:hover{color:#155074}
 </div>
 </div>
 </template></x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2700}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3300}}'>
 class Component extends DCLogic {
   renderVals() {
+    const map = (q) => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(q);
     return {
+      // placeholder addresses until TeleStore sends the real ones
+      stores: [
+        { name: 'Divulapitiya store', address: 'Main Street, Divulapitiya', map: map('Main Street, Divulapitiya, Sri Lanka') },
+        { name: 'Second store', address: 'Negombo Road, Minuwangoda', map: map('Negombo Road, Minuwangoda, Sri Lanka') }
+      ],
       values: [
-        { title: 'Genuine, always', text: 'Every phone and accessory is official stock, sold with its full manufacturer warranty.', icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4' },
+        { title: 'Genuine, always', text: 'Every phone and accessory is official stock, sold with a warranty: a company warranty on phones and our own warranty on accessories.', icon: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4' },
         { title: 'Advice, not pressure', text: 'We ask how you use your phone first, then suggest what fits your budget.', icon: 'M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z' },
         { title: 'Here after you buy', text: 'Setup, data transfer, repairs and trade-ins — come back whenever you need us.', icon: 'M20 12a8 8 0 1 1-2.3-5.7M20 4v4h-4' }
       ]
     };
   }
 }
+</script>
+<script>
+// Contact form: opens WhatsApp with the visitor's message, like the Cart does.
+document.addEventListener('submit', function (e) {
+  var form = e.target.closest && e.target.closest('[data-wa-form]');
+  if (!form) return;
+  e.preventDefault();
+  var name = form.elements.name.value.trim();
+  var topic = form.elements.topic.value;
+  var msg = form.elements.message.value.trim();
+  var text = 'Hi TeleStore' + (name ? ', this is ' + name : '') + '.\nTopic: ' + topic + '\n\n' + msg;
+  window.open('https://wa.me/94741354166?text=' + encodeURIComponent(text), '_blank', 'noopener');
+});
 </script>
 </body>
 </html>

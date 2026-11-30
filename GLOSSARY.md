@@ -15,3 +15,15 @@ _Avoid_: share buttons
 **Cart**:
 The visitor's list of phones and accessories, kept in their own browser and shown by the bag button in every page's header. It is sent to the store as one WhatsApp message, and the store replies with one bill. There is no online payment.
 _Avoid_: basket, checkout
+
+**Store**:
+One of TeleStore's two shops: the Divulapitiya store and the second store in Minuwangoda. Both keep the same opening hours and share one phone number for calls and WhatsApp.
+_Avoid_: branch, outlet, location
+
+**Warranty**:
+The cover a customer gets when they buy. Phones carry a company warranty for a set period; accessories carry a separate accessory warranty. The site says it the same way everywhere.
+_Avoid_: manufacturer warranty, guarantee
+
+**Island-wide delivery**:
+Sending an order from a Store to anywhere in Sri Lanka, within 48 hours. The customer orders through the Cart or on WhatsApp.
+_Avoid_: shipping, courier
