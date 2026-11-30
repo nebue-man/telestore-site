@@ -51,7 +51,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 /* hero: flyer carousel (assets/flyers.js) */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .flyers{margin-top:24px}
-.fly-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:28px;background:#e6eef6;aspect-ratio:16/9;outline:0}
+.fly-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:32px;background:#e6eef6;aspect-ratio:1240/500;outline:0}
 .fly-track::-webkit-scrollbar{display:none}
 .fly-track:focus-visible{box-shadow:0 0 0 3px #89cff0}
 .fly-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
@@ -69,6 +69,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 .fly-btn.is-paused .i-play{display:block}
 .fly-btn:focus-visible,.fly-dot:focus-visible{outline:3px solid #89cff0;outline-offset:2px}
 .fly-ctrls .wa-btn{margin-left:8px}
+@media (min-width:1101px){.fly-track{aspect-ratio:auto;height:500px}}
 @media (max-width:760px){.fly-track{border-radius:18px}.fly-dot{width:22px}.fly-ctrls .wa-btn{display:none}}
 @media (prefers-reduced-motion:reduce){.fly-dot::before,.fly-btn{transition:none}}
 @media (max-width:560px){.shop-grid{grid-template-columns:1fr}.shop-art{height:160px}}
@@ -183,16 +184,16 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 
   <main class="wrap">
 
-    <!-- Flyer carousel: the shop's own promotion flyers, 1920x1080 (16:9).
+    <!-- Flyer carousel: the shop's own promotion flyers, 2480x1000 (the old hero banner, 1240x500 on desktop, at 2x).
          To change a flyer, replace its file in assets/flyers/ (or point src at a new JPG/PNG) and write its offer in alt.
          To add one, copy a <div class="fly-slide"> block; dots are made by assets/flyers.js. -->
     <section class="flyers" data-flyers aria-roledescription="carousel" aria-label="Offers at TeleStore">
       <h1 class="vh">TeleStore: brand-new phones and genuine accessories in Divulapitiya</h1>
       <div class="fly-track" data-fly-track tabindex="0">
-        <div class="fly-slide" role="group" aria-roledescription="slide"><img src="assets/flyers/flyer-1.svg" alt="[FLYER 1 OFFER]" width="1920" height="1080"></div>
-        <div class="fly-slide" role="group" aria-roledescription="slide"><img src="assets/flyers/flyer-2.svg" alt="[FLYER 2 OFFER]" width="1920" height="1080" loading="lazy"></div>
-        <div class="fly-slide" role="group" aria-roledescription="slide"><img src="assets/flyers/flyer-3.svg" alt="[FLYER 3 OFFER]" width="1920" height="1080" loading="lazy"></div>
-        <div class="fly-slide" role="group" aria-roledescription="slide"><img src="assets/flyers/flyer-4.svg" alt="[FLYER 4 OFFER]" width="1920" height="1080" loading="lazy"></div>
+        <div class="fly-slide" role="group" aria-roledescription="slide"><img src="assets/flyers/flyer-1.svg" alt="[FLYER 1 OFFER]" width="2480" height="1000"></div>
+        <div class="fly-slide" role="group" aria-roledescription="slide"><img src="assets/flyers/flyer-2.svg" alt="[FLYER 2 OFFER]" width="2480" height="1000" loading="lazy"></div>
+        <div class="fly-slide" role="group" aria-roledescription="slide"><img src="assets/flyers/flyer-3.svg" alt="[FLYER 3 OFFER]" width="2480" height="1000" loading="lazy"></div>
+        <div class="fly-slide" role="group" aria-roledescription="slide"><img src="assets/flyers/flyer-4.svg" alt="[FLYER 4 OFFER]" width="2480" height="1000" loading="lazy"></div>
       </div>
       <div class="fly-bar">
         <div class="fly-dots" data-fly-dots></div>
