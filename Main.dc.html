@@ -4,8 +4,15 @@
 <meta charset="utf-8">
 <title>TeleStore — Home</title>
 <script src="./support.js"></script>
+<link rel="stylesheet" href="assets/cart.css">
+<script src="assets/cart.js" defer></script>
+<link rel="stylesheet" href="assets/hours-bar.css">
+<script src="assets/hours-bar.js" defer></script>
+<script src="assets/warp-text.js" defer></script>
 </head>
 <body>
+<!-- Opening hours bar: outside the page template so a re-render never removes it. Placeholder hours: set them in assets/hours-bar.js -->
+<div class="hours-bar" data-hours-bar><p class="hours-static">Open Monday to Saturday 9:00 AM – 7:30 PM · Sunday 10:00 AM – 3:00 PM</p></div>
 <x-dc><template data-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,11 +24,6 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 .page{min-height:100vh;font-family:Inter,system-ui,sans-serif;color:#0f1b2d;background:#f2f6fa}
 .wrap{width:1240px;max-width:calc(100% - 48px);margin:0 auto}
 
-/* ticker */
-.ticker{height:32px;background:#0d1117;color:#e6ebf1;overflow:hidden;display:flex;align-items:center}
-.tick-track{display:flex;flex:none;gap:36px;padding-right:36px;white-space:nowrap;animation:slide 40s linear infinite}
-.tick{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500}
-.tick-dot{width:6px;height:6px;border-radius:50%;background:#34c46b}
 
 /* nav */
 .nav-wrap{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.88);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #e4e9ef}
@@ -50,22 +52,25 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 .hero{position:relative;margin-top:24px;min-height:500px;border-radius:32px;overflow:hidden;display:grid;grid-template-columns:1.05fr 1fr;align-items:center;gap:24px;padding:56px 64px;background:radial-gradient(ellipse 40% 22% at 72% 12%,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 70%),radial-gradient(ellipse 35% 18% at 20% 92%,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 70%),radial-gradient(ellipse 30% 20% at 92% 70%,rgba(255,255,255,.5) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#5d9fdc 0%,#7eb6e8 55%,#c4e0f7 100%)}
 .hero-sky{position:absolute;inset:0;background:url(assets/4507224203605b741344311305d3d040.jpg) center/cover no-repeat;opacity:.28;mix-blend-mode:soft-light;pointer-events:none}
 .hero-copy{position:relative;z-index:1}
-.eyebrow-pill{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 12px;border-radius:999px;background:rgba(255,255,255,.85);font-size:12px;font-weight:600;color:#0f1b2d}
-.live-dot{width:8px;height:8px;border-radius:50%;background:#22b35e;box-shadow:0 0 0 3px rgba(34,179,94,.2)}
-.hero-h{margin:22px 0 0;font-size:72px;line-height:1.02;font-weight:800;letter-spacing:-2.5px;color:#0f1b2d}
+.hero-h{margin:0;font-size:72px;line-height:1.02;font-weight:800;letter-spacing:-2.5px;color:#0f1b2d}
 .rot{display:inline-block;height:1.08em;overflow:hidden;vertical-align:bottom}
 .rot-in{display:flex;flex-direction:column;animation:rot 9s cubic-bezier(.7,0,.3,1) infinite}
+/* WarpText (assets/warp-text.js) takes the word over when WebGL2 works */
+.rot--gl{position:relative;overflow:visible}.rot--gl .rot-in{animation:none}.rot--gl .rot-in span{color:transparent;text-shadow:none}
+.warp-word{position:absolute;display:block;z-index:1}
 .rot-in span{display:block;height:1.08em;color:#ffffff;text-shadow:0 2px 18px rgba(20,60,110,.35)}
 .hero-p{margin:22px 0 0;max-width:460px;font-size:17px;line-height:1.6;color:#13263d}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 
 .hero-art{position:relative;z-index:1;height:400px}
-.phone-tilt{position:absolute;left:50%;top:50%;width:190px;height:380px;margin:-190px 0 0 -95px;border-radius:38px;padding:8px;background:#0b1019;transform:rotate(-9deg);box-shadow:0 40px 70px rgba(15,40,80,.35),0 0 0 2px rgba(255,255,255,.35)}
-.phone-scr{display:block;width:100%;height:100%;border-radius:31px;background:radial-gradient(ellipse 60% 30% at 35% 30%,rgba(255,255,255,.85) 0%,rgba(255,255,255,0) 70%),radial-gradient(ellipse 50% 25% at 70% 72%,rgba(255,255,255,.7) 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#3d8ad6 0%,#7ab7ea 60%,#cfe6f8 100%)}
-.phone-island{position:absolute;top:18px;left:50%;transform:translateX(-50%);width:64px;height:20px;border-radius:11px;background:#05080e}
-.float-chip{position:absolute;display:flex;flex-direction:column;gap:2px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.92);box-shadow:0 12px 30px rgba(15,40,80,.18);animation:bob 6s ease-in-out infinite}
-.float-chip b{font-size:13px;font-weight:700;color:#0f1b2d}
-.float-chip small{font-size:11px;color:#4a5b6e}
+/* hero art: accessory icons in white bubbles, with three check chips */
+.hero-art.bubbles{height:auto;aspect-ratio:6/4.4;max-height:440px}
+.bub{position:absolute;display:grid;place-items:center;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffffff 0%,#f3f8fd 55%,#dfeaf6 100%);box-shadow:0 24px 50px rgba(20,60,110,.22),inset 0 -6px 14px rgba(120,160,205,.18);animation:bob 7s ease-in-out infinite}
+.bub svg{width:34%;height:auto;stroke:#2f6aa8}
+.hero-chip{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.95);box-shadow:0 10px 26px rgba(15,40,80,.16);font-size:14px;font-weight:600;color:#0f1b2d;white-space:nowrap;z-index:2}
+.hero-chip svg{flex:none;stroke:#1f8a4c}
+@media (max-width:760px){.hero-chip{font-size:12px;padding:7px 10px}}
+@media (max-width:560px){.shop-grid{grid-template-columns:1fr}.shop-art{height:160px}}
 
 /* brands */
 .brands{margin-top:48px;height:84px;border-radius:20px;background:#ffffff;border:1px solid #e6ebf1;overflow:hidden;display:flex;align-items:center;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
@@ -90,35 +95,30 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 .cat-art{position:absolute;right:-18px;bottom:-24px;width:190px;height:190px;color:#0f1b2d;opacity:.9;transition:transform .3s ease}
 .cat:hover .cat-art{transform:rotate(-6deg) scale(1.04)}
 
-/* product cards (kept from earlier design) */
-.lens{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 38%,#56708f 0%,#121a28 48%,#05080e 72%);box-shadow:0 0 0 4px rgba(20,28,42,.55),0 0 0 5px rgba(255,255,255,.25)}
-.t-back{position:absolute;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35),0 14px 26px rgba(0,0,0,.25)}
-.t-cams{position:absolute;border-radius:11px;background:rgba(255,255,255,.18)}
-.t-front{position:absolute;background:#0b1019}
-.scr{display:block;width:100%;height:100%}
-.pc-notch{position:absolute;top:6px;left:50%;transform:translateX(-50%);background:#0e1420}
-.phone-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.lux{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 24px 0;border-radius:24px;background:#ffffff;border:1px solid #e6ebf1;overflow:hidden;transition:transform .3s ease,box-shadow .3s ease}
-.lux:hover{transform:translateY(-4px);box-shadow:0 22px 44px rgba(15,40,80,.12)}
-.lux-name{margin:0;font-size:30px;line-height:1.05;font-weight:700;letter-spacing:-.8px}
-.lux-name a{color:#0f1b2d}
-.lux-tag{margin:8px 0 0;font-size:16px;line-height:1.35;color:#3a4656}
-.lux-ctas{display:flex;justify-content:center;gap:10px;margin-top:20px}
-.btn-learn,.btn-buy{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:12px;font-size:14px;font-weight:600;white-space:nowrap;transition:background .2s ease,transform .2s ease}
-.btn-learn{background:#ffffff;border:1.5px solid #cfd8e2;color:#0f1b2d}
-.btn-learn:hover{background:#f3f7fb;color:#0f1b2d;transform:translateY(-1px)}
-.btn-buy{background:#178a47;border:1.5px solid #178a47;color:#ffffff}
-.btn-buy:hover{background:#127a3e;color:#ffffff;transform:translateY(-1px)}
-.lux-art{position:relative;display:block;width:100%;height:290px;margin-top:24px}
-.lux-shadow{box-shadow:0 24px 40px rgba(20,40,70,.22),0 4px 10px rgba(20,40,70,.12)}
-.shelf-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.lux-sm{padding:24px 14px 18px}
-.lux-sm .lux-name{font-size:18px;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.lux-sm .lux-ctas{gap:6px;width:100%;margin-top:14px}
-.lux-sm .btn-learn,.lux-sm .btn-buy{flex:1;padding:0 6px;font-size:13px}
-.acc-top{display:flex;justify-content:center;margin-bottom:14px}
-.acc-disc{width:92px;height:92px;border-radius:50%;background:radial-gradient(circle at 40% 30%,#ffffff 0%,#e6f4fc 60%,#d3ebf8 100%);box-shadow:inset 0 0 0 1px rgba(63,120,176,.12),0 10px 22px rgba(20,40,70,.12);display:flex;align-items:center;justify-content:center;transition:transform .25s ease}
-.lux-sm:hover .acc-disc{transform:scale(1.05)}
+/* shop sections: filter chips and product cards with Add to cart (cart: assets/cart.js) */
+.sec-sub{margin:10px 0 0;font-size:17px;line-height:1.5;color:#4a5b6e}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 24px}
+.chip{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #dde4ec;background:#ffffff;font:inherit;font-size:15px;font-weight:600;color:#0f1b2d;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease}
+.chip:hover{border-color:#b6c4d3}
+.chip[aria-pressed="true"]{background:#0f1b2d;border-color:#0f1b2d;color:#ffffff}
+.shop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.shop-card{display:flex;flex-direction:column;padding:24px;border-radius:24px;background:#ffffff;border:1px solid #e6ebf1;transition:transform .25s ease,box-shadow .25s ease}
+.shop-card[hidden]{display:none}
+.shop-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(15,40,80,.1)}
+.shop-art{display:grid;place-items:center;height:188px;border-radius:16px;background:linear-gradient(160deg,#eaf2fb 0%,#f6f9fd 100%)}
+.shop-art svg{transition:transform .3s ease}
+.shop-card:hover .shop-art svg{transform:scale(1.06)}
+.shop-cat{margin:20px 0 0;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#1d6590}
+.shop-name{margin:8px 0 0;font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.3px;color:#0f1b2d}
+.shop-detail{margin:6px 0 0;font-size:15px;color:#4a5b6e}
+.shop-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:20px}
+.shop-price{font-size:26px;font-weight:800;letter-spacing:-.5px;color:#0f1b2d}
+.shop-badge{padding:4px 10px;border-radius:999px;background:#e3f4ea;color:#17703b;font-size:13px;font-weight:600}
+.shop-add{display:flex;align-items:center;justify-content:center;min-height:52px;margin-top:14px;border:0;border-radius:12px;background:#0f1b2d;color:#ffffff;font:inherit;font-size:16px;font-weight:600;cursor:pointer;transition:background .2s ease,transform .15s ease}
+.shop-add:hover{background:#1d2e47}
+.shop-add:active{transform:scale(.98)}
+.shop-add.is-added{background:#178a47}
+.add-idle{display:inline-flex;align-items:center;gap:8px}
 
 /* footer */
 .site-foot{margin-top:88px;background:#0d1117;color:#c9d3df}
@@ -130,6 +130,14 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 .foot-col a{color:#c9d3df}
 .foot-col a:hover{color:#89cff0}
 .foot-head{margin:0 0 4px;font-size:13px;font-weight:600;color:#ffffff}
+/* social icons: logos in their own colours on white circles */
+.foot-line{display:flex;align-items:flex-start;gap:8px}
+.foot-ic{flex:none;width:16px;height:16px;margin-top:2px}
+.foot-pad{padding-left:24px}
+.foot-store{display:block;color:#ffffff;font-weight:600}
+.foot-social{display:flex;gap:10px;margin-top:6px}
+.foot-social-i{display:inline-grid;place-items:center;flex:none;width:32px;height:32px;border-radius:50%;background:#ffffff}
+.foot-social-i img{display:block;width:18px;height:18px;object-fit:contain}
 .foot-bottom{max-width:1240px;margin:0 auto;padding:16px 24px 26px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid rgba(160,180,205,.14);font-size:13px;color:#8794a6}
 .foot-bottom a{color:#9aa8ba}
 
@@ -142,23 +150,13 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-100%)}}
 @keyframes rot{0%,28%{transform:translateY(0)}33%,61%{transform:translateY(-1.08em)}66%,94%{transform:translateY(-2.16em)}100%{transform:translateY(-3.24em)}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@media (prefers-reduced-motion:reduce){.tick-track,.brand-track,.rot-in,.float-chip{animation:none}}
+@media (prefers-reduced-motion:reduce){.brand-track,.rot-in,.bub{animation:none}}
 
-@media (max-width:1100px){.search{display:none}.hero{grid-template-columns:1fr;padding:44px 32px}.hero-art{height:380px}.phone-row{grid-template-columns:repeat(2,minmax(0,1fr))}.shelf-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:760px){.menu{display:none}.wa-btn .wa-label{display:none}.hero-h{font-size:46px;letter-spacing:-1.4px}.cats{grid-template-columns:1fr}.phone-row{grid-template-columns:1fr}.shelf-row{grid-template-columns:repeat(2,minmax(0,1fr))}.foot-in{grid-template-columns:1fr 1fr}.sec-h{font-size:30px}.chat-bubble{display:none}}
+@media (max-width:1100px){.search{display:none}.hero{grid-template-columns:1fr;padding:44px 32px}.hero-art{height:380px}.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px){.menu{display:none}.wa-btn .wa-label{display:none}.hero-h{font-size:46px;letter-spacing:-1.4px}.cats{grid-template-columns:1fr}.foot-in{grid-template-columns:1fr 1fr}.sec-h{font-size:30px}.chat-bubble{display:none}}
 </style>
 </helmet>
 <div class="page">
-
-  <div class="ticker" aria-label="Store highlights">
-    <sc-for list="{{ tickerTracks }}" as="t" hint-placeholder-count="2">
-      <div class="tick-track" aria-hidden="{{ t.hidden }}">
-        <sc-for list="{{ ticker }}" as="m" hint-placeholder-count="7">
-          <span class="tick"><span class="tick-dot"></span>{{ m }}</span>
-        </sc-for>
-      </div>
-    </sc-for>
-  </div>
 
   <div class="nav-wrap">
     <header class="wrap nav">
@@ -167,9 +165,9 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
         <span><span class="logo-name">TeleStore</span><span class="logo-tag">Let's Relish The Technology</span></span>
       </a>
       <nav class="menu" aria-label="Main">
+        <a href="/accessories">Accessories</a>
         <a href="/iphone">iPhone</a>
         <a href="/android">Android</a>
-        <a href="/accessories">Accessories</a>
         <a href="/about">Contact</a>
       </nav>
       <div class="nav-right">
@@ -178,10 +176,10 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
           <span style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Search products</span>
           <input type="search" placeholder="Search iPhone, Galaxy, earbuds, chargers…">
         </label>
-        <a class="icon-btn" href="/products" aria-label="Wishlist, 0 items">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"></path></svg>
-          <span class="badge" aria-hidden="true">0</span>
-        </a>
+        <button type="button" class="icon-btn" data-cart-open aria-label="Cart">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7zM9 7V6a3 3 0 0 1 6 0v1"></path></svg>
+          <span class="badge cart-count" aria-hidden="true"></span>
+        </button>
         <a class="wa-btn" href="{{ wa }}">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"></path></svg>
           <span class="wa-label">Chat on WhatsApp</span>
@@ -195,8 +193,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
     <section class="hero" aria-label="Welcome">
       <span class="hero-sky" aria-hidden="true"></span>
       <div class="hero-copy">
-        <span class="eyebrow-pill"><span class="live-dot"></span>Order directly on WhatsApp</span>
-        <h1 class="hero-h">Technology,<br>made <span class="rot"><span class="rot-in"><span>simple.</span><span aria-hidden="true">genuine.</span><span aria-hidden="true">yours.</span><span aria-hidden="true">simple.</span></span></span></h1>
+        <h1 class="hero-h">Technology,<br>made <span class="rot" data-warp-text><span class="rot-in"><span>simple.</span><span aria-hidden="true">genuine.</span><span aria-hidden="true">yours.</span><span aria-hidden="true">simple.</span></span></span></h1>
         <p class="hero-p">Brand-new iPhones, Android phones and genuine accessories in Divulapitiya. Pick what you like, message us, and we’ll handle the rest.</p>
         <div class="hero-ctas">
           <a class="wa-btn lg" href="{{ wa }}">
@@ -206,11 +203,15 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
           <a class="dark-btn" href="/products">Explore phones</a>
         </div>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <span class="phone-tilt"><span class="phone-scr"></span><span class="phone-island"></span></span>
-        <span class="float-chip" style="left: 8%; top: 8%"><b>Company warranty</b><small>[WARRANTY PERIOD]</small></span>
-        <span class="float-chip" style="right: 2%; top: 38%; animation-delay: -2s"><b>Quick WhatsApp replies</b><small>074 135 4166</small></span>
-        <span class="float-chip" style="left: 14%; bottom: 6%; animation-delay: -4s"><b>Island-wide delivery</b><small>[DELIVERY TIME]</small></span>
+      <div class="hero-art bubbles" aria-hidden="true">
+        <span class="bub" style="left: 34%; top: 0; width: 34%"><!-- earbuds --><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6a3 3 0 0 1 3 3v6a2 2 0 0 1-4 0V9M17 6a3 3 0 0 0-3 3v6a2 2 0 0 0 4 0V9M5 9a2 2 0 0 1 2-3M19 9a2 2 0 0 0-2-3"/></svg></span>
+        <span class="bub" style="left: 2%; top: 38%; width: 24%; animation-delay: -2s"><!-- charger --><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h10v11a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3zM10 3V1M14 3V1M12 17v6M10 8l-1 3h3l-1 3"/></svg></span>
+        <span class="bub" style="right: 0; top: 28%; width: 27%; animation-delay: -4s"><!-- power bank --><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="17" height="10" rx="2"/><path d="M22 11v2M11.5 9l-2.5 3h4l-2.5 3"/></svg></span>
+        <span class="bub" style="left: 37%; bottom: 0; width: 21%; animation-delay: -1s"><!-- case --><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2h8a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zM9 5h2v2H9z"/></svg></span>
+        <span class="bub" style="right: 10%; bottom: 2%; width: 17%; animation-delay: -3s"><!-- smartwatch --><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6l1 4H8zM8 18h8l-1 4H9zM7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM12 9v3l2 1"/></svg></span>
+        <span class="hero-chip" style="left: 0; top: 2%"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>[WARRANTY PERIOD] warranty</span>
+        <span class="hero-chip" style="right: 0; top: 2%"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Delivered in 48 hours</span>
+        <span class="hero-chip" style="left: 0; bottom: 14%"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>Island-wide delivery</span>
       </div>
     </section>
 
@@ -225,7 +226,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
     </div>
 
     <section class="sec" aria-labelledby="cats-h">
-      <div class="sec-head"><h2 class="sec-h" id="cats-h">iPhone. Android. Accessories.</h2></div>
+      <div class="sec-head"><h2 class="sec-h" id="cats-h">Accessories. iPhone. Android.</h2></div>
       <div class="cats">
         <sc-for list="{{ cats }}" as="c" hint-placeholder-count="3">
           <a class="cat" href="{{ c.href }}" style="background: {{ c.bg }}">
@@ -239,52 +240,49 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
       </div>
     </section>
 
-    <section class="sec" aria-labelledby="phones-h">
+    <section class="sec" aria-labelledby="acc-h" data-filter-group>
       <div class="sec-head">
-        <div><p class="sec-eyebrow">Phones</p><h2 class="sec-h" id="phones-h">New this month</h2></div>
-        <a class="sec-link" href="/products">View all phones →</a>
+        <div><p class="sec-eyebrow">Accessories</p><h2 class="sec-h" id="acc-h">Everything your phone needs</h2><p class="sec-sub">Add as many items as you like. You’ll get one bill for the whole cart.</p></div>
+        <a class="sec-link" href="/accessories">View all accessories →</a>
       </div>
-      <div class="phone-row">
-        <sc-for list="{{ phones }}" as="v" hint-placeholder-count="6">
-          <article class="lux">
-            <h3 class="lux-name"><a href="{{ v.href }}">{{ v.name }}</a></h3>
-            <p class="lux-tag">{{ v.short }}</p>
-            <div class="lux-ctas">
-              <a class="btn-learn" href="{{ v.href }}">Learn more</a>
-              <a class="btn-buy" href="{{ wa }}">Order on WhatsApp</a>
-            </div>
-            <a class="lux-art" href="{{ v.href }}" aria-label="View {{ v.name }}">
-              <sc-if value="{{ v.isTablet }}" hint-placeholder-val="{{ false }}">
-                <span class="t-front lux-shadow" style="left: calc(50% - 150px); top: 40px; width: 300px; height: 206px; border-radius: 18px; padding: 9px"><span class="scr" style="border-radius: 11px; background: {{ v.screen }}"></span></span>
-              </sc-if>
-              <sc-if value="{{ v.isPhone }}" hint-placeholder-val="{{ true }}">
-                <span class="t-back lux-shadow" style="left: calc(50% - 116px); top: 14px; width: 112px; height: 250px; border-radius: 24px; background: {{ v.back }}">
-                  <span class="t-cams" style="left: 9px; top: 9px; width: 56px; height: 56px; border-radius: 15px"><span class="lens" style="left: 6px; top: 6px; width: 20px; height: 20px"></span><span class="lens" style="left: 6px; top: 30px; width: 20px; height: 20px"></span><span class="lens" style="left: 30px; top: 18px; width: 20px; height: 20px"></span></span>
-                </span>
-                <span class="t-front lux-shadow" style="left: calc(50% - 14px); top: 40px; width: 130px; height: 250px; border-radius: 24px; padding: 5px"><span class="scr" style="border-radius: 19px; background: {{ v.screen }}"></span><span class="pc-notch" style="top: 8px; width: 34px; height: 8px; border-radius: 6px"></span></span>
-              </sc-if>
-            </a>
+      <div class="chips" role="group" aria-label="Filter accessories">
+        <sc-for list="{{ accChips }}" as="c" hint-placeholder-count="6">
+          <button type="button" class="chip" data-filter="{{ c.key }}" aria-pressed="{{ c.pressed }}">{{ c.label }}</button>
+        </sc-for>
+      </div>
+      <div class="shop-grid">
+        <sc-for list="{{ shopAcc }}" as="p" hint-placeholder-count="8">
+          <article class="shop-card" data-card data-cat="{{ p.cat }}">
+            <div class="shop-art"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#2f6aa8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ p.icon }}"></path></svg></div>
+            <p class="shop-cat">{{ p.catLabel }}</p>
+            <h3 class="shop-name">{{ p.name }}</h3>
+            <p class="shop-detail">{{ p.detail }}</p>
+            <div class="shop-row"><span class="shop-price">[PRICE]</span><span class="shop-badge">Warranty</span></div>
+            <button type="button" class="shop-add" data-cart-add data-id="{{ p.id }}" data-name="{{ p.name }}" data-detail="{{ p.detail }}" aria-label="Add {{ p.name }} to cart"><span class="add-idle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7zM9 7V6a3 3 0 0 1 6 0v1"></path></svg>Add to cart</span><span class="add-done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Added</span></button>
           </article>
         </sc-for>
       </div>
     </section>
 
-    <section class="sec" aria-labelledby="acc-h">
+    <section class="sec" aria-labelledby="phones-h" data-filter-group>
       <div class="sec-head">
-        <div><p class="sec-eyebrow">Accessories</p><h2 class="sec-h" id="acc-h">Genuine add-ons</h2></div>
-        <a class="sec-link" href="/accessories">View all accessories →</a>
+        <div><p class="sec-eyebrow">Phones</p><h2 class="sec-h" id="phones-h">iPhone and Android phones</h2><p class="sec-sub">Brand new, with company warranty. Add a phone and its accessories to the same cart.</p></div>
+        <a class="sec-link" href="/products">View all phones →</a>
       </div>
-      <div class="shelf-row">
-        <sc-for list="{{ accessories }}" as="a" hint-placeholder-count="5">
-          <article class="lux lux-sm">
-            <a class="acc-top" href="/accessories" aria-label="{{ a.name }}">
-              <span class="acc-disc"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#3f78b0" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ a.icon }}"></path></svg></span>
-            </a>
-            <h3 class="lux-name"><a href="/accessories">{{ a.name }}</a></h3>
-            <div class="lux-ctas">
-              <a class="btn-learn" href="/accessories">Details</a>
-              <a class="btn-buy" href="{{ wa }}">Order</a>
-            </div>
+      <div class="chips" role="group" aria-label="Filter phones">
+        <sc-for list="{{ phoneChips }}" as="c" hint-placeholder-count="6">
+          <button type="button" class="chip" data-filter="{{ c.key }}" aria-pressed="{{ c.pressed }}">{{ c.label }}</button>
+        </sc-for>
+      </div>
+      <div class="shop-grid">
+        <sc-for list="{{ shopPhones }}" as="p" hint-placeholder-count="8">
+          <article class="shop-card" data-card data-cat="{{ p.cat }}">
+            <div class="shop-art"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#2f6aa8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ p.icon }}"></path></svg></div>
+            <p class="shop-cat">{{ p.catLabel }}</p>
+            <h3 class="shop-name">{{ p.name }}</h3>
+            <p class="shop-detail">{{ p.detail }}</p>
+            <div class="shop-row"><span class="shop-price">[PRICE]</span><span class="shop-badge">Warranty</span></div>
+            <button type="button" class="shop-add" data-cart-add data-id="{{ p.id }}" data-name="{{ p.name }}" data-detail="{{ p.detail }}" aria-label="Add {{ p.name }} to cart"><span class="add-idle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7zM9 7V6a3 3 0 0 1 6 0v1"></path></svg>Add to cart</span><span class="add-done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Added</span></button>
           </article>
         </sc-for>
       </div>
@@ -315,9 +313,19 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
       </nav>
       <div class="foot-col">
         <p class="foot-head">Visit us</p>
-        <span>Divulapitiya, Gampaha</span>
-        <span>[OPENING HOURS]</span>
-        <a href="{{ wa }}">074 135 4166 (WhatsApp)</a>
+        <!-- Store addresses: placeholders (road and town only) until TeleStore sends the real ones -->
+        <span class="foot-line"><img class="foot-ic" src="assets/icons/map-pin.svg" alt="" width="16" height="16"><span><b class="foot-store">Divulapitiya store</b>Main Street, Divulapitiya</span></span>
+        <span class="foot-line"><img class="foot-ic" src="assets/icons/map-pin.svg" alt="" width="16" height="16"><span><b class="foot-store">Second store</b>Negombo Road, Minuwangoda</span></span>
+        <!-- placeholder hours, same as assets/hours-bar.js -->
+        <span class="foot-pad">Mon–Sat 9:00 AM – 7:30 PM<br>Sun 10:00 AM – 3:00 PM</span>
+        <a class="foot-line" href="tel:+94741354166"><img class="foot-ic" src="assets/icons/phone.svg" alt="" width="16" height="16">074 135 4166 (Call)</a>
+        <a class="foot-line" href="{{ wa }}"><img class="foot-ic" src="assets/icons/whatsapp.svg" alt="" width="16" height="16">074 135 4166 (WhatsApp)</a>
+        <!-- Social icons: plain icons until TeleStore sends its account links; then wrap each img in <a href="..." aria-label="TeleStore on ..."> -->
+        <div class="foot-social">
+          <span class="foot-social-i"><img src="assets/icons/tiktok.svg" alt="TikTok" width="18" height="18"></span>
+          <span class="foot-social-i"><img src="assets/icons/facebook.svg" alt="Facebook" width="18" height="18"></span>
+          <span class="foot-social-i"><img src="assets/icons/instagram.svg" alt="Instagram" width="18" height="18"></span>
+        </div>
       </div>
     </div>
     <div class="foot-bottom">
@@ -338,19 +346,6 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2950}}'>
 class Component extends DCLogic {
   renderVals() {
-    const blueScreen = 'radial-gradient(ellipse 38% 9% at 50% 47%,#bfe2ff 0%,#4f9bff 40%,rgba(30,80,220,0) 100%),linear-gradient(135deg,rgba(0,0,0,0) 30%,rgba(90,160,255,.55) 42%,rgba(0,0,0,0) 54%),linear-gradient(170deg,#05124a 0%,#0d2fb0 45%,#09228a 70%,#040c33 100%)';
-    const pinkScreen = 'radial-gradient(ellipse 70% 40% at 30% 25%,#e2476f 0%,rgba(226,71,111,0) 70%),radial-gradient(ellipse 60% 45% at 70% 70%,#8a4fd6 0%,rgba(138,79,214,0) 70%),linear-gradient(160deg,#2a1630 0%,#3a2150 50%,#1b1230 100%)';
-    const tabScreen = 'radial-gradient(ellipse 60% 50% at 30% 40%,rgba(137,207,240,.85) 0%,rgba(137,207,240,0) 70%),radial-gradient(ellipse 50% 50% at 75% 65%,rgba(176,156,230,.8) 0%,rgba(176,156,230,0) 70%),linear-gradient(160deg,#0d1b3a 0%,#1d3a6e 100%)';
-    const P = '/product';
-    const phone = (o) => Object.assign({ href: P, isPhone: true, isTablet: false }, o);
-    const phones = [
-      phone({ name: 'Stratus Pro', short: 'Brighter skies, sharper shots.', back: 'linear-gradient(160deg,#d6e3f0 0%,#a9bfd6 45%,#7f9bbb 100%)', screen: blueScreen }),
-      phone({ name: 'Aero Max', short: 'Big screen. All-day battery.', back: 'linear-gradient(160deg,#47526b 0%,#262e40 50%,#121722 100%)', screen: pinkScreen }),
-      phone({ name: 'Nimbus 12', short: 'Small in size. Big on value.', back: 'linear-gradient(160deg,#d6e4f2,#97b2cf)', screen: blueScreen }),
-      phone({ name: 'Cirrus Lite', short: 'Everyday essentials, done right.', back: 'linear-gradient(160deg,#e6d9f6 0%,#b8a3d6 50%,#8a6cc2 100%)', screen: pinkScreen }),
-      phone({ name: 'Horizon Tab 11', short: 'A big screen for work and play.', href: '/products', isPhone: false, isTablet: true, back: '', screen: tabScreen }),
-      phone({ name: 'Zephyr 5G', short: 'Fast 5G for less.', back: 'linear-gradient(160deg,#f3e3cf 0%,#d9b98f 55%,#b48d5c 100%)', screen: blueScreen })
-    ];
     const I = {
       buds: 'M7 6a3 3 0 0 1 3 3v6a2 2 0 0 1-4 0V9M17 6a3 3 0 0 0-3 3v6a2 2 0 0 0 4 0V9M5 9a2 2 0 0 1 2-3M19 9a2 2 0 0 0-2-3',
       watch: 'M9 2h6l1 4H8zM8 18h8l-1 4H9zM7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM12 9v3l2 1',
@@ -358,27 +353,46 @@ class Component extends DCLogic {
       case: 'M8 2h8a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zM9 5h2v2H9z',
       glass: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
       phone: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2',
+      cable: 'M6 3v5a6 6 0 0 0 12 0V3M4 3h4M16 3h4M12 14v7',
+      car: 'M9 2h6v4H9zM8 6h8l-1 9H9zM12 15v7M12.5 8.5l-1.5 2.5h2l-1.5 2.5',
+      battery: 'M4 7h13a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM22 11v2M11.5 9l-2.5 3h4l-2.5 3',
       android: 'M7 4h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM10 2v2M14 2v2M10 18h4'
     };
+    const item = (id, cat, catLabel, name, icon, detail) => ({ id, cat, catLabel, name, icon, detail: detail || '[BRAND / MODEL]' });
+    const chips = (list) => list.map(([key, label], i) => ({ key, label, pressed: i === 0 ? 'true' : 'false' }));
     const brands = ['Apple', 'Samsung', 'Google', 'Xiaomi', 'OPPO', 'vivo', 'Honor', 'JBL'];
     return {
       wa: 'https://wa.me/94741354166',
-      ticker: ['Island-wide delivery [CONFIRM]', 'Genuine products', 'Expert advice', 'Divulapitiya, Gampaha', 'Order on WhatsApp', 'Company warranty'],
       tickerTracks: [{ hidden: 'false' }, { hidden: 'true' }],
       brands,
       brandList: brands.join(', '),
       cats: [
+        { eyebrow: 'ACCESSORIES', title: 'Accessories', desc: 'EarPods, chargers, cables, power banks and cases.', href: '/accessories', bg: '#e6f0fb', icon: I.buds },
         { eyebrow: 'IPHONE', title: 'iPhone', desc: 'The latest iPhone models, brand new with warranty.', href: '/iphone', bg: '#f5f6f8', icon: I.phone },
-        { eyebrow: 'ANDROID', title: 'Android phones', desc: 'Samsung, Huawei, OPPO, Sony, Xiaomi and OnePlus.', href: '/android', bg: '#f1f3f6', icon: I.android },
-        { eyebrow: 'ACCESSORIES', title: 'Accessories', desc: 'EarPods, chargers, cables, power banks and cases.', href: '/accessories', bg: '#e6f0fb', icon: I.buds }
+        { eyebrow: 'ANDROID', title: 'Android phones', desc: 'Samsung, Huawei, OPPO, Sony, Xiaomi and OnePlus.', href: '/android', bg: '#f1f3f6', icon: I.android }
       ],
-      phones,
-      accessories: [
-        { name: 'Breeze Buds', icon: I.buds },
-        { name: 'Drift Watch', icon: I.watch },
-        { name: 'Cloud Charge', icon: I.charger },
-        { name: 'Halo Case', icon: I.case },
-        { name: 'Skyshield Glass', icon: I.glass }
+      // shop sections: placeholders until TeleStore sends real stock, models and prices
+      accChips: chips([['all', 'All'], ['chargers', 'Chargers'], ['cables', 'Cables'], ['audio', 'Earbuds & audio'], ['cases', 'Cases & protection'], ['power', 'Power banks'], ['watches', 'Smart watches']]),
+      shopAcc: [
+        item('acc-wall-charger', 'chargers', 'Chargers', 'Fast wall charger', I.charger),
+        item('acc-car-charger', 'chargers', 'Chargers', 'Car charger', I.car),
+        item('acc-usbc-cable', 'cables', 'Cables', 'USB-C to USB-C cable', I.cable),
+        item('acc-lightning-cable', 'cables', 'Cables', 'USB-C to Lightning cable', I.cable),
+        item('acc-earbuds', 'audio', 'Earbuds & audio', 'Wireless earbuds', I.buds),
+        item('acc-case', 'cases', 'Cases & protection', 'Phone case', I.case),
+        item('acc-power-bank', 'power', 'Power banks', 'Power bank', I.battery),
+        item('acc-smartwatch', 'watches', 'Smart watches', 'Smartwatch', I.watch)
+      ],
+      phoneChips: chips([['all', 'All'], ['iphone', 'iPhone'], ['samsung', 'Samsung'], ['honor', 'Honor'], ['android', 'Other Android']]),
+      shopPhones: [
+        item('ph-iphone-a', 'iphone', 'iPhone', '[iPhone MODEL A]', I.phone, '[STORAGE / COLOUR]'),
+        item('ph-iphone-b', 'iphone', 'iPhone', '[iPhone MODEL B]', I.phone, '[STORAGE / COLOUR]'),
+        item('ph-samsung-a', 'samsung', 'Samsung', '[Samsung MODEL A]', I.android, '[STORAGE / COLOUR]'),
+        item('ph-samsung-b', 'samsung', 'Samsung', '[Samsung MODEL B]', I.android, '[STORAGE / COLOUR]'),
+        item('ph-honor-a', 'honor', 'Honor', '[Honor MODEL A]', I.android, '[STORAGE / COLOUR]'),
+        item('ph-honor-b', 'honor', 'Honor', '[Honor MODEL B]', I.android, '[STORAGE / COLOUR]'),
+        item('ph-android-a', 'android', 'Other Android', '[Android MODEL A]', I.android, '[BRAND / STORAGE]'),
+        item('ph-android-b', 'android', 'Other Android', '[Android MODEL B]', I.android, '[BRAND / STORAGE]')
       ]
     };
   }

@@ -1,1 +1,5 @@
 .vercel
+shots/
+.claude/
+.taste-skill/
+skills-lock.json

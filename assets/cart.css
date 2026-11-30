@@ -1,0 +1,45 @@
+/* TeleStore cart: header count, cart panel, and the add button's "Added" state. Shared by every page. */
+
+/* the header bag: a <button> styled like the old icon link */
+[data-cart-open]{padding:0;font:inherit;cursor:pointer}
+/* the count comes from cart.js through --cart-n on <html>; hidden while the cart is empty */
+.cart-count::after{content:var(--cart-n,"0")}
+html:not([data-cart-has]) .cart-count{display:none}
+
+.cart-lock,.cart-lock body{overflow:hidden}
+.cart-layer{position:fixed;inset:0;z-index:100;font-family:Inter,system-ui,sans-serif;color:#0f1b2d}
+.cart-layer[hidden]{display:none}
+.cart-shade{position:absolute;inset:0;background:rgba(13,17,23,.45);animation:cart-fade .2s ease}
+.cart-panel{position:absolute;top:0;right:0;bottom:0;width:min(420px,100%);display:flex;flex-direction:column;background:#ffffff;box-shadow:-20px 0 50px rgba(15,40,80,.18);animation:cart-in .25s cubic-bezier(.2,.8,.2,1)}
+.cart-head{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid #e6ebf1}
+.cart-head h2{margin:0;font-size:22px;font-weight:700;letter-spacing:-.4px}
+.cart-x{display:grid;place-items:center;width:40px;height:40px;border:0;border-radius:10px;background:#f2f6fa;color:#0f1b2d;cursor:pointer}
+.cart-x:hover{background:#e6edf5}
+.cart-list{flex:1;overflow:auto;margin:0;padding:8px 24px;list-style:none}
+.cart-empty{padding:32px 0;font-size:15px;line-height:1.6;color:#4a5b6e}
+.cart-item{display:grid;grid-template-columns:1fr auto;gap:10px 12px;align-items:center;padding:16px 0;border-bottom:1px solid #eef2f6}
+.cart-info{display:flex;flex-direction:column;gap:2px;min-width:0}
+.cart-name{font-size:15px;font-weight:600}
+.cart-detail{font-size:13px;color:#5b6b7d}
+.cart-qty{display:flex;align-items:center;gap:4px;border:1px solid #dde4ec;border-radius:10px;padding:2px}
+.cart-qty button{width:32px;height:32px;border:0;border-radius:8px;background:transparent;font-size:18px;line-height:1;color:#0f1b2d;cursor:pointer}
+.cart-qty button:hover{background:#f2f6fa}
+.cart-qty span{min-width:22px;text-align:center;font-size:14px;font-weight:600}
+.cart-rm{grid-column:1;justify-self:start;padding:0;border:0;background:none;font:inherit;font-size:13px;color:#1d6590;cursor:pointer}
+.cart-rm:hover{text-decoration:underline}
+.cart-foot{display:flex;flex-direction:column;gap:12px;padding:20px 24px 24px;border-top:1px solid #e6ebf1}
+.cart-foot[hidden]{display:none}
+.cart-note{margin:0;font-size:13px;line-height:1.5;color:#4a5b6e}
+.cart-send{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:12px;background:#178a47;color:#ffffff;font-size:16px;font-weight:600;text-decoration:none}
+.cart-send:hover{background:#127a3e;color:#ffffff;text-decoration:none}
+.cart-clear{align-self:center;padding:6px;border:0;background:none;font:inherit;font-size:13px;color:#5b6b7d;cursor:pointer}
+.cart-clear:hover{color:#0f1b2d;text-decoration:underline}
+.cart-x:focus-visible,.cart-qty button:focus-visible,.cart-rm:focus-visible,.cart-send:focus-visible,.cart-clear:focus-visible,[data-cart-open]:focus-visible,[data-cart-add]:focus-visible,[data-filter]:focus-visible{outline:2px solid #1d6590;outline-offset:2px}
+@keyframes cart-in{from{transform:translateX(100%)}to{transform:none}}
+@keyframes cart-fade{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.cart-panel,.cart-shade{animation:none}}
+
+/* add button: swaps its label for "Added" for a moment after a click */
+[data-cart-add] .add-done{display:none}
+[data-cart-add].is-added .add-idle{display:none}
+[data-cart-add].is-added .add-done{display:inline-flex;align-items:center;gap:8px}
