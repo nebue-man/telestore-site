@@ -1,20 +1,76 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/", "destination": "/Main.dc.html" },
-    { "source": "/iphone", "destination": "/iPhone.dc.html" },
-    { "source": "/android", "destination": "/Android.dc.html" },
-    { "source": "/samsung", "destination": "/Samsung.dc.html" },
-    { "source": "/honor", "destination": "/Honor.dc.html" },
-    { "source": "/accessories", "destination": "/Accessories.dc.html" },
-    { "source": "/products", "destination": "/Products.dc.html" },
-    { "source": "/product", "destination": "/ProductDetail.dc.html" },
-    { "source": "/about", "destination": "/About.dc.html" }
+    {
+      "source": "/",
+      "destination": "/Main.dc.html"
+    },
+    {
+      "source": "/iphone",
+      "destination": "/iPhone.dc.html"
+    },
+    {
+      "source": "/android",
+      "destination": "/Android.dc.html"
+    },
+    {
+      "source": "/samsung",
+      "destination": "/Samsung.dc.html"
+    },
+    {
+      "source": "/honor",
+      "destination": "/Honor.dc.html"
+    },
+    {
+      "source": "/accessories",
+      "destination": "/Accessories.dc.html"
+    },
+    {
+      "source": "/accessories/chargers-cables",
+      "destination": "/Category.dc.html"
+    },
+    {
+      "source": "/accessories/earbuds-audio",
+      "destination": "/Category.dc.html"
+    },
+    {
+      "source": "/accessories/cases-protection",
+      "destination": "/Category.dc.html"
+    },
+    {
+      "source": "/accessories/power-banks",
+      "destination": "/Category.dc.html"
+    },
+    {
+      "source": "/accessories/smart-watches",
+      "destination": "/Category.dc.html"
+    },
+    {
+      "source": "/brands",
+      "destination": "/Brands.dc.html"
+    },
+    {
+      "source": "/products",
+      "destination": "/Products.dc.html"
+    },
+    {
+      "source": "/product",
+      "destination": "/ProductDetail.dc.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/About.dc.html"
+    }
   ],
   "headers": [
     {
       "source": "/assets/(slides|flyers)/(.*)",
-      "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
     }
   ]
 }

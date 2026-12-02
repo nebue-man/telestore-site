@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TeleStore — Home</title>
+<script src="assets/accessories.js"></script>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="assets/cart.css">
 <script src="assets/cart.js" defer></script>
@@ -281,7 +282,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
       </div>
     </div>
     <!-- Wholesale and KOKO cards: filled by assets/foot-cards.js -->
-    <div class="fc" data-foot-cards data-dc-keep></div>
+    <div class="fc" data-foot-cards data-dc-keep data-ac-skip></div>
     <div class="foot-bottom">
       <span>© [YEAR] TeleStore. All rights reserved.</span>
       <span><a href="/about">Privacy</a> · <a href="/about">Terms</a></span>
@@ -312,6 +313,7 @@ class Component extends DCLogic {
       battery: 'M4 7h13a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM22 11v2M11.5 9l-2.5 3h4l-2.5 3',
       android: 'M7 4h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM10 2v2M14 2v2M10 18h4'
     };
+    const ACC = window.TeleStoreAccessories;
     const item = (id, cat, catLabel, name, icon, detail) => ({ id, cat, catLabel, name, icon, detail: detail || '[BRAND / MODEL]' });
     const chips = (list) => list.map(([key, label], i) => ({ key, label, pressed: i === 0 ? 'true' : 'false' }));
     return {
@@ -322,17 +324,9 @@ class Component extends DCLogic {
         { eyebrow: 'ANDROID', title: 'Android', desc: 'Samsung, Huawei, OPPO, Sony, Xiaomi and OnePlus.', href: '/android', bg: '#f1f3f6', icon: I.android }
       ],
       // shop sections: placeholders until TeleStore sends real stock, models and prices
-      accChips: chips([['all', 'All'], ['chargers', 'Chargers'], ['cables', 'Cables'], ['audio', 'Earbuds & audio'], ['cases', 'Cases & protection'], ['power', 'Power banks'], ['watches', 'Smart watches']]),
-      shopAcc: [
-        item('acc-wall-charger', 'chargers', 'Chargers', 'Fast wall charger', I.charger),
-        item('acc-car-charger', 'chargers', 'Chargers', 'Car charger', I.car),
-        item('acc-usbc-cable', 'cables', 'Cables', 'USB-C to USB-C cable', I.cable),
-        item('acc-lightning-cable', 'cables', 'Cables', 'USB-C to Lightning cable', I.cable),
-        item('acc-earbuds', 'audio', 'Earbuds & audio', 'Wireless earbuds', I.buds),
-        item('acc-case', 'cases', 'Cases & protection', 'Phone case', I.case),
-        item('acc-power-bank', 'power', 'Power banks', 'Power bank', I.battery),
-        item('acc-smartwatch', 'watches', 'Smart watches', 'Smartwatch', I.watch)
-      ],
+      // accessories: the products marked home: true in assets/accessories.js, filtered by Accessory category
+      accChips: chips([["all", "All"]].concat(ACC.categories.map(c => [c.slug, c.name]))),
+      shopAcc: ACC.products.filter(p => p.home).map(ACC.card).map(c => item(c.id, c.cat, c.catName, c.cartName, c.icon, c.model)),
       phoneChips: chips([['all', 'All'], ['iphone', 'iPhone'], ['samsung', 'Samsung'], ['honor', 'Honor'], ['android', 'Other Android']]),
       shopPhones: [
         item('ph-iphone-a', 'iphone', 'iPhone', '[iPhone MODEL A]', I.phone, '[STORAGE / COLOUR]'),

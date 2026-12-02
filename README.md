@@ -1,6 +1,6 @@
 # TeleStore website
 
-Static site (9 pages). No build step: Vercel serves the files as they are.
+Static site (11 pages). No build step: Vercel serves the files as they are.
 
 ## Pages and URLs
 
@@ -14,11 +14,17 @@ Short URLs are mapped to the page files in `vercel.json`.
 | `/samsung` | Samsung.dc.html | Samsung |
 | `/honor` | Honor.dc.html | Honor |
 | `/accessories` | Accessories.dc.html | Accessories |
+| `/accessories/chargers-cables`, `/accessories/earbuds-audio`, `/accessories/cases-protection`, `/accessories/power-banks`, `/accessories/smart-watches` | Category.dc.html | One page for the five Accessory categories (reads the category from the address) |
+| `/brands` | Brands.dc.html | Accessories by brand; `/brands#anker` opens with Anker picked |
 | `/products` | Products.dc.html | All products |
 | `/product` | ProductDetail.dc.html | Product detail |
 | `/about` | About.dc.html | About / Contact |
 
-Adding a page: create the `.dc.html` file, add a rewrite to `vercel.json`, and link to its
+Category.dc.html and Brands.dc.html are served one folder deep, so they link every file from the
+site root (`/assets/...`, `/support.js`).
+
+Adding a page: create the `.dc.html` file, add a rewrite to `vercel.json` (and `serve.json` for
+the local preview), and link to its
 short URL (e.g. `href="/new-page"`).
 
 ## Deploy on Vercel
@@ -82,3 +88,45 @@ visit, so text changes show up straight away.
 
 Videos play only while their slide is showing. Under "reduce motion" the slideshow starts
 paused and nothing animates; visitors can still press play or step through the slides.
+
+## How to edit accessories
+
+Every accessory lives in one file, `assets/accessories.js`. The Accessories page, the five
+category pages, the Brands page and the Home "Everything your phone needs" grid all read it.
+
+**Add a product:** copy a line in `PRODUCTS` and change it:
+
+```js
+//  id (unique, also the cart id)  category       brand    type           name                 icon    on Home?
+P('anker-pocket-power-bank',      'power-banks', 'anker', 'Pocket size', 'Pocket power bank', 'bank', true),
+```
+
+- The category, brand and icon must be ones listed in `CATEGORIES`, `BRANDS` and `ICONS`.
+- The type must be one of that category's `types`, spelled exactly the same.
+- The cart shows the item as "<Brand> <name>", so leave the brand out of the name.
+- `true` at the end also shows it on the Home page (keep that to about 8 products).
+
+**Set the model and price:** add `{ model, priceLkr }` at the end of the line. The price is plain
+rupees, with no commas:
+
+```js
+P('anker-pocket-power-bank', 'power-banks', 'anker', 'Pocket size', 'Pocket power bank', 'bank', true, { model: 'A1263', priceLkr: 4500 }),
+```
+
+It shows as "Rs 4,500". Until then the card shows [MODEL] and [PRICE]. Price sorting always puts
+items without a price last.
+
+**Accessory warranty:** once the store confirms the period, set `WARRANTY_PERIOD` at the top of
+the file (e.g. `'6-month'`). The banner tags then read "6-month warranty" instead of
+"Accessory warranty".
+
+**Brand logos:** put the official file in `assets/brands/<slug>.svg` (or `.png`), e.g.
+`assets/brands/anker.svg`, and set that brand's `logo` in `BRANDS` to `'/assets/brands/anker.svg'`.
+Until then the brand name is shown as text, and the Brands page banner shows its initial on the
+brand colour.
+
+**KOKO logo:** put it in `assets/brands/koko.svg` and set `KOKO_LOGO` in `assets/foot-cards.js`
+to `'/assets/brands/koko.svg'`. The footer badge shows the word KOKO until then.
+
+**Footer cards:** the Wholesale and KOKO cards are written once, in `assets/foot-cards.js`. Each
+page's footer has an empty `<div class="fc" data-foot-cards ...>` that the script fills.

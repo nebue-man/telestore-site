@@ -79,8 +79,13 @@
   };
 
   // Sample products: generic names until the store sends its real stock list.
-  var P = function (id, cat, brand, type, name, icon, home) {
-    return { id: id, cat: cat, brand: brand, type: type, name: name, model: '[MODEL]', priceLkr: null, icon: icon, home: !!home };
+  // P(id, cat, brand, type, name, icon, home, more): `more` sets the model and price, e.g.
+  // P('anker-pocket-power-bank', ..., 'bank', true, { model: 'A1263', priceLkr: 4500 })
+  var P = function (id, cat, brand, type, name, icon, home, more) {
+    more = more || {};
+    return { id: id, cat: cat, brand: brand, type: type, name: name,
+      model: more.model || '[MODEL]', priceLkr: typeof more.priceLkr === 'number' ? more.priceLkr : null,
+      icon: icon, home: !!home };
   };
   var PRODUCTS = [
     P('apple-usbc-wall-charger',     'chargers-cables',  'apple',   'Wall chargers',     'USB-C fast wall charger',     'charger'),

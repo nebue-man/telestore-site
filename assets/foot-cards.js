@@ -1,7 +1,8 @@
 /* Footer cards on every page: "Wholesale & bulk orders" and "Pay in 3 with KOKO".
-   Each page's footer holds an empty <div class="fc" data-foot-cards data-dc-keep></div> between
+   Each page's footer holds an empty <div class="fc" data-foot-cards data-dc-keep data-ac-skip></div> between
    its link columns and the copyright bar; this script fills it. data-dc-keep makes the page's
-   re-renders leave the filled cards alone. Styles: assets/foot-cards.css. */
+   re-renders leave the filled cards alone, and data-ac-skip keeps the scroll-in animation
+   (assets/animated-content.js) off it, since it would catch the slot while still empty. Styles: assets/foot-cards.css. */
 (function () {
   'use strict';
 

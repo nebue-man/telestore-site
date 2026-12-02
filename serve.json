@@ -26,6 +26,30 @@
       "destination": "/Accessories.dc.html"
     },
     {
+      "source": "/accessories/chargers-cables",
+      "destination": "/Category.dc.html"
+    },
+    {
+      "source": "/accessories/earbuds-audio",
+      "destination": "/Category.dc.html"
+    },
+    {
+      "source": "/accessories/cases-protection",
+      "destination": "/Category.dc.html"
+    },
+    {
+      "source": "/accessories/power-banks",
+      "destination": "/Category.dc.html"
+    },
+    {
+      "source": "/accessories/smart-watches",
+      "destination": "/Category.dc.html"
+    },
+    {
+      "source": "/brands",
+      "destination": "/Brands.dc.html"
+    },
+    {
       "source": "/products",
       "destination": "/Products.dc.html"
     },
