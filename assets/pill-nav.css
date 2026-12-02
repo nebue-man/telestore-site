@@ -1,8 +1,16 @@
 /* Mobile PillNav (assets/pill-nav.js): React Bits PillNav, light theme, size sm, frosted glass,
-   plain items, current page as a filled navy pill. Only at 760px and below. */
+   plain items, current page as a filled navy pill. Only at 760px and below, floating at the
+   bottom of the screen. The env() insets are 0 unless the pages' viewport meta adds
+   viewport-fit=cover; they are there for when it does. */
 .pn-row{display:none}
 @media (max-width:760px){
-  .pn-row{display:flex;justify-content:center;padding:0 12px 10px}
+  .pn-row{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom, 0px));z-index:45;display:flex;justify-content:center;padding:0 12px;pointer-events:none}
+  /* the row and the nav span the screen; only the bar itself takes taps */
+  .pn-row .pill-nav__bar,.pn-row .pill-nav__head,.pn-row .pill-nav__panel{pointer-events:auto}
+  /* room at the foot of the page (in the footer's own colour) so the bar never covers it */
+  body .site-foot,body .ts-foot{padding-bottom:calc(72px + env(safe-area-inset-bottom, 0px))}
+  /* lift the floating WhatsApp button above the bar */
+  body .chat-float,body .ts-chat{bottom:calc(72px + env(safe-area-inset-bottom, 0px))}
 }
 
 .pill-nav{
@@ -61,8 +69,9 @@
 .pill-nav[data-open] .pill-nav__head{background:transparent;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 .pill-nav[data-open] .pill-nav__head .pill-nav__rim{opacity:0}
 
-.pill-nav__panel{position:absolute;top:0;right:0;left:0;z-index:2;padding:calc(var(--pn-h) + 8px) 6px 6px;border-radius:22px;box-sizing:border-box;background:#f6f6f9;-webkit-backdrop-filter:none;backdrop-filter:none}
+.pill-nav__panel{position:absolute;right:0;bottom:0;left:0;z-index:2;padding:6px 6px calc(var(--pn-h) + 8px);box-shadow:0 -18px 44px -18px rgba(24,24,27,.35);border-radius:22px;box-sizing:border-box;background:#f6f6f9;-webkit-backdrop-filter:none;backdrop-filter:none}
 .pill-nav__menu{display:flex;flex-direction:column;gap:2px;margin:0;padding:0;list-style:none}
+
 .pill-nav__row{display:flex;align-items:center;width:100%;height:calc(var(--pn-h) + 2px);padding:0 16px;border-radius:18px;box-sizing:border-box;color:var(--pn-strong);font-size:calc(var(--pn-font) + 2px);font-weight:600;text-decoration:none;outline:none;transition:background-color .2s ease}
 .pill-nav__row:hover{background:var(--pn-row-hover);color:var(--pn-strong)}
 .pill-nav__row[aria-current]{background:var(--pn-pill);box-shadow:var(--pn-pill-shadow);color:var(--pn-pill-ink)}

@@ -2,11 +2,10 @@
    (light theme, size sm, plain items, current page as a filled pill, no hover effect,
    collapse "auto", intro animation). Shown at 760px and below only (assets/pill-nav.css).
 
-   Markup: <div class="pn-row" data-pill-nav data-active="/android"></div> inside the sticky
-   header. data-active is the link to light; leave it empty to light none. data-dc-keep tells
-   support.js to leave the row alone when the page re-renders (some pages re-render every few seconds).
-   The intro plays on the first page of a visit only. The page template can re-render, so the
-   nav is rebuilt if its content is removed. */
+   Markup: <div class="pn-row" data-pill-nav data-active="/android"></div> near the start of
+   <body>, outside the page template (<x-dc>): re-renders never touch it, nothing can pin its
+   fixed position, and it comes first in reading order. data-active is the link to light;
+   leave it empty to light none. The intro plays on the first page of a visit only. */
 (function () {
   var ITEMS = [
     { label: 'Accessories', href: '/accessories' },
@@ -18,7 +17,6 @@
   var INTRO_KEY = 'pn-intro-done';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var uid = 0;
-  var live = [];                           // rows with a nav, so ones that leave the page get cleaned up
 
   function h(tag, cls, text) {
     var el = document.createElement(tag);
@@ -127,7 +125,7 @@
       if (!c) setOpen(false, true);
     }
     function evaluate() {
-      if (!row.offsetParent && getComputedStyle(row).display === 'none') return;   // desktop
+      if (getComputedStyle(row).display === 'none') return;   // desktop
       var cs = getComputedStyle(row);
       var avail = row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
       var pad = parseFloat(getComputedStyle(nav).getPropertyValue('--pn-pad')) || 3;
@@ -146,16 +144,16 @@
         panel.hidden = false;
         if (reduce || instant) return;
         var w = panel.offsetWidth, ht = panel.offsetHeight, hh = head.offsetHeight;
-        var start = 'inset(0px 0px ' + Math.max(0, ht - hh) + 'px ' + Math.max(0, w - hh) + 'px round ' + hh / 2 + 'px)';
+        var start = 'inset(' + Math.max(0, ht - hh) + 'px 0px 0px ' + Math.max(0, w - hh) + 'px round ' + hh / 2 + 'px)';
         running.push(animate(panel, [{ clipPath: start }, { clipPath: 'inset(0px 0px 0px 0px round 22px)' }], { duration: 520, easing: EASE_OUT }));
         Array.prototype.forEach.call(menu.children, function (li, i) {
-          running.push(animate(li, [{ opacity: 0, transform: 'translateY(-8px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 80 + i * 40, easing: EASE_OUT, fill: 'backwards' }));
+          running.push(animate(li, [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 400, delay: 80 + i * 40, easing: EASE_OUT, fill: 'backwards' }));
         });
         running = running.filter(Boolean);
       } else {
         if (reduce || instant || panel.hidden) { panel.hidden = true; return; }
         var w2 = panel.offsetWidth, ht2 = panel.offsetHeight, hh2 = head.offsetHeight;
-        var end = 'inset(0px 0px ' + Math.max(0, ht2 - hh2) + 'px ' + Math.max(0, w2 - hh2) + 'px round ' + hh2 / 2 + 'px)';
+        var end = 'inset(' + Math.max(0, ht2 - hh2) + 'px 0px 0px ' + Math.max(0, w2 - hh2) + 'px round ' + hh2 / 2 + 'px)';
         var morph = animate(panel, [{ clipPath: 'inset(0px 0px 0px 0px round 22px)' }, { clipPath: end }], { duration: 340, easing: 'cubic-bezier(0.4, 0, 0.2, 1)', fill: 'forwards' });
         if (!morph) { panel.hidden = true; return; }
         morph.onfinish = function () { panel.hidden = true; morph.cancel(); };
@@ -195,18 +193,14 @@
         if (ro) ro.disconnect();
         if (ac) ac.abort();
         row.__pn = null;
-        live = live.filter(function (r) { return r !== row; });
       }
     };
-    live.push(row);
   }
 
   function scan() {
-    live.slice().forEach(function (r) { if (!r.isConnected && r.__pn) r.__pn.destroy(); });
     Array.prototype.forEach.call(document.querySelectorAll('[data-pill-nav]'), function (row) {
       if (!row.__pn || !row.querySelector('.pill-nav')) init(row);
     });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', scan); else scan();
-  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
 })();

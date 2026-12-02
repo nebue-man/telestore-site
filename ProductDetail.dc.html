@@ -18,6 +18,8 @@
 <body>
 <!-- Opening hours bar: outside the page template so a re-render never removes it. Placeholder hours: set them in assets/hours-bar.js -->
 <div class="hours-bar" data-hours-bar><p class="hours-static">Open Monday to Saturday 9:00 AM – 7:30 PM · Sunday 10:00 AM – 3:00 PM</p></div>
+<!-- Mobile PillNav (760px and below), shown fixed at the bottom of the screen but first in reading order: assets/pill-nav.js. Outside the page template so re-renders never touch it. data-active = the link to light, empty for none -->
+<div class="pn-row" data-pill-nav data-active=""></div>
 <x-dc><template data-dc>
 <helmet>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -252,8 +254,6 @@ a{color:#1d6590}a:hover{color:#155074}
         <a class="ts-wa" href="https://wa.me/94741354166"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"></path></svg><span class="ts-wa-label">Chat on WhatsApp</span></a>
       </div>
     </header>
-    <!-- Mobile PillNav (760px and below): assets/pill-nav.js. data-active = the link to light, empty for none -->
-    <div class="pn-row" data-pill-nav data-dc-keep data-active=""></div>
   </div>
 
 
