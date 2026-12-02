@@ -11,7 +11,9 @@
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/animated-content.js" defer></script>
-<script src="assets/flyers.js" defer></script>
+<link rel="stylesheet" href="assets/slideshow.css">
+<script src="assets/hero-slides.js" defer></script>
+<script src="assets/slideshow.js" defer></script>
 </head>
 <body>
 <!-- Opening hours bar: outside the page template so a re-render never removes it. Placeholder hours: set them in assets/hours-bar.js -->
@@ -51,30 +53,6 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 .dark-btn:hover{background:#1d2b40;color:#ffffff;transform:translateY(-1px)}
 .wa-btn.lg{min-height:48px;padding:0 22px;font-size:15px}
 
-/* hero: flyer carousel (assets/flyers.js) */
-.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.flyers{margin-top:24px}
-.fly-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:32px;background:#e6eef6;aspect-ratio:1240/500;outline:0}
-.fly-track::-webkit-scrollbar{display:none}
-.fly-track:focus-visible{box-shadow:0 0 0 3px #89cff0}
-.fly-slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
-.fly-slide img{display:block;width:100%;height:100%;object-fit:cover}
-.fly-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}
-.fly-dots{display:flex;align-items:center;gap:4px}
-.fly-dot{width:28px;height:44px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center}
-.fly-dot::before{content:"";width:8px;height:8px;border-radius:4px;background:#c3d0de;transition:width .3s ease,background .3s ease}
-.fly-dot[aria-current="true"]::before{width:24px;background:#0f1b2d}
-.fly-ctrls{display:flex;align-items:center;gap:8px}
-.fly-btn{width:44px;height:44px;border-radius:12px;border:1px solid #dde4ec;background:#ffffff;color:#0f1b2d;display:inline-grid;place-items:center;cursor:pointer;transition:background .2s ease,transform .15s ease}
-.fly-btn:hover{background:#f3f7fb;transform:translateY(-1px)}
-.fly-btn:active{transform:translateY(1px) scale(.97)}
-.fly-btn .i-play,.fly-btn.is-paused .i-pause{display:none}
-.fly-btn.is-paused .i-play{display:block}
-.fly-btn:focus-visible,.fly-dot:focus-visible{outline:3px solid #89cff0;outline-offset:2px}
-.fly-ctrls .wa-btn{margin-left:8px}
-@media (min-width:1101px){.fly-track{aspect-ratio:auto;height:500px}}
-@media (max-width:760px){.fly-track{border-radius:18px}.fly-dot{width:22px}.fly-ctrls .wa-btn{display:none}}
-@media (prefers-reduced-motion:reduce){.fly-dot::before,.fly-btn{transition:none}}
 @media (max-width:560px){.shop-grid{grid-template-columns:1fr}.shop-art{height:160px}}
 
 
@@ -187,27 +165,9 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 
   <main class="wrap">
 
-    <!-- Flyer carousel: the shop's own promotion flyers, 2480x1000 (the old hero banner, 1240x500 on desktop, at 2x).
-         To change a flyer, put a 2480x1000 JPG in assets/flyers/, point src at it and write its offer in alt.
-         To add one, copy a <div class="fly-slide"> block; dots are made by assets/flyers.js. -->
-    <section class="flyers" data-flyers aria-roledescription="carousel" aria-label="Offers at TeleStore">
-      <h1 class="vh">TeleStore: brand-new phones and genuine accessories in Divulapitiya</h1>
-      <div class="fly-track" data-fly-track tabindex="0">
-        <div class="fly-slide" role="group" aria-roledescription="slide"><img src="assets/flyers/iphone-18-series.jpg" alt="iPhone 18 Series, now at TeleStore." width="2480" height="1000"></div>
-        <div class="fly-slide" role="group" aria-roledescription="slide"><img src="assets/flyers/airpods-5-pro-3.jpg" alt="AirPods 5 and AirPods Pro 3, now at TeleStore." width="2480" height="1000" loading="lazy"></div>
-        <div class="fly-slide" role="group" aria-roledescription="slide"><img src="assets/flyers/apple-watch-series-12.jpg" alt="Apple Watch Series 12 and Apple Watch Ultra 4, now at TeleStore." width="2480" height="1000" loading="lazy"></div>
-        <div class="fly-slide" role="group" aria-roledescription="slide"><img src="assets/flyers/meta-rayban-display.jpg" alt="Meta Ray-Ban Display AI glasses with Neural Band, now at TeleStore." width="2480" height="1000" loading="lazy"></div>
-      </div>
-      <div class="fly-bar">
-        <div class="fly-dots" data-fly-dots></div>
-        <div class="fly-ctrls">
-          <button type="button" class="fly-btn" data-fly-pause aria-label="Pause flyers" aria-pressed="false"><svg class="i-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="i-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
-          <button type="button" class="fly-btn" data-fly-prev aria-label="Previous flyer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-          <button type="button" class="fly-btn" data-fly-next aria-label="Next flyer"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-          <a class="wa-btn" href="{{ wa }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"></path></svg>Ask about an offer</a>
-        </div>
-      </div>
-    </section>
+    <!-- Slideshow: offers, news, new arrivals and short videos. Edit the slides in assets/hero-slides.js
+         (README: "How to edit the slideshow"); assets/slideshow.js builds them here. -->
+    <section class="ss" data-slideshow data-ac-skip aria-roledescription="carousel" aria-label="Offers and news"></section>
 
     <section class="sec" aria-labelledby="cats-h">
       <div class="sec-head"><h2 class="sec-h" id="cats-h">Accessories. iPhone. Android.</h2></div>

@@ -47,3 +47,38 @@ Each page keeps its design markup in a `<template>` and its data/behaviour in th
 Images are in `assets/`. Fonts load from Google Fonts.
 
 Placeholders such as [PRICE], [MODEL NAME], [WARRANTY PERIOD] still need real values.
+
+## How to edit the slideshow
+
+The big panel at the top of the Home page is the Slideshow. Its slides are listed, in order,
+in **`assets/hero-slides.js`**. Each slide is one `{ ... }` block. Change the words, colours
+and buttons there; the comment at the top of that file explains every field. You don't need
+to touch `assets/slideshow.js` (the behaviour) or `assets/slideshow.css` (the look).
+
+- **Add a slide:** copy one `{ ... }` block (including its trailing comma), give it a new `id`, and edit it.
+  The first slide's headline is the page's main heading.
+- **Remove a slide:** delete its block.
+- **Picture or video behind a whole slide:** set `media`, e.g.
+  `media: { type: 'image', src: 'assets/slides/offer.jpg', alt: '' }` or
+  `media: { type: 'video', src: 'assets/slides/clip.mp4', poster: 'assets/slides/clip.jpg' }`.
+- **Picture or video in the right-hand box:** set `side` to
+  `{ type: 'image', src: 'assets/slides/news.jpg', alt: 'What the picture shows' }` or
+  `{ type: 'video', src: 'assets/slides/clip.mp4', poster: 'assets/slides/clip.jpg' }`.
+  The right-hand box is hidden on phones and tablets, so don't put anything there that only it says.
+- **Alt text:** describe the picture in `alt` when it carries information (an offer, a price).
+  Leave it `''` when it's only decoration.
+
+Put slide files in **`assets/slides/`**. Recommended sizes:
+
+- Images: 1600 × 1000, JPG or WebP, under 400 KB.
+- Videos: MP4 (H.264), 10–20 seconds, no sound needed (they always play muted), under 5 MB,
+  with a poster image (the first frame as a JPG) so something shows while the clip loads.
+
+**Give every new or changed file a new name** (e.g. `offer-chargers-2.jpg`, not a replacement
+`offer-chargers.jpg`). Pictures and videos in `assets/slides/` are kept by visitors' browsers
+for a year, so a file replaced under the same name would keep showing the old version to
+returning visitors. Scripts and styles (including `hero-slides.js`) are re-checked on every
+visit, so text changes show up straight away.
+
+Videos play only while their slide is showing. Under "reduce motion" the slideshow starts
+paused and nothing animates; visitors can still press play or step through the slides.
