@@ -76,8 +76,9 @@
 .pill-nav__row:hover{background:var(--pn-row-hover);color:var(--pn-strong)}
 .pill-nav__row[aria-current]{background:var(--pn-pill);box-shadow:var(--pn-pill-shadow);color:var(--pn-pill-ink)}
 
-.pill-nav__measure{position:absolute;top:0;left:0;visibility:hidden;pointer-events:none}
-.pill-nav__measure .pill-nav__list{height:auto}
+/* hidden copy of the pills, measured at its natural width; boxed to zero width so it never widens the page */
+.pill-nav__measure{position:absolute;top:0;left:0;width:0;height:0;overflow:hidden;visibility:hidden;pointer-events:none}
+.pill-nav__measure .pill-nav__list{width:max-content;height:auto}
 
 @media (prefers-reduced-motion:reduce){
   .pill-nav__item,.pill-nav__row,.pill-nav__line{transition:none}

@@ -1,0 +1,159 @@
+/* Phone layout fixes, all pages (760px and below; desktop is untouched).
+
+   Pages add their own <style> after this file loads, and many sizes are set inline on the
+   elements, so rules here use extra specificity (html body ...) and !important where they
+   must beat an inline size. Grouped by cause:
+   1. one side margin and one inner padding for every section card
+   2. headings sized for a phone
+   3. heading rows that put a control beside the heading are stacked
+   4. tighter vertical spacing
+   5. 44px tap targets
+   6. page-specific: pictures scaled to the screen, swipe rows, grids that fit */
+
+@media (max-width:760px){
+
+  /* ---------- 1. section cards: 12px from the screen edge, 20px inside ---------- */
+  html body .glass-sec,
+  html body .solid-sec{width:auto !important;max-width:none !important;margin:12px 12px 16px !important;padding:40px 20px !important;border-radius:24px}
+  html body .glass-sec .track-view,
+  html body .solid-sec .track-view{margin-right:-20px !important}
+
+  /* ---------- 2. headings ---------- */
+  html body .h-sec{font-size:30px;letter-spacing:-.8px;line-height:1.12}
+  html body .h-xl{font-size:32px;letter-spacing:-1px;line-height:1.1}
+  html body section[aria-label="Featured"] h1{font-size:40px !important;letter-spacing:-1px !important}
+  html body section[aria-label="Featured"] h1 + p{font-size:19px !important;line-height:1.35}
+  html body #overview h1{font-size:44px !important;letter-spacing:-1.2px !important}
+  html body #overview h1 + p{font-size:20px !important;line-height:1.35}
+  html body .why-main h3{font-size:24px !important}
+  html body .arch-title{font-size:26px}
+  html body .lname{font-size:22px}
+  html body .sec-h{font-size:28px;letter-spacing:-.8px}
+  html body .h2{font-size:28px;line-height:1.15}
+
+  /* ---------- 3. heading rows with a control beside the heading: stack them ---------- */
+  html body .glass-sec > .wrap:first-child,
+  html body .sec-head,
+  html body .m-head{flex-direction:column !important;align-items:flex-start !important;gap:14px !important}
+  html body .glass-sec > .wrap:first-child > div{flex-wrap:wrap;gap:12px 20px !important}
+  html body .sort{flex-wrap:wrap}
+  html body .sort select{max-width:100%}
+
+  /* ---------- 4. vertical spacing ---------- */
+  html body .sec{padding-top:48px}
+  html body section[aria-label="Featured"] > div[style*="padding-bottom: 72px"]{padding-bottom:0 !important}
+  html body .c-sec{padding:0 0 40px}
+  html body .c-sec.c-first{padding-top:28px}
+
+  /* ---------- 5. tap targets ---------- */
+  html body .more{display:inline-flex;align-items:center;min-height:44px}
+  html body .pill,html body .pill-ghost{min-height:44px !important}
+  html body .dots button{position:relative}
+  html body .dots button::after{content:"";position:absolute;inset:-18px -4px}
+  html body .ts-foot-col,html body .foot-col{gap:0}
+  html body .ts-foot-col a,html body .foot-col a{display:flex;align-items:center;min-height:40px}
+  html body .foot-bottom a,html body .ts-foot-bottom a{display:inline-flex;align-items:center;min-height:40px}
+  html body .model-select{min-height:40px}
+  html body .seg button{min-height:44px}
+  html body .sec-link,html body .c-hl-link{display:inline-flex;align-items:center;min-height:44px}
+  html body .subnav .pill{min-height:40px !important}
+
+  /* ---------- 6. brand pages (iPhone, Samsung, Honor, Accessories) ---------- */
+
+  /* top picture: the 560x470 scene, scaled down whole instead of cropped */
+  html body section[aria-label="Featured"]{--s:.64}
+  html body section[aria-label="Featured"] > div[style*="height: 760px"]{height:auto !important}
+  html body section[aria-label="Featured"] div[role="img"][style*="width: 560px"]{width:560px !important;max-width:none !important;left:50%;margin:24px 0 calc(470px * (var(--s) - 1)) !important;transform:translateX(-50%) scale(var(--s));transform-origin:top center}
+
+  /* model carousel: a native swipe row on phones (the arrow buttons move by a desktop card width) */
+  html body .track-view{overflow-x:auto !important;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  html body .track-view::-webkit-scrollbar{display:none}
+  html body .track{transform:none !important;gap:14px}
+  html body .track::after{content:"";flex:0 0 6px}
+  html body .lcard{width:min(300px, calc(100vw - 88px)) !important;scroll-snap-align:start}
+  html body .lcard-img{width:100% !important;height:340px !important}
+  html body .lcard-img > span:not([style*="left: 50%"]){margin-left:-28px}
+  html body .track-view + div[style*="justify-content: flex-end"]{display:none !important}
+
+  /* "See how easy it is to switch": one padding, picture scaled to fit */
+  html body .glass-sec > div[style*="padding: 56px"]{padding:28px 20px !important;gap:24px !important}
+  html body div[aria-hidden="true"][style*="flex: 1 1 360px"]{flex:none !important;width:380px;height:300px !important;transform:scale(.72);transform-origin:left top;margin-bottom:-84px}
+
+  /* "Essentials" arch cards fit the width */
+  html body .arch{flex:1 1 100% !important;min-width:0;min-height:0;padding:44px 20px 32px;border-radius:180px 180px 24px 24px}
+  html body .orbit{width:244px;height:196px;max-width:100%}
+
+  /* "Better together" picture */
+  html body div[aria-hidden="true"][style*="flex: 1 1 420px"]{flex:1 1 100% !important;height:300px !important}
+
+  /* ---------- 6. Product page ---------- */
+  html body #overview{--s:.52}
+  html body #overview > div[role="img"]{width:640px !important;max-width:none !important;left:50%;margin:32px 0 calc(520px * (var(--s) - 1)) !important;transform:translateX(-50%) scale(var(--s));transform-origin:top center}
+  html body .hl-slide{padding:24px 20px;min-height:0}
+  html body .hl-slide h3{font-size:26px !important}
+  html body div[role="img"][style*="flex: 1 1 420px"]{height:400px !important}
+  html body div[role="img"][style*="flex: 1 1 420px"] > *{transform:scale(.8)}
+  html body .stats,
+  html body .stats:has(> .stat:nth-child(4)){grid-template-columns:1fr 1fr !important;gap:12px;margin-top:28px}
+  html body .stats:not(:has(> .stat:nth-child(4))) > .stat:last-child:nth-child(odd){grid-column:1 / -1}
+  html body .stat{padding:18px;min-width:0}
+  html body .stat-big{font-size:30px;line-height:1.1;overflow-wrap:anywhere}
+  /* the comparison box: one row per spec */
+  html body div[style*="margin-top: 48px; padding: 32px"]{padding:20px !important}
+  html body div[style*="margin-top: 48px; padding: 32px"] .stats.stats.stats{grid-template-columns:1fr !important}
+  html body div[style*="margin-top: 48px; padding: 32px"] .stat:last-child{grid-column:auto}
+  html body .feat-grid,html body .family{grid-template-columns:1fr !important;gap:12px}
+  html body #specs > div[style*="grid-template-columns"]{grid-template-columns:1fr !important}
+  html body div[role="tabpanel"][style*="padding: 36px"]{padding:24px !important;min-height:0 !important}
+
+  /* ---------- 6. All products ---------- */
+  html body .top{padding:0 12px}
+  html body .top > section{padding:32px 20px !important}
+  html body .panel > section:not(.c-sec){padding:20px 12px 40px !important;gap:20px !important}
+  /* filters: categories as a wrapping row of chips, the rest in two columns */
+  html body aside.card[aria-label="Filters"]{display:grid !important;grid-template-columns:1fr 1fr;gap:20px 16px !important;padding:20px !important}
+  html body aside.card[aria-label="Filters"] > div:nth-child(-n+2){grid-column:1 / -1}
+  html body aside.card[aria-label="Filters"] > div:first-child{flex-direction:row !important;flex-wrap:wrap}
+  html body aside.card[aria-label="Filters"] > div:first-child > h2{flex-basis:100%}
+  html body aside.card[aria-label="Filters"] > div:first-child > button{width:auto !important;flex:0 1 auto;min-height:44px}
+  html body aside.card[aria-label="Filters"] label{min-height:44px !important}
+  html body .panel select#sort{width:auto !important;flex:1}
+  html body a.btn-primary,html body a.btn-outline{min-width:44px}
+
+  /* ---------- 6. Home ---------- */
+  /* product cards: picture beside the details, so a phone screen shows several */
+  html body .shop-card{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:16px;padding:16px;align-items:start}
+  html body .shop-art{grid-row:1 / span 4;height:96px;border-radius:14px}
+  html body .shop-art svg{width:48px;height:48px}
+  html body .shop-cat{margin:2px 0 0}
+  html body .shop-name{margin:4px 0 0;font-size:18px}
+  html body .shop-row{padding-top:8px}
+  html body .shop-price{font-size:22px}
+  html body .shop-add{grid-column:1 / -1;min-height:48px}
+
+  /* ---------- 6. Android ---------- */
+  html body .a-hero{padding:32px 20px}
+
+  /* ---------- 6. Contact ---------- */
+  html body #story > .card{padding:24px !important}
+  html body .c-sec article.card:not(.c-store){padding:24px !important}
+}
+
+/* very narrow phones: header and pictures */
+@media (max-width:380px){
+  html body .logo-tag,html body .ts-logo-tag{display:none}
+  html body .foot-in,html body .ts-foot-in{grid-template-columns:1fr}
+  html body .nav-right,html body .ts-right{gap:8px}
+  html body .wa-btn,html body .ts-wa{padding:0 14px}
+  html body section[aria-label="Featured"]{--s:.46}
+  html body #overview{--s:.46}
+  html body .ss-pill{white-space:normal;height:auto;min-height:32px;padding:7px 14px;line-height:1.25}
+  /* carousel pictures: the 300x340 scene shrunk whole to the narrower card */
+  html body .lcard{width:calc(300px * .92) !important}
+  html body .lcard-img{width:300px !important;height:340px !important;zoom:.92}
+  html body div[aria-hidden="true"][style*="flex: 1 1 360px"]{transform:scale(.56);margin-bottom:-132px}
+}
+@media (max-width:340px){
+  html body .lcard{width:calc(300px * .77) !important}
+  html body .lcard-img{zoom:.77}
+}
