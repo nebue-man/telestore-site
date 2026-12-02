@@ -53,9 +53,13 @@
 
   // The footer is drawn by the page runtime (support.js) on DOMContentLoaded, which comes after
   // this deferred script runs; the observer fills the slot as soon as the footer appears.
+  // MutationObserver callbacks run before the browser paints, so the cards are in place on first
+  // paint. It stops watching once a slot is filled (data-dc-keep keeps it filled after that).
+  var watch = new MutationObserver(function () {
+    if (document.querySelector('[data-foot-cards]:empty')) fill();
+    if (document.querySelector('[data-foot-cards]') && !document.querySelector('[data-foot-cards]:empty')) watch.disconnect();
+  });
+  watch.observe(document.documentElement, { childList: true, subtree: true });
   fill();
   document.addEventListener('DOMContentLoaded', fill);
-  new MutationObserver(function () {
-    if (document.querySelector('[data-foot-cards]:empty')) fill();
-  }).observe(document.documentElement, { childList: true, subtree: true });
 })();

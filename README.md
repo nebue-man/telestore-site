@@ -20,8 +20,8 @@ Short URLs are mapped to the page files in `vercel.json`.
 | `/product` | ProductDetail.dc.html | Product detail |
 | `/about` | About.dc.html | About / Contact |
 
-Category.dc.html and Brands.dc.html are served one folder deep, so they link every file from the
-site root (`/assets/...`, `/support.js`).
+Category.dc.html is served one folder deep (`/accessories/<slug>`), so it links every file from the
+site root (`/assets/...`, `/support.js`); Brands.dc.html does the same so the two stay alike.
 
 Adding a page: create the `.dc.html` file, add a rewrite to `vercel.json` (and `serve.json` for
 the local preview), and link to its
