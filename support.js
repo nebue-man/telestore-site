@@ -158,6 +158,8 @@
         continue;
       }
       if (f.nodeType !== 1) continue;
+      // data-dc-keep: a script owns this element's content and state; re-renders leave it alone
+      if (f.hasAttribute('data-dc-keep')) continue;
       for (const a of Array.from(l.attributes)) if (!f.hasAttribute(a.name)) l.removeAttribute(a.name);
       for (const a of Array.from(f.attributes)) if (l.getAttribute(a.name) !== a.value) l.setAttribute(a.name, a.value);
       syncHandlers(l, f);

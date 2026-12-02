@@ -12,6 +12,8 @@
 <script src="assets/vendor/gsap.min.js" defer></script>
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/animated-content.js" defer></script>
+<link rel="stylesheet" href="assets/pill-nav.css">
+<script src="assets/pill-nav.js" defer></script>
 <link rel="stylesheet" href="assets/slideshow.css">
 <script src="assets/hero-slides.js" defer></script>
 <script src="assets/slideshow.js" defer></script>
@@ -162,13 +164,15 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
         </a>
       </div>
     </header>
+    <!-- Mobile PillNav (760px and below): assets/pill-nav.js. data-active = the link to light, empty for none -->
+    <div class="pn-row" data-pill-nav data-dc-keep data-active=""></div>
   </div>
 
   <main class="wrap">
 
     <!-- Slideshow: offers, news, new arrivals and short videos. Edit the slides in assets/hero-slides.js
          (README: "How to edit the slideshow"); assets/slideshow.js builds them here. -->
-    <section class="ss" data-slideshow data-ac-skip aria-roledescription="carousel" aria-label="Offers and news"></section>
+    <section class="ss" data-slideshow data-dc-keep data-ac-skip aria-roledescription="carousel" aria-label="Offers and news"></section>
 
     <section class="sec" aria-labelledby="cats-h">
       <div class="sec-head"><h2 class="sec-h" id="cats-h">Accessories. iPhone. Android.</h2></div>
