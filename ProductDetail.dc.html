@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TeleStore — Product detail</title>
 <script src="./support.js"></script>
 <link rel="stylesheet" href="assets/cart.css">
@@ -203,6 +204,8 @@ a{color:#1d6590}a:hover{color:#155074}
 .subnav-link{color:#3d4b5b}
 .subnav-link.active{color:#0f1b2d;font-weight:600}
 .model-select{background:#ffffff;border:1px solid #dde4ec;color:#0f1b2d}
+/* phones: the sub-nav keeps the model picker and Buy; the name shortens and the section links hide */
+@media (max-width:560px){.subnav-in{gap:12px}.subnav-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px}.subnav-link{display:none}.model-select{max-width:150px}}
 .eyebrow{color:#155074}
 .h-xl{color:#0f1b2d;font-weight:800;letter-spacing:-1.6px}
 .lead{color:#3d4b5b}
