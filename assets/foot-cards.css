@@ -1,0 +1,22 @@
+/* Footer cards (assets/foot-cards.js): Wholesale and KOKO, between the footer's link columns
+   and its copyright bar. Two columns, one at 900px and below. */
+.fc{max-width:1240px;margin:0 auto;padding:4px 24px 28px;display:grid;grid-template-columns:1fr 1fr;gap:16px;font-family:Inter,system-ui,sans-serif}
+.fc:empty{display:none}
+.fc-card{display:flex;align-items:flex-start;gap:16px;padding:22px;border-radius:20px;background:rgba(255,255,255,.06);border:1px solid rgba(160,180,205,.18)}
+.fc-icon{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:12px;background:#89cff0;color:#0f2a44}
+.fc-koko{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:72px;height:48px;padding:0 14px;border-radius:12px;background:#ffffff}
+.fc-koko img{display:block;max-height:28px;width:auto}
+.fc-koko-word{font-size:17px;font-weight:900;letter-spacing:.5px;color:#0f1b2d}
+.fc-body{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0}
+.fc-title{margin:0;font-size:17px;line-height:1.3;font-weight:800;color:#ffffff}
+.fc-text{margin:0;font-size:14px;line-height:1.55;color:#b8c4d3}
+.fc-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin-top:6px}
+html body .fc-wa{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:12px;background:#178a47;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none;transition:background-color .2s ease}
+html body .fc-wa:hover{background:#127a3e;color:#ffffff;text-decoration:none}
+html body .fc-hot{display:inline-flex;align-items:center;gap:8px;min-height:44px;color:#ffffff;font-size:14px;font-weight:700;text-decoration:none}
+html body .fc-hot:hover{color:#89cff0;text-decoration:none}
+.fc-wa:focus-visible,.fc-hot:focus-visible{outline:3px solid #89cff0;outline-offset:2px}
+.fc-tags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.fc-tags li{padding:5px 11px;border-radius:999px;background:rgba(137,207,240,.16);color:#cfe9f7;font-size:12px;font-weight:600}
+@media (max-width:900px){.fc{grid-template-columns:1fr}}
+@media (max-width:760px){.fc{padding:4px 16px 24px}.fc-card{padding:18px;gap:14px}}

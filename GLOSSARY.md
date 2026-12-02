@@ -32,6 +32,26 @@ _Avoid_: carousel, banner, flyer carousel
 A slide that is one of the store's own finished promotion images, shown whole.
 _Avoid_: poster, ad
 
+**Department**:
+One of the three top-level areas of the shop that the Home page opens with: Accessories, Apple and Android.
+_Avoid_: category (that word means an Accessory category)
+
+**Accessory category**:
+One of the five kinds of accessory the store sells: Chargers & Cables, Earbuds & Audio, Cases & Protection, Power Banks and Smart Watches. Each has its own page, and every accessory belongs to exactly one.
+_Avoid_: category on its own when a Department could be meant; collection
+
+**Accessory brand**:
+A maker whose accessories the store sells, such as Anker, JBL or Spigen. An Accessory brand covers accessories only: Samsung as an Accessory brand means Samsung chargers and earbuds, not Samsung phones.
+_Avoid_: brand on its own when a phone brand could be meant
+
+**Wholesale order**:
+A bulk order from a shop, reseller or company buyer, priced at wholesale rates. It is arranged with the store on WhatsApp or by phone, not through the Cart.
+_Avoid_: bulk buy, B2B
+
+**KOKO**:
+A payment option the store offers: the customer pays in three interest-free instalments with a debit or credit card. The customer arranges it with the store on WhatsApp.
+_Avoid_: buy now pay later, BNPL, instalment plan
+
 **Island-wide delivery**:
 Sending an order from a Store to anywhere in Sri Lanka, within 48 hours. The customer orders through the Cart or on WhatsApp.
 _Avoid_: shipping, courier

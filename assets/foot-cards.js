@@ -1,0 +1,60 @@
+/* Footer cards on every page: "Wholesale & bulk orders" and "Pay in 3 with KOKO".
+   Each page's footer holds an empty <div class="fc" data-foot-cards data-dc-keep></div> between
+   its link columns and the copyright bar; this script fills it. data-dc-keep makes the page's
+   re-renders leave the filled cards alone. Styles: assets/foot-cards.css. */
+(function () {
+  'use strict';
+
+  var WA = 'https://wa.me/94741354166';
+  var HOTLINE = { label: '074 135 4166', tel: '+94741354166' };
+  // Official KOKO logo, once the store sends it: put it in assets/brands/koko.svg (or .png)
+  // and set this to '/assets/brands/koko.svg'. Until then the badge shows the word KOKO.
+  var KOKO_LOGO = '';
+
+  var WHOLESALE_MSG = "Hi TeleStore, I'd like a wholesale quote.\nItems:\nQuantity:\nBusiness name:\nLocation:";
+
+  var ICON_WA = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"></path></svg>';
+  var ICON_PHONE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>';
+  var ICON_BOX = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8M7.5 5.5l9 5"></path></svg>';
+
+  function html() {
+    var koko = KOKO_LOGO
+      ? '<img src="' + KOKO_LOGO + '" alt="KOKO" height="28">'
+      : '<span class="fc-koko-word">KOKO</span>';
+    return '' +
+      '<section class="fc-card" aria-labelledby="fc-wholesale">' +
+        '<span class="fc-icon" aria-hidden="true">' + ICON_BOX + '</span>' +
+        '<div class="fc-body">' +
+          '<h2 class="fc-title" id="fc-wholesale">Wholesale &amp; bulk orders</h2>' +
+          '<p class="fc-text">Shops, resellers and corporate buyers get wholesale prices. Message us with the items and quantities, or call to talk it through.</p>' +
+          '<div class="fc-actions">' +
+            '<a class="fc-wa" href="' + WA + '?text=' + encodeURIComponent(WHOLESALE_MSG) + '">' + ICON_WA + 'Wholesale inquiry on WhatsApp</a>' +
+            '<a class="fc-hot" href="tel:' + HOTLINE.tel + '">' + ICON_PHONE + 'Hotline ' + HOTLINE.label + '</a>' +
+          '</div>' +
+        '</div>' +
+      '</section>' +
+      '<section class="fc-card" aria-labelledby="fc-koko">' +
+        '<span class="fc-koko">' + koko + '</span>' +
+        '<div class="fc-body">' +
+          '<h2 class="fc-title" id="fc-koko">Pay in 3 with KOKO</h2>' +
+          '<p class="fc-text">Buy now and pay in 3 interest-free instalments over 60 days with KOKO. Ask us on WhatsApp to pay with KOKO.</p>' +
+          '<ul class="fc-tags"><li>3 interest-free instalments</li><li>Debit or credit card</li></ul>' +
+        '</div>' +
+      '</section>';
+  }
+
+  function fill() {
+    var slots = document.querySelectorAll('[data-foot-cards]');
+    for (var i = 0; i < slots.length; i++) {
+      if (!slots[i].firstChild) slots[i].innerHTML = html();
+    }
+  }
+
+  // The footer is drawn by the page runtime (support.js) on DOMContentLoaded, which comes after
+  // this deferred script runs; the observer fills the slot as soon as the footer appears.
+  fill();
+  document.addEventListener('DOMContentLoaded', fill);
+  new MutationObserver(function () {
+    if (document.querySelector('[data-foot-cards]:empty')) fill();
+  }).observe(document.documentElement, { childList: true, subtree: true });
+})();
