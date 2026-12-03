@@ -1,0 +1,15 @@
+# Brand logo sources
+
+The logos are the brands' trademarks, shown here only to say which brands TeleStore sells.
+
+| File | Source |
+| --- | --- |
+| apple.svg, samsung.svg, jbl.svg, xiaomi.svg | Simple Icons (simpleicons.org), coloured in the brand colour; Samsung and JBL trimmed to the wordmark |
+| anker.svg | Wikimedia Commons, File:Anker logo.svg |
+| ugreen.png | Wikimedia Commons, File:UGREEN wordmark.png |
+| spigen.svg | Wikimedia Commons, File:Spigen logo.svg |
+| belkin.svg | Wikimedia Commons, File:Belkin logo 2024.svg |
+| baseus.png | baseus.com (the 2026 "b" mark) |
+| oraimo.svg | oraimo.com (the site's own SVG logo) |
+
+To swap one for a file from the client, keep the same name, or change `logo` for that brand in assets/accessories.js.

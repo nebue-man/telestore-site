@@ -46,16 +46,16 @@
 
   // bg and ink: the brand-colour badge shown when there is no logo file yet
   var BRANDS = [
-    { slug: 'apple',   name: 'Apple',   bg: '#1d1d1f', ink: '#ffffff', logo: '' },
-    { slug: 'samsung', name: 'Samsung', bg: '#1428a0', ink: '#ffffff', logo: '' },
-    { slug: 'anker',   name: 'Anker',   bg: '#00a7e1', ink: '#0f1b2d', logo: '' },
-    { slug: 'baseus',  name: 'Baseus',  bg: '#111111', ink: '#ffd200', logo: '' },
-    { slug: 'ugreen',  name: 'UGREEN',  bg: '#00a651', ink: '#ffffff', logo: '' },
-    { slug: 'jbl',     name: 'JBL',     bg: '#ff3300', ink: '#ffffff', logo: '' },
-    { slug: 'xiaomi',  name: 'Xiaomi',  bg: '#ff6900', ink: '#0f1b2d', logo: '' },
-    { slug: 'spigen',  name: 'Spigen',  bg: '#c8102e', ink: '#ffffff', logo: '' },
-    { slug: 'belkin',  name: 'Belkin',  bg: '#0b2d5b', ink: '#ffffff', logo: '' },
-    { slug: 'oraimo',  name: 'Oraimo',  bg: '#7ac143', ink: '#0f1b2d', logo: '' }
+    { slug: 'apple',   name: 'Apple',   bg: '#1d1d1f', ink: '#ffffff', logo: '/assets/brands/apple.svg' },
+    { slug: 'samsung', name: 'Samsung', bg: '#1428a0', ink: '#ffffff', logo: '/assets/brands/samsung.svg' },
+    { slug: 'anker',   name: 'Anker',   bg: '#00a7e1', ink: '#0f1b2d', logo: '/assets/brands/anker.svg' },
+    { slug: 'baseus',  name: 'Baseus',  bg: '#111111', ink: '#ffd200', logo: '/assets/brands/baseus.png' },
+    { slug: 'ugreen',  name: 'UGREEN',  bg: '#00a651', ink: '#ffffff', logo: '/assets/brands/ugreen.png' },
+    { slug: 'jbl',     name: 'JBL',     bg: '#ff3300', ink: '#ffffff', logo: '/assets/brands/jbl.svg' },
+    { slug: 'xiaomi',  name: 'Xiaomi',  bg: '#ff6900', ink: '#0f1b2d', logo: '/assets/brands/xiaomi.svg' },
+    { slug: 'spigen',  name: 'Spigen',  bg: '#c8102e', ink: '#ffffff', logo: '/assets/brands/spigen.svg' },
+    { slug: 'belkin',  name: 'Belkin',  bg: '#0b2d5b', ink: '#ffffff', logo: '/assets/brands/belkin.svg' },
+    { slug: 'oraimo',  name: 'Oraimo',  bg: '#7ac143', ink: '#0f1b2d', logo: '/assets/brands/oraimo.svg' }
   ];
 
   // line pictures for product cards: one path each, drawn on a 24px grid
