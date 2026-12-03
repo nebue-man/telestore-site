@@ -9,7 +9,7 @@ Short URLs are mapped to the page files in `vercel.json`.
 | URL | File | Page |
 | --- | --- | --- |
 | `/` | Main.dc.html | Home |
-| `/iphone` | iPhone.dc.html | iPhone |
+| `/iphone` | iPhone.dc.html | Apple |
 | `/android` | Android.dc.html | Android (brand picker + price sort) |
 | `/samsung` | Samsung.dc.html | Samsung |
 | `/honor` | Honor.dc.html | Honor |

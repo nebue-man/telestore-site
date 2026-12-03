@@ -150,7 +150,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
       </a>
       <nav class="menu" aria-label="Main">
         <a href="/accessories">Accessories</a>
-        <a href="/iphone">iPhone</a>
+        <a href="/iphone">Apple</a>
         <a href="/android">Android</a>
         <a href="/about">Contact</a>
       </nav>
@@ -219,7 +219,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 
     <section class="sec" aria-labelledby="phones-h" data-filter-group>
       <div class="sec-head">
-        <div><p class="sec-eyebrow">Phones</p><h2 class="sec-h" id="phones-h">iPhone and Android phones</h2><p class="sec-sub">Brand new, with company warranty. Add a phone and its accessories to the same cart.</p></div>
+        <div><p class="sec-eyebrow">Phones</p><h2 class="sec-h" id="phones-h">Apple and Android phones</h2><p class="sec-sub">Brand new, with company warranty. Add a phone and its accessories to the same cart.</p></div>
         <a class="sec-link" href="/products">View all phones →</a>
       </div>
       <div class="chips" role="group" aria-label="Filter phones">
@@ -254,7 +254,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
       </div>
       <nav class="foot-col" aria-label="Shop">
         <p class="foot-head">Shop</p>
-        <a href="/iphone">iPhone</a>
+        <a href="/iphone">Apple</a>
         <a href="/android">Android</a>
         <a href="/accessories">Accessories</a>
       </nav>
@@ -327,10 +327,10 @@ class Component extends DCLogic {
       // accessories: the products marked home: true in assets/accessories.js, filtered by Accessory category
       accChips: chips([["all", "All"]].concat(ACC.categories.map(c => [c.slug, c.name]))),
       shopAcc: ACC.products.filter(p => p.home).map(ACC.card).map(c => item(c.id, c.cat, c.catName, c.cartName, c.icon, c.model, c.price, 'accessory')),
-      phoneChips: chips([['all', 'All'], ['iphone', 'iPhone'], ['samsung', 'Samsung'], ['honor', 'Honor'], ['android', 'Other Android']]),
+      phoneChips: chips([['all', 'All'], ['iphone', 'Apple'], ['samsung', 'Samsung'], ['honor', 'Honor'], ['android', 'Other Android']]),
       shopPhones: [
-        item('ph-iphone-a', 'iphone', 'iPhone', '[iPhone MODEL A]', I.phone, '[STORAGE / COLOUR]'),
-        item('ph-iphone-b', 'iphone', 'iPhone', '[iPhone MODEL B]', I.phone, '[STORAGE / COLOUR]'),
+        item('ph-iphone-a', 'iphone', 'Apple', '[iPhone MODEL A]', I.phone, '[STORAGE / COLOUR]'),
+        item('ph-iphone-b', 'iphone', 'Apple', '[iPhone MODEL B]', I.phone, '[STORAGE / COLOUR]'),
         item('ph-samsung-a', 'samsung', 'Samsung', '[Samsung MODEL A]', I.android, '[STORAGE / COLOUR]'),
         item('ph-samsung-b', 'samsung', 'Samsung', '[Samsung MODEL B]', I.android, '[STORAGE / COLOUR]'),
         item('ph-honor-a', 'honor', 'Honor', '[Honor MODEL A]', I.android, '[STORAGE / COLOUR]'),

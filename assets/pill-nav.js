@@ -9,7 +9,7 @@
 (function () {
   var ITEMS = [
     { label: 'Accessories', href: '/accessories' },
-    { label: 'iPhone', href: '/iphone' },
+    { label: 'Apple', href: '/iphone' },
     { label: 'Android', href: '/android' },
     { label: 'Contact', href: '/about' }
   ];
