@@ -121,7 +121,7 @@ a{color:#1d6590}a:hover{color:#155074}
       <ol><li><a href="/">Home</a></li><li><a href="/accessories">Accessories</a></li><li><span aria-current="page">Brands</span></li></ol>
     </nav>
 
-    <section class="ax-hero" style="background: linear-gradient(120deg,#e7f5ff 0%,#d0ebff 55%,#e5dbff 100%)" aria-labelledby="page-h">
+    <section class="{{ heroClass }}" style="{{ heroStyle }}" aria-labelledby="page-h">
       <div class="ax-hero-text">
         <p class="ax-eyebrow">SHOP BY BRAND</p>
         <h1 id="page-h">{{ heroTitle }}</h1>
@@ -280,10 +280,15 @@ class Component extends DCLogic {
       artClass: 'ax-hero-art' + (b && b.logo ? ' is-logo' : ''),
       heroLogo: b && b.logo ? b.logo : false,
       heroInitial: b && !b.logo ? b.name.charAt(0) : false,
-      heroBg: b ? b.bg : '',
-      heroInk: b ? b.ink : '',
+      // a brand: its Brand colours (the second, if any, is the slanted block behind the logo);
+      // all brands: TeleStore's own light gradient
+      heroClass: 'ax-hero' + (b ? ' ax-hero--brand ax-hero--' + b.text : ''),
+      heroStyle: b ? '--c1: ' + b.colours[0] + '; --c2: ' + (b.colours[1] || b.colours[0]) + ';'
+                   : 'background: linear-gradient(120deg,#e7f5ff 0%,#d0ebff 55%,#e5dbff 100%)',
+      heroBg: b ? b.colours[0] : '',
+      heroInk: b ? A.textColour(b) : '',
       heroAll: !b,
-      minis: ['apple', 'samsung', 'jbl', 'xiaomi'].map(s => A.brand(s)).map(m => ({ initial: m.name.charAt(0), bg: m.bg, ink: m.ink })),
+      minis: ['apple', 'samsung', 'jbl', 'xiaomi'].map(s => A.brand(s)).map(m => ({ initial: m.name.charAt(0), bg: m.colours[0], ink: A.textColour(m) })),
       picker: [{ slug: 'all', name: 'All brands', logo: '' }].concat(A.brands).map(x => ({
         name: x.name, logo: x.logo || false, noLogo: !x.logo,
         pressed: st.brand === x.slug ? 'true' : 'false',

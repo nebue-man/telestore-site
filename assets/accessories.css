@@ -30,6 +30,16 @@
 .ax-crumbs [aria-current]{font-weight:700;color:#0f1b2d}
 
 .ax-hero{display:flex;align-items:center;justify-content:space-between;gap:32px;min-height:280px;padding:40px 56px;border-radius:28px;border:1px solid rgba(15,40,80,.06)}
+/* Brands page: a brand's hero in its Brand colours. --c1 sits behind the text; --c2 is the
+   slanted block behind the logo (the same as --c1 for one-colour brands). Registered as colours
+   so switching brands fades between them. */
+@property --c1{syntax:'<color>';inherits:false;initial-value:#ffffff}
+@property --c2{syntax:'<color>';inherits:false;initial-value:#ffffff}
+.ax-hero--brand{--split:calc(100% - 340px);border-color:transparent;background:linear-gradient(105deg,var(--c1) calc(var(--split) - .5px),var(--c2) calc(var(--split) + .5px)) border-box;transition:--c1 .3s ease,--c2 .3s ease}
+.ax-hero--brand h1,.ax-hero--brand .ax-eyebrow,.ax-hero--brand .ax-hero-desc{transition:color .3s ease}
+.ax-hero--brand.ax-hero--dark h1,.ax-hero--dark .ax-eyebrow,.ax-hero--dark .ax-hero-desc{color:#0f1b2d}
+.ax-hero--brand.ax-hero--white h1{color:#ffffff}
+.ax-hero--white .ax-eyebrow,.ax-hero--white .ax-hero-desc{color:rgba(255,255,255,.9)}
 .ax-hero-text{display:flex;flex-direction:column;align-items:flex-start;gap:12px;max-width:640px}
 .ax-eyebrow{margin:0;font-size:13px;font-weight:800;letter-spacing:1.4px;color:#155074}
 .ax-hero h1{margin:0;font-size:56px;line-height:1.02;font-weight:800;letter-spacing:-2px;color:#0f1b2d}
@@ -108,6 +118,7 @@
   .ax-picker::-webkit-scrollbar{display:none}
   .ax-picker > li{flex:0 0 150px;scroll-snap-align:start}
   .ax-hero-art{display:none}
+  .ax-hero--brand{--split:calc(100% - 64px)}
   .ax-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
@@ -143,6 +154,6 @@
 }
 
 @media (prefers-reduced-motion:reduce){
-  .ax-cat,.ax-brand,.ax-card,.ax-pick,.ax-card-art svg{transition:none}
+  .ax-cat,.ax-brand,.ax-card,.ax-pick,.ax-card-art svg,.ax-hero--brand,.ax-hero--brand h1,.ax-hero--brand .ax-eyebrow,.ax-hero--brand .ax-hero-desc{transition:none}
   .ax-cat:hover,.ax-brand:hover,.ax-card:hover,.ax-pick:hover{transform:none}
 }

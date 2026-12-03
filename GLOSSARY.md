@@ -44,6 +44,10 @@ _Avoid_: category on its own when a Department could be meant; collection
 A maker whose accessories the store sells, such as Anker, JBL or Spigen. An Accessory brand covers accessories only: Samsung as an Accessory brand means Samsung chargers and earbuds, not Samsung phones.
 _Avoid_: brand on its own when a phone brand could be meant
 
+**Brand colour**:
+A colour an Accessory brand uses for its own identity, as shown on its logo and its own website, not counting white. A brand can have more than one, such as Baseus yellow and black; the first is its main Brand colour. TeleStore shows them behind the brand's page heading.
+_Avoid_: theme colour, brand bg
+
 **Wholesale order**:
 A bulk order from a shop, reseller or company buyer, priced at wholesale rates. It is arranged with the store on WhatsApp or by phone, not through the Cart.
 _Avoid_: bulk buy, B2B

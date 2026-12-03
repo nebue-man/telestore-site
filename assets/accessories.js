@@ -44,19 +44,24 @@
       types: ['Smart watches', 'Fitness bands', 'Straps & chargers'] }
   ];
 
-  // bg and ink: the brand-colour badge shown when there is no logo file yet
+  // colours: the brand's real Brand colours from its logo and own site, main colour first. The
+  // Brands page hero shows the first behind the text and the second (if any) as a slanted block
+  // behind the logo. text: 'white' or 'dark', whichever is readable on the first colour.
   var BRANDS = [
-    { slug: 'apple',   name: 'Apple',   bg: '#1d1d1f', ink: '#ffffff', logo: '/assets/brands/apple.svg' },
-    { slug: 'samsung', name: 'Samsung', bg: '#1428a0', ink: '#ffffff', logo: '/assets/brands/samsung.svg' },
-    { slug: 'anker',   name: 'Anker',   bg: '#00a7e1', ink: '#0f1b2d', logo: '/assets/brands/anker.svg' },
-    { slug: 'baseus',  name: 'Baseus',  bg: '#111111', ink: '#ffd200', logo: '/assets/brands/baseus.png' },
-    { slug: 'ugreen',  name: 'UGREEN',  bg: '#00a651', ink: '#ffffff', logo: '/assets/brands/ugreen.png' },
-    { slug: 'jbl',     name: 'JBL',     bg: '#ff3300', ink: '#ffffff', logo: '/assets/brands/jbl.svg' },
-    { slug: 'xiaomi',  name: 'Xiaomi',  bg: '#ff6900', ink: '#0f1b2d', logo: '/assets/brands/xiaomi.svg' },
-    { slug: 'spigen',  name: 'Spigen',  bg: '#c8102e', ink: '#ffffff', logo: '/assets/brands/spigen.svg' },
-    { slug: 'belkin',  name: 'Belkin',  bg: '#0b2d5b', ink: '#ffffff', logo: '/assets/brands/belkin.svg' },
-    { slug: 'oraimo',  name: 'Oraimo',  bg: '#7ac143', ink: '#0f1b2d', logo: '/assets/brands/oraimo.svg' }
+    { slug: 'apple',   name: 'Apple',   colours: ['#1d1d1f'],            text: 'white', logo: '/assets/brands/apple.svg' },
+    { slug: 'samsung', name: 'Samsung', colours: ['#1428a0'],            text: 'white', logo: '/assets/brands/samsung.svg' },
+    { slug: 'anker',   name: 'Anker',   colours: ['#00a7e1'],            text: 'dark',  logo: '/assets/brands/anker.svg' },
+    { slug: 'baseus',  name: 'Baseus',  colours: ['#ffe602', '#282828'], text: 'dark',  logo: '/assets/brands/baseus.png' },
+    { slug: 'ugreen',  name: 'UGREEN',  colours: ['#007934', '#000000'], text: 'white', logo: '/assets/brands/ugreen.png' },
+    { slug: 'jbl',     name: 'JBL',     colours: ['#ff3300', '#000000'], text: 'dark',  logo: '/assets/brands/jbl.svg' },
+    { slug: 'xiaomi',  name: 'Xiaomi',  colours: ['#ff6900'],            text: 'dark',  logo: '/assets/brands/xiaomi.svg' },
+    { slug: 'spigen',  name: 'Spigen',  colours: ['#000000'],            text: 'white', logo: '/assets/brands/spigen.svg' },
+    { slug: 'belkin',  name: 'Belkin',  colours: ['#6ffb38', '#000000'], text: 'dark',  logo: '/assets/brands/belkin.svg' },
+    { slug: 'oraimo',  name: 'Oraimo',  colours: ['#81e500', '#000000'], text: 'dark',  logo: '/assets/brands/oraimo.svg' }
   ];
+
+  // the CSS colour for a brand's text: white or the site's dark ink
+  function textColour(b) { return b.text === 'white' ? '#ffffff' : '#0f1b2d'; }
 
   // line pictures for product cards: one path each, drawn on a 24px grid
   var ICONS = {
@@ -203,6 +208,7 @@
     categories: CATEGORIES, brands: BRANDS, products: PRODUCTS, icons: ICONS,
     category: category, brand: brand, formatPrice: formatPrice, sortProducts: sortProducts,
     filterProducts: filterProducts, brandsIn: brandsIn, categoriesIn: categoriesIn,
-    brandFromHash: brandFromHash, categoryFromPath: categoryFromPath, warrantyTag: warrantyTag, card: card
+    brandFromHash: brandFromHash, categoryFromPath: categoryFromPath, warrantyTag: warrantyTag, card: card,
+    textColour: textColour
   };
 })();
