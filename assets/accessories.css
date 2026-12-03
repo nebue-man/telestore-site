@@ -59,8 +59,15 @@
 .ax-hero-art.is-logo{background:#ffffff}
 .ax-hero-art.is-logo img{width:150px;height:110px}
 .ax-initial{display:grid;place-items:center;width:170px;height:170px;border-radius:50%;font-size:84px;font-weight:800;line-height:1;letter-spacing:-2px}
-.ax-minis{display:grid;grid-template-columns:repeat(2,64px);gap:12px}
-.ax-mini{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;font-size:26px;font-weight:800}
+/* All brands: a wall of every brand's logo on white tiles, tilted in perspective and bleeding off
+   the card, washed out on the left so the heading reads (the brand cards' watermark, for all) */
+.ax-hero--all{position:relative;overflow:hidden;clip-path:inset(0 round 28px);isolation:isolate}
+.ax-hero--all > :not(.ax-wall){position:relative;z-index:2}
+.ax-wall{position:absolute;inset:0;z-index:0;perspective:1400px;pointer-events:none}
+.ax-wall::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#e7f5ff 0%,rgba(231,245,255,.94) 32%,rgba(231,245,255,.45) 56%,rgba(231,245,255,0) 80%)}
+.ax-wall-grid{position:absolute;left:50%;top:50%;display:grid;grid-template-columns:repeat(8,170px);gap:18px;transform:translate(-42%,-50%) rotateX(22deg) rotateZ(-12deg)}
+.ax-wall-tile{display:grid;place-items:center;height:104px;border-radius:18px;background:#ffffff;box-shadow:0 10px 24px rgba(15,40,80,.12)}
+.ax-wall-tile img{display:block;max-width:68%;max-height:44px;object-fit:contain}
 
 /* brand picker (Brands page) */
 .ax-picker{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:24px 0 0;padding:0;list-style:none}
@@ -142,7 +149,11 @@
   .ax-picker > li{flex-basis:128px}
   .ax-pick{height:72px;font-size:16px}
   .ax-hero{min-height:0;padding:28px 22px;border-radius:24px}
-  .ax-hero--brand{clip-path:inset(0 round 24px)}
+  .ax-hero--brand,.ax-hero--all{clip-path:inset(0 round 24px)}
+  .ax-wall-grid{grid-template-columns:repeat(8,118px);gap:12px}
+  .ax-wall-tile{height:72px;border-radius:14px}
+  .ax-wall-tile img{max-height:30px}
+  .ax-wall::after{background:linear-gradient(90deg,rgba(231,245,255,.95) 0%,rgba(231,245,255,.9) 60%,rgba(231,245,255,.7) 100%)}
   .ax-hero-mark{top:20px;right:18px;width:120px;height:80px;transform:none}
   .ax-hero h1{font-size:38px;letter-spacing:-1.2px}
   .ax-hero-desc{font-size:16px}

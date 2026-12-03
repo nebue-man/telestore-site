@@ -123,17 +123,18 @@ a{color:#1d6590}a:hover{color:#155074}
 
     <section class="{{ heroClass }}" style="{{ heroStyle }}" aria-labelledby="page-h">
       <sc-if value="{{ heroMark }}" hint-placeholder-val="{{ false }}"><span class="ax-hero-mark" aria-hidden="true" style="{{ heroMark }}"></span></sc-if>
+      <!-- All brands: a tilted wall of every brand's logo tile behind the heading -->
+      <sc-if value="{{ heroAll }}" hint-placeholder-val="{{ true }}"><div class="ax-wall" aria-hidden="true"><div class="ax-wall-grid"><sc-for list="{{ wall }}" as="w" hint-placeholder-count="40"><span class="ax-wall-tile"><img src="{{ w.logo }}" alt="" loading="lazy"></span></sc-for></div></div></sc-if>
       <div class="ax-hero-text">
         <p class="ax-eyebrow">SHOP BY BRAND</p>
         <h1 id="page-h">{{ heroTitle }}</h1>
         <p class="ax-hero-desc">{{ heroText }}</p>
         <ul class="ax-tags"><sc-for list="{{ tags }}" as="t" hint-placeholder-count="3"><li>{{ t }}</li></sc-for></ul>
       </div>
-      <div class="{{ artClass }}" aria-hidden="true">
+      <sc-if value="{{ heroBrand }}" hint-placeholder-val="{{ false }}"><div class="{{ artClass }}" aria-hidden="true">
         <sc-if value="{{ heroLogo }}" hint-placeholder-val="{{ false }}"><img src="{{ heroLogo }}" alt="" width="150" height="110"></sc-if>
         <sc-if value="{{ heroInitial }}" hint-placeholder-val="{{ false }}"><span class="ax-initial" style="background: {{ heroBg }}; color: {{ heroInk }}">{{ heroInitial }}</span></sc-if>
-        <sc-if value="{{ heroAll }}" hint-placeholder-val="{{ true }}"><span class="ax-minis"><sc-for list="{{ minis }}" as="m" hint-placeholder-count="4"><span class="ax-mini" style="background: {{ m.bg }}; color: {{ m.ink }}">{{ m.initial }}</span></sc-for></span></sc-if>
-      </div>
+      </div></sc-if>
     </section>
 
     <div role="group" aria-label="Choose a brand">
@@ -283,7 +284,7 @@ class Component extends DCLogic {
       heroInitial: b && !b.logo ? b.name.charAt(0) : false,
       // a brand: its Brand colours (the second, if any, is the slanted block behind the logo);
       // all brands: TeleStore's own light gradient
-      heroClass: 'ax-hero' + (b ? ' ax-hero--brand ax-hero--' + b.text : ''),
+      heroClass: 'ax-hero' + (b ? ' ax-hero--brand ax-hero--' + b.text : ' ax-hero--all'),
       heroStyle: b ? '--c1: ' + b.colours[0] + '; --c2: ' + (b.colours[1] || b.colours[0]) + ';'
                    : 'background: linear-gradient(120deg,#e7f5ff 0%,#d0ebff 55%,#e5dbff 100%)',
       // the brand's logo, large and faint, as a watermark on the card
@@ -291,7 +292,9 @@ class Component extends DCLogic {
       heroBg: b ? b.colours[0] : '',
       heroInk: b ? A.textColour(b) : '',
       heroAll: !b,
-      minis: ['apple', 'samsung', 'jbl', 'xiaomi'].map(s => A.brand(s)).map(m => ({ initial: m.name.charAt(0), bg: m.colours[0], ink: A.textColour(m) })),
+      heroBrand: !!b,
+      // 5 rows of 8 tiles; each row starts 5 brands on, so any two neighbouring rows hold every brand
+      wall: (logos => Array.from({ length: 40 }, (_, i) => logos[(i % 8 + Math.floor(i / 8) * 5) % logos.length]))(A.brands.filter(x => x.logo)),
       picker: [{ slug: 'all', name: 'All brands', logo: '' }].concat(A.brands).map(x => ({
         name: x.name, logo: x.logo || false, noLogo: !x.logo,
         pressed: st.brand === x.slug ? 'true' : 'false',
