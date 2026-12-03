@@ -47,11 +47,14 @@
   // colours: the brand's real Brand colours from its logo and own site, main colour first. The
   // Brands page hero shows the first behind the text and the second (if any) as a slanted block
   // behind the logo. text: 'white' or 'dark', whichever is readable on the first colour.
+  // The hero also shows the logo large and faint as a watermark, cut from the logo's shape; a logo
+  // whose mark is a dark shape inside a coloured badge (Baseus) sets watermark: 'luminance' so the
+  // shape shows through the badge instead of the badge filling in solid.
   var BRANDS = [
     { slug: 'apple',   name: 'Apple',   colours: ['#1d1d1f'],            text: 'white', logo: '/assets/brands/apple.svg' },
     { slug: 'samsung', name: 'Samsung', colours: ['#1428a0'],            text: 'white', logo: '/assets/brands/samsung.svg' },
     { slug: 'anker',   name: 'Anker',   colours: ['#00a7e1'],            text: 'dark',  logo: '/assets/brands/anker.svg' },
-    { slug: 'baseus',  name: 'Baseus',  colours: ['#ffe602', '#282828'], text: 'dark',  logo: '/assets/brands/baseus.png' },
+    { slug: 'baseus',  name: 'Baseus',  colours: ['#ffe602', '#282828'], text: 'dark',  logo: '/assets/brands/baseus.png', watermark: 'luminance' },
     { slug: 'ugreen',  name: 'UGREEN',  colours: ['#007934', '#000000'], text: 'white', logo: '/assets/brands/ugreen.png' },
     { slug: 'jbl',     name: 'JBL',     colours: ['#ff3300', '#000000'], text: 'dark',  logo: '/assets/brands/jbl.svg' },
     { slug: 'xiaomi',  name: 'Xiaomi',  colours: ['#ff6900'],            text: 'dark',  logo: '/assets/brands/xiaomi.svg' },

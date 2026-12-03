@@ -37,6 +37,14 @@
 @property --c2{syntax:'<color>';inherits:false;initial-value:#ffffff}
 .ax-hero--brand{--split:calc(100% - 340px);border-color:transparent;background:linear-gradient(105deg,var(--c1) calc(var(--split) - .5px),var(--c2) calc(var(--split) + .5px)) border-box;transition:--c1 .3s ease,--c2 .3s ease}
 .ax-hero--brand h1,.ax-hero--brand .ax-eyebrow,.ax-hero--brand .ax-hero-desc{transition:color .3s ease}
+/* the brand's logo, large and faint in the text colour, low between the text and the logo circle
+   and running off the bottom edge: cut from the logo file's shape, so it is the real logo */
+.ax-hero--brand{position:relative;overflow:hidden;clip-path:inset(0 round 28px);isolation:isolate}
+.ax-hero--brand > :not(.ax-hero-mark){position:relative;z-index:1}
+.ax-hero-mark{position:absolute;z-index:0;right:290px;bottom:-40px;width:600px;height:250px;opacity:.1;pointer-events:none;
+  background:currentColor;-webkit-mask:var(--mark) right bottom / contain no-repeat;mask:var(--mark) right bottom / contain no-repeat;mask-mode:var(--mark-mode,alpha)}
+.ax-hero--dark .ax-hero-mark{color:#0f1b2d}
+.ax-hero--white .ax-hero-mark{color:#ffffff}
 .ax-hero--brand.ax-hero--dark h1,.ax-hero--dark .ax-eyebrow,.ax-hero--dark .ax-hero-desc{color:#0f1b2d}
 .ax-hero--brand.ax-hero--white h1{color:#ffffff}
 .ax-hero--white .ax-eyebrow,.ax-hero--white .ax-hero-desc{color:rgba(255,255,255,.9)}
@@ -119,6 +127,7 @@
   .ax-picker > li{flex:0 0 150px;scroll-snap-align:start}
   .ax-hero-art{display:none}
   .ax-hero--brand{--split:calc(100% - 64px)}
+  .ax-hero-mark{right:-24px;bottom:-40px;width:300px;height:200px}
   .ax-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 
@@ -133,6 +142,7 @@
   .ax-picker > li{flex-basis:128px}
   .ax-pick{height:72px;font-size:16px}
   .ax-hero{min-height:0;padding:28px 22px;border-radius:24px}
+  .ax-hero--brand{clip-path:inset(0 round 24px)}
   .ax-hero h1{font-size:38px;letter-spacing:-1.2px}
   .ax-hero-desc{font-size:16px}
   .ax-tools{flex-direction:column;align-items:stretch}

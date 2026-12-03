@@ -9,7 +9,7 @@ The logos are the brands' trademarks, shown here only to say which brands TeleSt
 | ugreen.png | Wikimedia Commons, File:UGREEN wordmark.png |
 | spigen.svg | Wikimedia Commons, File:Spigen logo.svg |
 | belkin.svg | Wikimedia Commons, File:Belkin logo 2024.svg |
-| baseus.png | baseus.com (the 2026 "b" mark) |
+| baseus.png | baseus.com (the 2026 "b" mark, cut from its 520x200 logo) |
 | oraimo.svg | oraimo.com (the site's own SVG logo) |
 
 To swap one for a file from the client, keep the same name, or change `logo` for that brand in assets/accessories.js.

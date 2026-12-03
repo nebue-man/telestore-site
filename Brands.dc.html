@@ -122,6 +122,7 @@ a{color:#1d6590}a:hover{color:#155074}
     </nav>
 
     <section class="{{ heroClass }}" style="{{ heroStyle }}" aria-labelledby="page-h">
+      <sc-if value="{{ heroMark }}" hint-placeholder-val="{{ false }}"><span class="ax-hero-mark" aria-hidden="true" style="{{ heroMark }}"></span></sc-if>
       <div class="ax-hero-text">
         <p class="ax-eyebrow">SHOP BY BRAND</p>
         <h1 id="page-h">{{ heroTitle }}</h1>
@@ -285,6 +286,8 @@ class Component extends DCLogic {
       heroClass: 'ax-hero' + (b ? ' ax-hero--brand ax-hero--' + b.text : ''),
       heroStyle: b ? '--c1: ' + b.colours[0] + '; --c2: ' + (b.colours[1] || b.colours[0]) + ';'
                    : 'background: linear-gradient(120deg,#e7f5ff 0%,#d0ebff 55%,#e5dbff 100%)',
+      // the brand's logo, large and faint, as a watermark on the card
+      heroMark: b && b.logo ? '--mark: url(' + b.logo + ');' + (b.watermark === 'luminance' ? ' --mark-mode: luminance;' : '') : false,
       heroBg: b ? b.colours[0] : '',
       heroInk: b ? A.textColour(b) : '',
       heroAll: !b,
