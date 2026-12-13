@@ -1,0 +1,28 @@
+{
+  "id": "new-arrival",
+  "tag": "Just arrived",
+  "title": "[NEW MODEL] now in store",
+  "text": "Brand new, with [WARRANTY PERIOD] warranty. Add a case and screen guard in the same order.",
+  "background": "linear-gradient(135deg,#3b2a8f 0%,#5f3dc4 45%,#1c7ed6 100%)",
+  "ink": "light",
+  "media": null,
+  "side": {
+    "type": "illustration",
+    "name": "phone"
+  },
+  "ctas": [
+    {
+      "label": "See iPhones",
+      "href": "/iphone",
+      "style": "light"
+    },
+    {
+      "label": "See Android",
+      "href": "/android",
+      "style": "outline"
+    }
+  ],
+  "order": 2,
+  "startDate": "",
+  "endDate": ""
+}

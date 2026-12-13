@@ -1,0 +1,98 @@
+[
+  {
+    "slug": "apple",
+    "name": "Apple",
+    "colours": [
+      "#1d1d1f"
+    ],
+    "text": "white",
+    "logo": "/assets/brands/apple.svg"
+  },
+  {
+    "slug": "samsung",
+    "name": "Samsung",
+    "colours": [
+      "#1428a0"
+    ],
+    "text": "white",
+    "logo": "/assets/brands/samsung.svg"
+  },
+  {
+    "slug": "anker",
+    "name": "Anker",
+    "colours": [
+      "#00a7e1"
+    ],
+    "text": "dark",
+    "logo": "/assets/brands/anker.svg"
+  },
+  {
+    "slug": "baseus",
+    "name": "Baseus",
+    "colours": [
+      "#ffe602",
+      "#282828"
+    ],
+    "text": "dark",
+    "logo": "/assets/brands/baseus.png",
+    "watermark": "luminance"
+  },
+  {
+    "slug": "ugreen",
+    "name": "UGREEN",
+    "colours": [
+      "#007934",
+      "#000000"
+    ],
+    "text": "white",
+    "logo": "/assets/brands/ugreen.png"
+  },
+  {
+    "slug": "jbl",
+    "name": "JBL",
+    "colours": [
+      "#ff3300",
+      "#000000"
+    ],
+    "text": "dark",
+    "logo": "/assets/brands/jbl.svg"
+  },
+  {
+    "slug": "xiaomi",
+    "name": "Xiaomi",
+    "colours": [
+      "#ff6900"
+    ],
+    "text": "dark",
+    "logo": "/assets/brands/xiaomi.svg"
+  },
+  {
+    "slug": "spigen",
+    "name": "Spigen",
+    "colours": [
+      "#000000"
+    ],
+    "text": "white",
+    "logo": "/assets/brands/spigen.svg"
+  },
+  {
+    "slug": "belkin",
+    "name": "Belkin",
+    "colours": [
+      "#6ffb38",
+      "#000000"
+    ],
+    "text": "dark",
+    "logo": "/assets/brands/belkin.svg"
+  },
+  {
+    "slug": "oraimo",
+    "name": "Oraimo",
+    "colours": [
+      "#81e500",
+      "#000000"
+    ],
+    "text": "dark",
+    "logo": "/assets/brands/oraimo.svg"
+  }
+]

@@ -1,0 +1,39 @@
+{
+  "slug": "honor-400-lite",
+  "kind": "phone",
+  "sample": true,
+  "name": "HONOR 400 Lite",
+  "brand": "honor",
+  "series": "",
+  "tagline": "Good looks and the essentials, for less.",
+  "description": "",
+  "photos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [],
+  "specs": {
+    "display": "",
+    "chip": "",
+    "memory": "",
+    "rearCameras": "",
+    "frontCamera": "",
+    "battery": "",
+    "sim": "",
+    "connectivity": ""
+  },
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": false,
+  "retired": false,
+  "order": 18,
+  "brandHero": null,
+  "look": {
+    "shape": "phone",
+    "threeCameras": false,
+    "back": "linear-gradient(160deg,#e3e7ec 0%,#aeb7c4 100%)",
+    "screen": "teal",
+    "tile": "linear-gradient(180deg,#e6eaef,#f6f9fc)",
+    "rank": null
+  }
+}

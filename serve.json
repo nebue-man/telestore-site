@@ -58,6 +58,10 @@
       "destination": "/ProductDetail.dc.html"
     },
     {
+      "source": "/product/:slug",
+      "destination": "/product/:slug.html"
+    },
+    {
       "source": "/about",
       "destination": "/About.dc.html"
     }

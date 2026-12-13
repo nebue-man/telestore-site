@@ -1,0 +1,123 @@
+// Content checks and Product page details (scripts/content.mjs), run with: node --test scripts/
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { checkContent, loadContent, productMeta, listedProducts } from './content.mjs';
+
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+
+// the smallest content that passes: one phone brand, one accessory category and brand
+function base() {
+  return {
+    site: { showSamples: true },
+    store: { name: 'TeleStore' },
+    phoneBrands: [{ slug: 'apple', name: 'Apple', series: [] }],
+    accessoryCategories: [{ slug: 'power-banks', name: 'Power Banks', types: ['Pocket size'] }],
+    accessoryBrands: [{ slug: 'anker', name: 'Anker' }],
+    products: [],
+    slides: []
+  };
+}
+const phone = (over) => Object.assign({
+  slug: 'iphone-17', kind: 'phone', name: 'iPhone 17', brand: 'apple', stock: 'in-stock',
+  colours: [{ name: 'Black', hex: '#000000' }, { name: 'Lavender', hex: '#c8bde6' }],
+  storage: ['256 GB', '512 GB'], prices: []
+}, over);
+const accessory = (over) => Object.assign({
+  slug: 'anker-pocket-power-bank', kind: 'accessory', name: 'Pocket power bank', brand: 'anker',
+  category: 'power-banks', type: 'Pocket size', stock: 'in-stock', prices: []
+}, over);
+
+test('the content in the repo passes every check', () => {
+  assert.deepEqual(checkContent(loadContent(path.join(ROOT, 'content'))), []);
+});
+
+test('good content has no problems', () => {
+  const c = base();
+  c.products = [phone(), accessory()];
+  assert.deepEqual(checkContent(c), []);
+});
+
+test('a Product with a brand that does not exist is reported', () => {
+  const c = base();
+  c.products = [phone({ brand: 'nokia' }), accessory({ brand: 'nokia' })];
+  assert.deepEqual(checkContent(c), [
+    'iphone-17: phone brand "nokia" does not exist',
+    'anker-pocket-power-bank: accessory brand "nokia" does not exist'
+  ]);
+});
+
+test('an accessory needs a real Accessory category and one of its types', () => {
+  const c = base();
+  c.products = [accessory({ category: 'toys' }), accessory({ slug: 'b', type: 'Huge' })];
+  assert.deepEqual(checkContent(c), [
+    'anker-pocket-power-bank: Accessory category "toys" does not exist',
+    'b: type "Huge" is not one of Power Banks\'s types'
+  ]);
+});
+
+test('two Products with the same address are reported', () => {
+  const c = base();
+  c.products = [phone(), phone()];
+  assert.deepEqual(checkContent(c), ['iphone-17: two Products have this address']);
+});
+
+test('an address must be lower case letters, numbers and dashes', () => {
+  const c = base();
+  c.products = [phone({ slug: 'iPhone 17' })];
+  assert.deepEqual(checkContent(c), ['iPhone 17: the address may only use a-z, 0-9 and dashes']);
+});
+
+test('Stock status must be one of the three', () => {
+  const c = base();
+  c.products = [phone({ stock: 'few left' })];
+  assert.deepEqual(checkContent(c), ['iphone-17: Stock status "few left" must be in-stock, out-of-stock or pre-order']);
+});
+
+test('a price row must name a colour and storage the phone has, once each', () => {
+  const c = base();
+  c.products = [phone({ prices: [
+    { colour: 'Black', storage: '256 GB', priceLkr: 389000 },
+    { colour: 'Gold', storage: '256 GB', priceLkr: 389000 },
+    { colour: 'Black', storage: '1 TB', priceLkr: 389000 },
+    { colour: 'Black', storage: '256 GB', priceLkr: 390000 },
+    { colour: 'Lavender', storage: '512 GB', priceLkr: -5 }
+  ] })];
+  assert.deepEqual(checkContent(c), [
+    'iphone-17: price for Gold / 256 GB: the phone has no colour "Gold"',
+    'iphone-17: price for Black / 1 TB: the phone has no storage "1 TB"',
+    'iphone-17: price for Black / 256 GB is listed twice',
+    'iphone-17: price for Lavender / 512 GB must be a whole number of rupees, or empty'
+  ]);
+});
+
+test('Retired Products and, after launch, sample Products are left off the lists', () => {
+  const c = base();
+  c.products = [phone({ order: 2 }), phone({ slug: 'old', retired: true }), phone({ slug: 's', sample: true, order: 1 })];
+  assert.deepEqual(listedProducts(c).map((p) => p.slug), ['s', 'iphone-17']);
+  c.site.showSamples = false;
+  assert.deepEqual(listedProducts(c).map((p) => p.slug), ['iphone-17']);
+});
+
+test('a Product page title, description and preview picture', () => {
+  const p = phone({
+    tagline: 'The everyday iPhone, refreshed.',
+    photos: ['/assets/products/iphone-17/front.jpg'],
+    prices: [{ colour: 'Black', storage: '256 GB', priceLkr: 389000 }, { colour: 'Black', storage: '512 GB', priceLkr: 449000 }]
+  });
+  assert.deepEqual(productMeta(p, { name: 'TeleStore' }, 'https://telestore.example'), {
+    title: 'iPhone 17 | TeleStore',
+    description: 'The everyday iPhone, refreshed. From Rs 389,000.',
+    image: 'https://telestore.example/assets/products/iphone-17/front.jpg',
+    url: 'https://telestore.example/product/iphone-17'
+  });
+});
+
+test('a Product page with no photo, tagline or price still has a sensible description', () => {
+  const m = productMeta(accessory({ brandName: 'Anker' }), { name: 'TeleStore' }, '');
+  assert.equal(m.title, 'Pocket power bank | TeleStore');
+  assert.equal(m.description, 'Pocket power bank at TeleStore. Ask for price.');
+  assert.equal(m.image, '');
+  assert.equal(m.url, '/product/anker-pocket-power-bank');
+});

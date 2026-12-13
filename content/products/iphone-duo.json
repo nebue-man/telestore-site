@@ -1,0 +1,53 @@
+{
+  "slug": "iphone-duo",
+  "kind": "phone",
+  "sample": true,
+  "name": "iPhone Duo",
+  "brand": "apple",
+  "series": "",
+  "tagline": "Apple’s first foldable iPhone, with a large inner display.",
+  "description": "",
+  "photos": [],
+  "colours": [
+    {
+      "name": "",
+      "hex": "#ffffff",
+      "photos": []
+    },
+    {
+      "name": "",
+      "hex": "#1c2330",
+      "photos": []
+    }
+  ],
+  "storage": [],
+  "prices": [],
+  "specs": {
+    "display": "",
+    "chip": "",
+    "memory": "",
+    "rearCameras": "",
+    "frontCamera": "",
+    "battery": "",
+    "sim": "",
+    "connectivity": ""
+  },
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": true,
+  "showOnHome": false,
+  "retired": false,
+  "order": 0,
+  "brandHero": {
+    "order": 1,
+    "tagline": "The foldable iPhone."
+  },
+  "look": {
+    "shape": "fold",
+    "threeCameras": false,
+    "back": "linear-gradient(160deg,#f4f1ea 0%,#cfc8bb 100%)",
+    "screen": "blue",
+    "tile": "linear-gradient(180deg,#f1eee8,#f6f9fc)",
+    "rank": 6
+  }
+}

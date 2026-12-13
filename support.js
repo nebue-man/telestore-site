@@ -3,7 +3,8 @@
  * A small stand-in for the design canvas runtime: renders the <x-dc> template of each
  * page with the values returned by its Component's renderVals(), supporting
  * {{ path }} holes, <sc-for list as>, <sc-if value>, onClick/onChange handlers,
- * setState and componentDidMount / componentWillUnmount.
+ * setState and componentDidMount / componentWillUnmount. Every template can also read the shared
+ * content as {{ site.* }} (window.TS, from assets/content.js).
  */
 (function () {
   'use strict';
@@ -206,7 +207,8 @@
     function render() {
       queued = false;
       const vals = comp.renderVals() || {};
-      const fresh = build(tpl.content.childNodes, [vals], []);
+      // `site` is the shared content (assets/content.js), so any template can use {{ site.view.wa }}
+      const fresh = build(tpl.content.childNodes, [{ site: window.TS || {} }, vals], []);
       morphChildren(host, fresh);
     }
     comp.__schedule = function () {

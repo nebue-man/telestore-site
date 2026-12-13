@@ -1,0 +1,39 @@
+{
+  "slug": "honor-400",
+  "kind": "phone",
+  "sample": true,
+  "name": "HONOR 400",
+  "brand": "honor",
+  "series": "",
+  "tagline": "A stylish all-rounder for every day.",
+  "description": "",
+  "photos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [],
+  "specs": {
+    "display": "",
+    "chip": "",
+    "memory": "",
+    "rearCameras": "",
+    "frontCamera": "",
+    "battery": "",
+    "sim": "",
+    "connectivity": ""
+  },
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 16,
+  "brandHero": null,
+  "look": {
+    "shape": "phone",
+    "threeCameras": false,
+    "back": "linear-gradient(160deg,#f3e6ea 0%,#d6aab8 100%)",
+    "screen": "pink",
+    "tile": "linear-gradient(180deg,#f4e8ec,#f6f9fc)",
+    "rank": null
+  }
+}

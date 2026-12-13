@@ -1,0 +1,39 @@
+{
+  "slug": "galaxy-z-fold8",
+  "kind": "phone",
+  "sample": true,
+  "name": "Galaxy Z Fold8",
+  "brand": "samsung",
+  "series": "",
+  "tagline": "Opens into a big screen for multitasking.",
+  "description": "",
+  "photos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [],
+  "specs": {
+    "display": "",
+    "chip": "",
+    "memory": "",
+    "rearCameras": "",
+    "frontCamera": "",
+    "battery": "",
+    "sim": "",
+    "connectivity": ""
+  },
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": true,
+  "showOnHome": false,
+  "retired": false,
+  "order": 7,
+  "brandHero": null,
+  "look": {
+    "shape": "fold",
+    "threeCameras": false,
+    "back": "linear-gradient(160deg,#d9cfee 0%,#9d8ccb 100%)",
+    "screen": "pink",
+    "tile": "linear-gradient(180deg,#e6e0f3,#f6f9fc)",
+    "rank": null
+  }
+}

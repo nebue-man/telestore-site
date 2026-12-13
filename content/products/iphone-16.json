@@ -1,0 +1,65 @@
+{
+  "slug": "iphone-16",
+  "kind": "phone",
+  "sample": true,
+  "name": "iPhone 16",
+  "brand": "apple",
+  "series": "",
+  "tagline": "Last year’s model at a lower price.",
+  "description": "",
+  "photos": [],
+  "colours": [
+    {
+      "name": "",
+      "hex": "#5a6fd0",
+      "photos": []
+    },
+    {
+      "name": "",
+      "hex": "#4f9c9a",
+      "photos": []
+    },
+    {
+      "name": "",
+      "hex": "#f0b7c8",
+      "photos": []
+    },
+    {
+      "name": "",
+      "hex": "#f3f4f6",
+      "photos": []
+    },
+    {
+      "name": "",
+      "hex": "#1f2329",
+      "photos": []
+    }
+  ],
+  "storage": [],
+  "prices": [],
+  "specs": {
+    "display": "",
+    "chip": "",
+    "memory": "",
+    "rearCameras": "",
+    "frontCamera": "",
+    "battery": "",
+    "sim": "",
+    "connectivity": ""
+  },
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": false,
+  "retired": false,
+  "order": 5,
+  "brandHero": null,
+  "look": {
+    "shape": "phone",
+    "threeCameras": false,
+    "back": "linear-gradient(160deg,#9fb0e6 0%,#5466b8 100%)",
+    "screen": "blue",
+    "tile": "linear-gradient(180deg,#dde3f5,#f6f9fc)",
+    "rank": 2
+  }
+}

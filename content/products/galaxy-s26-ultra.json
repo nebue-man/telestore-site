@@ -1,0 +1,42 @@
+{
+  "slug": "galaxy-s26-ultra",
+  "kind": "phone",
+  "sample": true,
+  "name": "Galaxy S26 Ultra",
+  "brand": "samsung",
+  "series": "",
+  "tagline": "The top of the Galaxy S range.",
+  "description": "",
+  "photos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [],
+  "specs": {
+    "display": "",
+    "chip": "",
+    "memory": "",
+    "rearCameras": "",
+    "frontCamera": "",
+    "battery": "",
+    "sim": "",
+    "connectivity": ""
+  },
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 9,
+  "brandHero": {
+    "order": 1,
+    "tagline": "The top of the Galaxy S range."
+  },
+  "look": {
+    "shape": "phone",
+    "threeCameras": true,
+    "back": "linear-gradient(160deg,#5b6272 0%,#2a2f3a 100%)",
+    "screen": "blue",
+    "tile": "linear-gradient(180deg,#d9dee6,#f6f9fc)",
+    "rank": null
+  }
+}

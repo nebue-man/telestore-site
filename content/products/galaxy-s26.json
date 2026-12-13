@@ -1,0 +1,39 @@
+{
+  "slug": "galaxy-s26",
+  "kind": "phone",
+  "sample": true,
+  "name": "Galaxy S26",
+  "brand": "samsung",
+  "series": "",
+  "tagline": "A compact flagship for every day.",
+  "description": "",
+  "photos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [],
+  "specs": {
+    "display": "",
+    "chip": "",
+    "memory": "",
+    "rearCameras": "",
+    "frontCamera": "",
+    "battery": "",
+    "sim": "",
+    "connectivity": ""
+  },
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": false,
+  "retired": false,
+  "order": 10,
+  "brandHero": null,
+  "look": {
+    "shape": "phone",
+    "threeCameras": false,
+    "back": "linear-gradient(160deg,#d6e4f2 0%,#97b2cf 100%)",
+    "screen": "blue",
+    "tile": "linear-gradient(180deg,#dbe9f5,#f6f9fc)",
+    "rank": null
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "TeleStore",
+  "phone": { "display": "074 135 4166", "tel": "+94741354166" },
+  "whatsapp": "94741354166",
+  "stores": [
+    { "name": "Divulapitiya store", "address": "Main Street, Divulapitiya" },
+    { "name": "Second store", "address": "Negombo Road, Minuwangoda" }
+  ],
+  "hours": {
+    "monday":    { "open": "09:00", "close": "19:30" },
+    "tuesday":   { "open": "09:00", "close": "19:30" },
+    "wednesday": { "open": "09:00", "close": "19:30" },
+    "thursday":  { "open": "09:00", "close": "19:30" },
+    "friday":    { "open": "09:00", "close": "19:30" },
+    "saturday":  { "open": "09:00", "close": "19:30" },
+    "sunday":    { "open": "10:00", "close": "15:00" }
+  },
+  "phoneWarranty": "",
+  "accessoryWarrantyPeriod": "",
+  "kokoLogo": "",
+  "social": { "tiktok": "", "facebook": "", "instagram": "" }
+}

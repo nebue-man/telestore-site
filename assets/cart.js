@@ -11,7 +11,7 @@
 (function () {
   'use strict';
   var KEY = 'telestore-cart-v1';
-  var WA = '94741354166';
+  var WA = window.TS.store.whatsapp;   // Store details (content/store.json)
   var items = load();
   var panel, list, sendBtn, lastFocus;
 

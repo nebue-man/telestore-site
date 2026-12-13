@@ -1,0 +1,31 @@
+{
+  "id": "short-video",
+  "tag": "Watch",
+  "tagIcon": "play",
+  "title": "[SHORT VIDEO TITLE]",
+  "text": "Unboxings, new stock and in-store moments. Short clips play here on their own, with no sound.",
+  "background": "linear-gradient(135deg,#087f5b 0%,#0b7285 55%,#1864ab 100%)",
+  "ink": "light",
+  "media": null,
+  "side": {
+    "type": "placeholder",
+    "title": "[YOUR SHORT VIDEO]",
+    "note": "MP4, 10–20 seconds, 16:9",
+    "play": true
+  },
+  "ctas": [
+    {
+      "label": "Shop what you see",
+      "href": "/products",
+      "style": "light"
+    },
+    {
+      "label": "Order on WhatsApp",
+      "href": "whatsapp",
+      "style": "whatsapp"
+    }
+  ],
+  "order": 3,
+  "startDate": "",
+  "endDate": ""
+}

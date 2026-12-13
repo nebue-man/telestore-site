@@ -1,0 +1,64 @@
+[
+  {
+    "slug": "chargers-cables",
+    "name": "Chargers & Cables",
+    "art": "/assets/icons/categories/chargers-cables.svg",
+    "gradient": "linear-gradient(120deg,#e7f5ff 0%,#d0ebff 55%,#e5dbff 100%)",
+    "description": "Fast wall chargers, tough cables, car chargers and wireless pads for iPhone and Android.",
+    "types": [
+      "Wall chargers",
+      "Cables",
+      "Car chargers",
+      "Wireless chargers"
+    ]
+  },
+  {
+    "slug": "earbuds-audio",
+    "name": "Earbuds & Audio",
+    "art": "/assets/icons/categories/earbuds-audio.svg",
+    "gradient": "linear-gradient(120deg,#fff4e6 0%,#ffe8cc 50%,#ffdeeb 100%)",
+    "description": "Wireless earbuds, Bluetooth speakers, headphones and wired earphones.",
+    "types": [
+      "Earbuds",
+      "Speakers",
+      "Headphones",
+      "Wired"
+    ]
+  },
+  {
+    "slug": "cases-protection",
+    "name": "Cases & Protection",
+    "art": "/assets/icons/categories/cases-protection.svg",
+    "gradient": "linear-gradient(120deg,#e6fcf5 0%,#c3fae8 50%,#d0ebff 100%)",
+    "description": "Cases, tempered glass screen guards and camera protectors for every popular model.",
+    "types": [
+      "Cases",
+      "Screen guards",
+      "Camera protectors"
+    ]
+  },
+  {
+    "slug": "power-banks",
+    "name": "Power Banks",
+    "art": "/assets/icons/categories/power-banks.svg",
+    "gradient": "linear-gradient(120deg,#f8f9fa 0%,#e9ecef 45%,#d3f9d8 100%)",
+    "description": "Pocket power banks, high-capacity packs and magnetic chargers to keep you going all day.",
+    "types": [
+      "Pocket size",
+      "High capacity",
+      "Magnetic"
+    ]
+  },
+  {
+    "slug": "smart-watches",
+    "name": "Smart Watches",
+    "art": "/assets/icons/categories/smart-watches.svg",
+    "gradient": "linear-gradient(120deg,#edf2ff 0%,#dbe4ff 50%,#ffe3e3 100%)",
+    "description": "Smart watches, fitness bands, straps and chargers for your wrist.",
+    "types": [
+      "Smart watches",
+      "Fitness bands",
+      "Straps & chargers"
+    ]
+  }
+]

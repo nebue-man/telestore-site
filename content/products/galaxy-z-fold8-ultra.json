@@ -1,0 +1,42 @@
+{
+  "slug": "galaxy-z-fold8-ultra",
+  "kind": "phone",
+  "sample": true,
+  "name": "Galaxy Z Fold8 Ultra",
+  "brand": "samsung",
+  "series": "",
+  "tagline": "Samsung’s top foldable, with a tablet-size inner screen.",
+  "description": "",
+  "photos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [],
+  "specs": {
+    "display": "",
+    "chip": "",
+    "memory": "",
+    "rearCameras": "",
+    "frontCamera": "",
+    "battery": "",
+    "sim": "",
+    "connectivity": ""
+  },
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": true,
+  "showOnHome": false,
+  "retired": false,
+  "order": 6,
+  "brandHero": {
+    "order": 0,
+    "tagline": "A big screen that folds away."
+  },
+  "look": {
+    "shape": "fold",
+    "threeCameras": false,
+    "back": "linear-gradient(160deg,#3a4458 0%,#1a202b 100%)",
+    "screen": "teal",
+    "tile": "linear-gradient(180deg,#2a2f3c,#454d5e)",
+    "rank": null
+  }
+}

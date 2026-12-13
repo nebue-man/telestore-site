@@ -1,0 +1,36 @@
+{
+  "id": "offer-chargers",
+  "tag": "Limited-time offer",
+  "tagStyle": {
+    "bg": "#ffe066",
+    "color": "#7a2e00"
+  },
+  "title": "[OFFER]% off chargers & cables",
+  "text": "Fast chargers, USB-C and Lightning cables, car chargers and more. Valid until [OFFER END DATE], while stocks last.",
+  "background": "linear-gradient(120deg,#c4470a 0%,#d6336c 60%,#ae3ec9 100%)",
+  "ink": "light",
+  "media": null,
+  "side": {
+    "type": "illustration",
+    "name": "charger"
+  },
+  "badge": {
+    "big": "[X]%",
+    "small": "OFF"
+  },
+  "ctas": [
+    {
+      "label": "Shop the offer",
+      "href": "/accessories",
+      "style": "light"
+    },
+    {
+      "label": "Order on WhatsApp",
+      "href": "whatsapp",
+      "style": "whatsapp"
+    }
+  ],
+  "order": 1,
+  "startDate": "",
+  "endDate": ""
+}

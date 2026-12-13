@@ -103,6 +103,7 @@
 .ax-card-brand{font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#155074}
 .ax-card-type{color:#55657a;text-align:right}
 .ax-card-name{margin:6px 0 0;font-size:18px;line-height:1.25;font-weight:800;letter-spacing:-.3px;color:#0f1b2d}
+.ax-card-link,.ax-card-link:hover{color:inherit}.ax-card-link:hover{text-decoration:underline}
 .ax-card-model{margin:4px 0 0;font-size:14px;color:#55657a}
 .ax-card-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:16px}
 .ax-card-price{font-size:24px;font-weight:800;letter-spacing:-.5px;color:#0f1b2d}

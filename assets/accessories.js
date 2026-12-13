@@ -1,67 +1,27 @@
-/* TeleStore accessory list: the one place every accessory lives.
-   Read by the Accessories page, the five category pages (Category.dc.html), the Brands page
-   (Brands.dc.html) and the Home "Everything your phone needs" grid.
-
-   To add a product: copy a line in PRODUCTS and give it
-     id        unique, lower-case with dashes (it is also the cart id)
-     cat       an Accessory category slug from CATEGORIES
-     brand     an Accessory brand slug from BRANDS
-     type      one of that category's types, written exactly as in CATEGORIES
-     name      the product name, without the brand (the cart shows "<Brand> <name>")
-     model     the model, or '[MODEL]' until it is known
-     priceLkr  the price in rupees as a plain number (4500), or null to show [PRICE]
-     icon      a key of ICONS (the line picture on the card)
-     home      true to also show it on the Home page (about 8 there)
-   To add a brand logo: put the file in assets/brands/<slug>.svg (or .png) and set that brand's
-   logo to '/assets/brands/<slug>.svg'. Until then the brand name is shown as text. */
+/* TeleStore accessories: the helpers every accessory page uses.
+   The accessories themselves, the Accessory categories and the Accessory brands are content:
+   content/products/*.json (kind "accessory"), content/accessory-categories.json and
+   content/accessory-brands.json. The build turns them into window.TS (assets/content.js), which
+   must load before this file. Read by the Accessories page, the five category pages
+   (Category.dc.html), the Brands page (Brands.dc.html) and the Home "Everything your phone needs" grid. */
 (function () {
   'use strict';
 
-  // Accessory warranty period, e.g. '6-month'. Empty until the store confirms it: the tags then
-  // read "Accessory warranty". Set it to show "[period] warranty" everywhere at once.
-  var WARRANTY_PERIOD = '';
+  var TS = window.TS, lib = window.TSLib;
 
-  var CATEGORIES = [
-    { slug: 'chargers-cables', name: 'Chargers & Cables', art: '/assets/icons/categories/chargers-cables.svg',
-      gradient: 'linear-gradient(120deg,#e7f5ff 0%,#d0ebff 55%,#e5dbff 100%)',
-      description: 'Fast wall chargers, tough cables, car chargers and wireless pads for iPhone and Android.',
-      types: ['Wall chargers', 'Cables', 'Car chargers', 'Wireless chargers'] },
-    { slug: 'earbuds-audio', name: 'Earbuds & Audio', art: '/assets/icons/categories/earbuds-audio.svg',
-      gradient: 'linear-gradient(120deg,#fff4e6 0%,#ffe8cc 50%,#ffdeeb 100%)',
-      description: 'Wireless earbuds, Bluetooth speakers, headphones and wired earphones.',
-      types: ['Earbuds', 'Speakers', 'Headphones', 'Wired'] },
-    { slug: 'cases-protection', name: 'Cases & Protection', art: '/assets/icons/categories/cases-protection.svg',
-      gradient: 'linear-gradient(120deg,#e6fcf5 0%,#c3fae8 50%,#d0ebff 100%)',
-      description: 'Cases, tempered glass screen guards and camera protectors for every popular model.',
-      types: ['Cases', 'Screen guards', 'Camera protectors'] },
-    { slug: 'power-banks', name: 'Power Banks', art: '/assets/icons/categories/power-banks.svg',
-      gradient: 'linear-gradient(120deg,#f8f9fa 0%,#e9ecef 45%,#d3f9d8 100%)',
-      description: 'Pocket power banks, high-capacity packs and magnetic chargers to keep you going all day.',
-      types: ['Pocket size', 'High capacity', 'Magnetic'] },
-    { slug: 'smart-watches', name: 'Smart Watches', art: '/assets/icons/categories/smart-watches.svg',
-      gradient: 'linear-gradient(120deg,#edf2ff 0%,#dbe4ff 50%,#ffe3e3 100%)',
-      description: 'Smart watches, fitness bands, straps and chargers for your wrist.',
-      types: ['Smart watches', 'Fitness bands', 'Straps & chargers'] }
-  ];
+  // Accessory warranty period, e.g. '6-month', from Store details. While it is empty the tags
+  // read "Accessory warranty".
+  var WARRANTY_PERIOD = TS.store.accessoryWarrantyPeriod || '';
 
-  // colours: the brand's real Brand colours from its logo and own site, main colour first. The
-  // Brands page hero shows the first behind the text and the second (if any) as a slanted block
-  // behind the logo. text: 'white' or 'dark', whichever is readable on the first colour.
-  // The hero also shows the logo large and faint as a watermark, cut from the logo's shape; a logo
-  // whose mark is a dark shape inside a coloured badge (Baseus) sets watermark: 'luminance' so the
-  // shape shows through the badge instead of the badge filling in solid.
-  var BRANDS = [
-    { slug: 'apple',   name: 'Apple',   colours: ['#1d1d1f'],            text: 'white', logo: '/assets/brands/apple.svg' },
-    { slug: 'samsung', name: 'Samsung', colours: ['#1428a0'],            text: 'white', logo: '/assets/brands/samsung.svg' },
-    { slug: 'anker',   name: 'Anker',   colours: ['#00a7e1'],            text: 'dark',  logo: '/assets/brands/anker.svg' },
-    { slug: 'baseus',  name: 'Baseus',  colours: ['#ffe602', '#282828'], text: 'dark',  logo: '/assets/brands/baseus.png', watermark: 'luminance' },
-    { slug: 'ugreen',  name: 'UGREEN',  colours: ['#007934', '#000000'], text: 'white', logo: '/assets/brands/ugreen.png' },
-    { slug: 'jbl',     name: 'JBL',     colours: ['#ff3300', '#000000'], text: 'dark',  logo: '/assets/brands/jbl.svg' },
-    { slug: 'xiaomi',  name: 'Xiaomi',  colours: ['#ff6900'],            text: 'dark',  logo: '/assets/brands/xiaomi.svg' },
-    { slug: 'spigen',  name: 'Spigen',  colours: ['#000000'],            text: 'white', logo: '/assets/brands/spigen.svg' },
-    { slug: 'belkin',  name: 'Belkin',  colours: ['#6ffb38', '#000000'], text: 'dark',  logo: '/assets/brands/belkin.svg' },
-    { slug: 'oraimo',  name: 'Oraimo',  colours: ['#81e500', '#000000'], text: 'dark',  logo: '/assets/brands/oraimo.svg' }
-  ];
+  // Each category: slug, name, art, gradient, description, types.
+  var CATEGORIES = TS.accessoryCategories;
+
+  // Each brand: slug, name, logo, colours (its real Brand colours, main colour first; the Brands
+  // page hero shows the first behind the text and the second, if any, as a slanted block behind
+  // the logo), text ('white' or 'dark', whichever is readable on the first colour) and optionally
+  // watermark: 'luminance' for a logo whose mark is a dark shape inside a coloured badge (Baseus),
+  // so the hero watermark shows the shape instead of the badge filled in solid.
+  var BRANDS = TS.accessoryBrands;
 
   // the CSS colour for a brand's text: white or the site's dark ink
   function textColour(b) { return b.text === 'white' ? '#ffffff' : '#0f1b2d'; }
@@ -86,69 +46,17 @@
     strap: 'M9 2h6v20H9zM9 6h6M12 10v.01M12 13v.01M12 16v.01'
   };
 
-  // Sample products: generic names until the store sends its real stock list.
-  // P(id, cat, brand, type, name, icon, home, more): `more` sets the model and price, e.g.
-  // P('anker-pocket-power-bank', ..., 'bank', true, { model: 'A1263', priceLkr: 4500 })
-  var P = function (id, cat, brand, type, name, icon, home, more) {
-    more = more || {};
-    return { id: id, cat: cat, brand: brand, type: type, name: name,
-      model: more.model || '[MODEL]', priceLkr: typeof more.priceLkr === 'number' ? more.priceLkr : null,
-      icon: icon, home: !!home };
-  };
-  var PRODUCTS = [
-    P('apple-usbc-wall-charger',     'chargers-cables',  'apple',   'Wall chargers',     'USB-C fast wall charger',     'charger'),
-    P('samsung-super-fast-charger',  'chargers-cables',  'samsung', 'Wall chargers',     'Super-fast wall charger',     'charger'),
-    P('anker-gan-charger',           'chargers-cables',  'anker',   'Wall chargers',     'GaN multi-port charger',      'charger', true),
-    P('ugreen-usbc-cable',           'chargers-cables',  'ugreen',  'Cables',            'USB-C to USB-C cable',        'cable', true),
-    P('apple-usbc-lightning-cable',  'chargers-cables',  'apple',   'Cables',            'USB-C to Lightning cable',    'cable', true),
-    P('baseus-braided-usbc-cable',   'chargers-cables',  'baseus',  'Cables',            'Braided USB-C cable',         'cable'),
-    P('baseus-car-charger',          'chargers-cables',  'baseus',  'Car chargers',      'Dual-port car charger',       'car', true),
-    P('belkin-wireless-pad',         'chargers-cables',  'belkin',  'Wireless chargers', 'Wireless charging pad',       'pad'),
-    P('anker-magnetic-wireless',     'chargers-cables',  'anker',   'Wireless chargers', 'Magnetic wireless charger',   'pad'),
-
-    P('apple-airpods',               'earbuds-audio',    'apple',   'Earbuds',           'AirPods',                     'buds'),
-    P('samsung-galaxy-buds',         'earbuds-audio',    'samsung', 'Earbuds',           'Galaxy Buds',                 'buds'),
-    P('anker-wireless-earbuds',      'earbuds-audio',    'anker',   'Earbuds',           'Wireless earbuds',            'buds'),
-    P('oraimo-wireless-earbuds',     'earbuds-audio',    'oraimo',  'Earbuds',           'Wireless earbuds',            'buds', true),
-    P('jbl-portable-speaker',        'earbuds-audio',    'jbl',     'Speakers',          'Portable Bluetooth speaker',  'speaker'),
-    P('jbl-party-speaker',           'earbuds-audio',    'jbl',     'Speakers',          'Party speaker',               'speaker'),
-    P('jbl-over-ear-headphones',     'earbuds-audio',    'jbl',     'Headphones',        'Over-ear headphones',         'headphones'),
-    P('oraimo-wired-earphones',      'earbuds-audio',    'oraimo',  'Wired',             'Wired earphones',             'wired'),
-
-    P('spigen-clear-case',           'cases-protection', 'spigen',  'Cases',             'Clear case',                  'case', true),
-    P('spigen-rugged-armour-case',   'cases-protection', 'spigen',  'Cases',             'Rugged armour case',          'case'),
-    P('apple-silicone-case',         'cases-protection', 'apple',   'Cases',             'Silicone case',               'case'),
-    P('samsung-protective-case',     'cases-protection', 'samsung', 'Cases',             'Galaxy protective case',      'case'),
-    P('baseus-tempered-glass',       'cases-protection', 'baseus',  'Screen guards',     'Tempered glass screen guard', 'glass'),
-    P('ugreen-privacy-guard',        'cases-protection', 'ugreen',  'Screen guards',     'Privacy screen guard',        'glass'),
-    P('baseus-camera-lens-protector','cases-protection', 'baseus',  'Camera protectors', 'Camera lens protector',       'lens'),
-
-    P('anker-pocket-power-bank',     'power-banks',      'anker',   'Pocket size',       'Pocket power bank',           'bank', true),
-    P('ugreen-slim-power-bank',      'power-banks',      'ugreen',  'Pocket size',       'Slim power bank',             'bank'),
-    P('xiaomi-high-capacity-bank',   'power-banks',      'xiaomi',  'High capacity',     'High-capacity power bank',    'bank'),
-    P('oraimo-fast-charge-bank',     'power-banks',      'oraimo',  'High capacity',     'Fast-charge power bank',      'bank'),
-    P('baseus-magnetic-power-bank',  'power-banks',      'baseus',  'Magnetic',          'Magnetic power bank',         'magnet'),
-    P('anker-magnetic-power-bank',   'power-banks',      'anker',   'Magnetic',          'Magnetic power bank',         'magnet'),
-
-    P('apple-watch',                 'smart-watches',    'apple',   'Smart watches',     'Apple Watch',                 'watch'),
-    P('samsung-galaxy-watch',        'smart-watches',    'samsung', 'Smart watches',     'Galaxy Watch',                'watch'),
-    P('xiaomi-redmi-watch',          'smart-watches',    'xiaomi',  'Smart watches',     'Redmi Watch',                 'watch', true),
-    P('oraimo-smart-watch',          'smart-watches',    'oraimo',  'Smart watches',     'Smart watch',                 'watch'),
-    P('xiaomi-smart-band',           'smart-watches',    'xiaomi',  'Fitness bands',     'Smart band',                  'band'),
-    P('spigen-watch-strap',          'smart-watches',    'spigen',  'Straps & chargers', 'Watch strap',                 'strap'),
-    P('belkin-watch-charging-cable', 'smart-watches',    'belkin',  'Straps & chargers', 'Watch charging cable',        'cable')
-  ];
+  // the listed accessories in the shape these helpers use; id is the address slug (and cart id)
+  var PRODUCTS = TS.products.filter(function (p) { return p.kind === 'accessory'; }).map(function (p) {
+    return { id: p.slug, cat: p.category, brand: p.brand, type: p.type, name: p.name,
+      model: p.model || (p.sample ? '[MODEL]' : ''), priceLkr: lib.lowestPrice(p), price: lib.priceLabel(p),
+      href: lib.productHref(p), icon: p.icon, home: !!p.showOnHome };
+  });
 
   /* ---------- helpers (pure: no page access) ---------- */
   function find(list, slug) { for (var i = 0; i < list.length; i++) if (list[i].slug === slug) return list[i]; return null; }
   function category(slug) { return find(CATEGORIES, slug); }
   function brand(slug) { return find(BRANDS, slug); }
-
-  // "Rs 4,500", or the [PRICE] placeholder while there is no price
-  function formatPrice(lkr) {
-    if (typeof lkr !== 'number' || !isFinite(lkr)) return '[PRICE]';
-    return 'Rs ' + Math.round(lkr).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-  }
 
   // 'featured' keeps the list order; 'price-asc' / 'price-desc' sort by price, and items with
   // no price always go last, in their list order
@@ -201,15 +109,15 @@
     return {
       id: p.id, cat: p.cat, catName: c ? c.name : '', type: p.type,
       brandName: brandName, name: p.name, model: p.model,
-      price: formatPrice(p.priceLkr), icon: ICONS[p.icon] || ICONS.charger,
+      price: p.price, href: p.href, icon: ICONS[p.icon] || ICONS.charger,
       cartName: brandName + ' ' + p.name
     };
   }
 
   window.TeleStoreAccessories = {
-    whatsapp: 'https://wa.me/94741354166',
+    whatsapp: TS.view.wa,
     categories: CATEGORIES, brands: BRANDS, products: PRODUCTS, icons: ICONS,
-    category: category, brand: brand, formatPrice: formatPrice, sortProducts: sortProducts,
+    category: category, brand: brand, sortProducts: sortProducts,
     filterProducts: filterProducts, brandsIn: brandsIn, categoriesIn: categoriesIn,
     brandFromHash: brandFromHash, categoryFromPath: categoryFromPath, warrantyTag: warrantyTag, card: card,
     textColour: textColour

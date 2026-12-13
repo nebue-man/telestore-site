@@ -1,0 +1,65 @@
+{
+  "slug": "iphone-17",
+  "kind": "phone",
+  "sample": true,
+  "name": "iPhone 17",
+  "brand": "apple",
+  "series": "",
+  "tagline": "The everyday iPhone, refreshed.",
+  "description": "",
+  "photos": [],
+  "colours": [
+    {
+      "name": "",
+      "hex": "#c8bde6",
+      "photos": []
+    },
+    {
+      "name": "",
+      "hex": "#c2d2bd",
+      "photos": []
+    },
+    {
+      "name": "",
+      "hex": "#b9cde0",
+      "photos": []
+    },
+    {
+      "name": "",
+      "hex": "#f3f4f6",
+      "photos": []
+    },
+    {
+      "name": "",
+      "hex": "#1f2329",
+      "photos": []
+    }
+  ],
+  "storage": [],
+  "prices": [],
+  "specs": {
+    "display": "",
+    "chip": "",
+    "memory": "",
+    "rearCameras": "",
+    "frontCamera": "",
+    "battery": "",
+    "sim": "",
+    "connectivity": ""
+  },
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 3,
+  "brandHero": null,
+  "look": {
+    "shape": "phone",
+    "threeCameras": false,
+    "back": "linear-gradient(160deg,#ddd3f0 0%,#a99ad0 100%)",
+    "screen": "pink",
+    "tile": "linear-gradient(180deg,#e6e0f3,#f6f9fc)",
+    "rank": 3
+  }
+}

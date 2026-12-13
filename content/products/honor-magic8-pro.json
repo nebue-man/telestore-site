@@ -1,0 +1,42 @@
+{
+  "slug": "honor-magic8-pro",
+  "kind": "phone",
+  "sample": true,
+  "name": "HONOR Magic8 Pro",
+  "brand": "honor",
+  "series": "",
+  "tagline": "HONOR’s flagship, with a 200 MP periscope camera.",
+  "description": "",
+  "photos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [],
+  "specs": {
+    "display": "",
+    "chip": "",
+    "memory": "",
+    "rearCameras": "",
+    "frontCamera": "",
+    "battery": "",
+    "sim": "",
+    "connectivity": ""
+  },
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": true,
+  "showOnHome": true,
+  "retired": false,
+  "order": 13,
+  "brandHero": {
+    "order": 0,
+    "tagline": "Zoom in on the details."
+  },
+  "look": {
+    "shape": "phone",
+    "threeCameras": true,
+    "back": "linear-gradient(160deg,#3e5a4e 0%,#1d2e27 100%)",
+    "screen": "teal",
+    "tile": "linear-gradient(180deg,#dbe8e1,#f6f9fc)",
+    "rank": null
+  }
+}

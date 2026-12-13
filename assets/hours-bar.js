@@ -3,24 +3,17 @@
    createEngine() below is the original engine, unchanged; only the React rendering is replaced
    by renderLists(). The status item ("Open now" / "Closed now") follows Sri Lanka time.
 
-   HOURS are placeholders until TeleStore sends the real ones (also in every page's footer and About).
+   The hours come from Store details (content/store.json), which the footer and About also show.
    Markup: <div class="hours-bar" data-hours-bar> holding a plain-text line for visitors without JS. */
 (function () {
   'use strict';
 
-  var HOURS = {                       // minutes after midnight, Asia/Colombo. 0 = Sunday
-    0: [600, 900],                    // Sun 10:00 AM - 3:00 PM
-    1: [540, 1170], 2: [540, 1170], 3: [540, 1170], 4: [540, 1170], 5: [540, 1170], 6: [540, 1170]   // Mon-Sat 9:00 AM - 7:30 PM
-  };
+  var HOURS = window.TSLib.hoursMinutes(window.TS.store.hours);   // minutes after midnight, Asia/Colombo. 0 = Sunday
   var DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
   var LOOP = { speed: 40, direction: 'left', logoHeight: 12, gap: 44, hoverSpeed: 0, fadeOut: true, fadeOutWidth: 0.08,
                draggable: true, intro: true, ariaLabel: 'Opening hours' };
 
-  function fmt(min) {
-    var h = Math.floor(min / 60), m = min % 60, ap = h >= 12 ? 'PM' : 'AM';
-    h = h % 12 || 12;
-    return h + ':' + (m < 10 ? '0' : '') + m + ' ' + ap;
-  }
+  var fmt = window.TSLib.clock;
   function colomboNow() {
     var parts = {};
     new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Colombo', weekday: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' })
@@ -42,10 +35,9 @@
     var s = status();
     return [
       { status: true, open: s.open, text: s.text },
-      { text: 'Monday to Saturday: ' + fmt(HOURS[1][0]) + ' – ' + fmt(HOURS[1][1]) },
-      { text: 'Sunday: ' + fmt(HOURS[0][0]) + ' – ' + fmt(HOURS[0][1]) },
+    ].concat(window.TS.view.hours.map(function (l) { return { text: l.days + ': ' + l.time }; }), [
       { text: 'Order on WhatsApp during opening hours' }
-    ];
+    ]);
   }
 
   /* ---------- LogoLoop engine (React Bits, unchanged) ---------- */

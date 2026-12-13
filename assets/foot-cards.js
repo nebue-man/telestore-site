@@ -6,11 +6,11 @@
 (function () {
   'use strict';
 
-  var WA = 'https://wa.me/94741354166';
-  var HOTLINE = { label: '074 135 4166', tel: '+94741354166' };
-  // Official KOKO logo, once the store sends it: put it in assets/brands/koko.svg (or .png)
-  // and set this to '/assets/brands/koko.svg'. Until then the badge shows the word KOKO.
-  var KOKO_LOGO = '';
+  // WhatsApp, hotline and KOKO logo: Store details (content/store.json). Until kokoLogo is set
+  // (e.g. '/assets/brands/koko.svg') the badge shows the word KOKO.
+  var WA = window.TS.view.wa;
+  var HOTLINE = { label: window.TS.store.phone.display, tel: window.TS.store.phone.tel };
+  var KOKO_LOGO = window.TS.store.kokoLogo || '';
 
   var WHOLESALE_MSG = "Hi TeleStore, I'd like a wholesale quote.\nItems:\nQuantity:\nBusiness name:\nLocation:";
 

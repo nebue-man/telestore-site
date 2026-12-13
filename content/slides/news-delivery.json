@@ -1,0 +1,29 @@
+{
+  "id": "news-delivery",
+  "tag": "News",
+  "title": "Island-wide delivery in 48 hours",
+  "text": "Order today and we deliver anywhere in Sri Lanka within 48 hours, with [WARRANTY PERIOD] warranty on every item.",
+  "background": "linear-gradient(135deg,#1864ab 0%,#1971c2 50%,#0b7d91 100%)",
+  "ink": "light",
+  "media": null,
+  "side": {
+    "type": "placeholder",
+    "title": "[OFFER OR NEWS IMAGE]",
+    "note": "JPG or PNG, 1600 × 1000"
+  },
+  "ctas": [
+    {
+      "label": "Start shopping",
+      "href": "/products",
+      "style": "light"
+    },
+    {
+      "label": "Order on WhatsApp",
+      "href": "whatsapp",
+      "style": "whatsapp"
+    }
+  ],
+  "order": 4,
+  "startDate": "",
+  "endDate": ""
+}

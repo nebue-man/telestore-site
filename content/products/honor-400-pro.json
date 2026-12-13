@@ -1,0 +1,39 @@
+{
+  "slug": "honor-400-pro",
+  "kind": "phone",
+  "sample": true,
+  "name": "HONOR 400 Pro",
+  "brand": "honor",
+  "series": "",
+  "tagline": "Portrait-focused cameras in a sleek design.",
+  "description": "",
+  "photos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [],
+  "specs": {
+    "display": "",
+    "chip": "",
+    "memory": "",
+    "rearCameras": "",
+    "frontCamera": "",
+    "battery": "",
+    "sim": "",
+    "connectivity": ""
+  },
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": false,
+  "retired": false,
+  "order": 15,
+  "brandHero": null,
+  "look": {
+    "shape": "phone",
+    "threeCameras": false,
+    "back": "linear-gradient(160deg,#cfd8e6 0%,#8d9db8 100%)",
+    "screen": "blue",
+    "tile": "linear-gradient(180deg,#dfe5ef,#f6f9fc)",
+    "rank": null
+  }
+}

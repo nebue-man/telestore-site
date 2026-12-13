@@ -1,0 +1,60 @@
+{
+  "slug": "iphone-air",
+  "kind": "phone",
+  "sample": true,
+  "name": "iPhone Air",
+  "brand": "apple",
+  "series": "",
+  "tagline": "The thinnest, lightest iPhone.",
+  "description": "",
+  "photos": [],
+  "colours": [
+    {
+      "name": "",
+      "hex": "#a9c9e6",
+      "photos": []
+    },
+    {
+      "name": "",
+      "hex": "#efe0c2",
+      "photos": []
+    },
+    {
+      "name": "",
+      "hex": "#f3f4f6",
+      "photos": []
+    },
+    {
+      "name": "",
+      "hex": "#1f2329",
+      "photos": []
+    }
+  ],
+  "storage": [],
+  "prices": [],
+  "specs": {
+    "display": "",
+    "chip": "",
+    "memory": "",
+    "rearCameras": "",
+    "frontCamera": "",
+    "battery": "",
+    "sim": "",
+    "connectivity": ""
+  },
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": false,
+  "retired": false,
+  "order": 2,
+  "brandHero": null,
+  "look": {
+    "shape": "phone",
+    "threeCameras": false,
+    "back": "linear-gradient(160deg,#cfe3f4 0%,#8fb4d6 100%)",
+    "screen": "blue",
+    "tile": "linear-gradient(180deg,#dbe9f5,#f6f9fc)",
+    "rank": 4
+  }
+}

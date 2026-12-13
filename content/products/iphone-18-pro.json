@@ -1,0 +1,63 @@
+{
+  "slug": "iphone-18-pro",
+  "kind": "phone",
+  "sample": true,
+  "name": "iPhone 18 Pro",
+  "brand": "apple",
+  "series": "",
+  "tagline": "The top iPhone for camera and performance.",
+  "description": "",
+  "photos": [],
+  "colours": [
+    {
+      "name": "",
+      "hex": "#7a2a3a",
+      "photos": []
+    },
+    {
+      "name": "",
+      "hex": "#bcd3e2",
+      "photos": []
+    },
+    {
+      "name": "",
+      "hex": "#e3e4e6",
+      "photos": []
+    },
+    {
+      "name": "",
+      "hex": "#2b2f36",
+      "photos": []
+    }
+  ],
+  "storage": [],
+  "prices": [],
+  "specs": {
+    "display": "",
+    "chip": "",
+    "memory": "",
+    "rearCameras": "",
+    "frontCamera": "",
+    "battery": "",
+    "sim": "",
+    "connectivity": ""
+  },
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": true,
+  "showOnHome": true,
+  "retired": false,
+  "order": 1,
+  "brandHero": {
+    "order": 0,
+    "tagline": "Pro camera. Pro performance."
+  },
+  "look": {
+    "shape": "phone",
+    "threeCameras": true,
+    "back": "linear-gradient(160deg,#a54a5e 0%,#5c1f2d 100%)",
+    "screen": "pink",
+    "tile": "linear-gradient(180deg,#ead9dc,#f6f9fc)",
+    "rank": 5
+  }
+}

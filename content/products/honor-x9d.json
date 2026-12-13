@@ -1,0 +1,39 @@
+{
+  "slug": "honor-x9d",
+  "kind": "phone",
+  "sample": true,
+  "name": "HONOR X9d",
+  "brand": "honor",
+  "series": "",
+  "tagline": "A huge 8,300 mAh battery that lasts and lasts.",
+  "description": "",
+  "photos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [],
+  "specs": {
+    "display": "",
+    "chip": "",
+    "memory": "",
+    "rearCameras": "",
+    "frontCamera": "",
+    "battery": "",
+    "sim": "",
+    "connectivity": ""
+  },
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": false,
+  "retired": false,
+  "order": 17,
+  "brandHero": null,
+  "look": {
+    "shape": "phone",
+    "threeCameras": false,
+    "back": "linear-gradient(160deg,#c9d6e6 0%,#6f86a8 100%)",
+    "screen": "blue",
+    "tile": "linear-gradient(180deg,#dbe3ee,#f6f9fc)",
+    "rank": null
+  }
+}

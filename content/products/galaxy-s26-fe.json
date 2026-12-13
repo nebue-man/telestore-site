@@ -1,0 +1,39 @@
+{
+  "slug": "galaxy-s26-fe",
+  "kind": "phone",
+  "sample": true,
+  "name": "Galaxy S26 FE",
+  "brand": "samsung",
+  "series": "",
+  "tagline": "Flagship features for less.",
+  "description": "",
+  "photos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [],
+  "specs": {
+    "display": "",
+    "chip": "",
+    "memory": "",
+    "rearCameras": "",
+    "frontCamera": "",
+    "battery": "",
+    "sim": "",
+    "connectivity": ""
+  },
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": false,
+  "retired": false,
+  "order": 11,
+  "brandHero": null,
+  "look": {
+    "shape": "phone",
+    "threeCameras": false,
+    "back": "linear-gradient(160deg,#f0e2d0 0%,#cdb291 100%)",
+    "screen": "gold",
+    "tile": "linear-gradient(180deg,#f3ebe0,#f6f9fc)",
+    "rank": null
+  }
+}

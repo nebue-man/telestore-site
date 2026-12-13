@@ -1,5 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node --test scripts/ && node scripts/build.mjs",
   "rewrites": [
     {
       "source": "/",
@@ -56,6 +57,10 @@
     {
       "source": "/product",
       "destination": "/ProductDetail.dc.html"
+    },
+    {
+      "source": "/product/:slug",
+      "destination": "/product/:slug.html"
     },
     {
       "source": "/about",

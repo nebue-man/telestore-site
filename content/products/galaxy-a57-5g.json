@@ -1,0 +1,39 @@
+{
+  "slug": "galaxy-a57-5g",
+  "kind": "phone",
+  "sample": true,
+  "name": "Galaxy A57 5G",
+  "brand": "samsung",
+  "series": "",
+  "tagline": "Dependable 5G for everyday use.",
+  "description": "",
+  "photos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [],
+  "specs": {
+    "display": "",
+    "chip": "",
+    "memory": "",
+    "rearCameras": "",
+    "frontCamera": "",
+    "battery": "",
+    "sim": "",
+    "connectivity": ""
+  },
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": false,
+  "retired": false,
+  "order": 12,
+  "brandHero": null,
+  "look": {
+    "shape": "phone",
+    "threeCameras": false,
+    "back": "linear-gradient(160deg,#2c3a5c 0%,#162038 100%)",
+    "screen": "blue",
+    "tile": "linear-gradient(180deg,#d7dcea,#f6f9fc)",
+    "rank": null
+  }
+}

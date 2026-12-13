@@ -59,3 +59,47 @@ _Avoid_: buy now pay later, BNPL, instalment plan
 **Island-wide delivery**:
 Sending an order from a Store to anywhere in Sri Lanka, within 48 hours. The customer orders through the Cart or on WhatsApp.
 _Avoid_: shipping, courier
+
+**Content portal**:
+The private editing website where Editors add and change the site's content (products, slides and page text) without touching code.
+_Avoid_: admin panel, CMS, dashboard
+
+**Editor**:
+A person who can sign in to the Content portal and write or change content. Only a Publisher can make that content live.
+_Avoid_: admin, user
+
+**Publisher**:
+An Editor who can also make Drafts live on the site. There are two: the site owner and one trusted staff member.
+_Avoid_: approver, admin
+
+**Draft**:
+Content an Editor has saved in the Content portal but no Publisher has made live yet. It can be worked on over several days and viewed on a preview address. Customers never see it.
+_Avoid_: unpublished, pending
+
+**Product page**:
+The page for one phone or accessory, at its own address, showing its photos, description, specs, prices and Stock status.
+_Avoid_: detail page, PDP
+
+**Stock status**:
+Whether a product can be bought now: In stock, Out of stock or Pre-order. Set by hand, with no quantities.
+_Avoid_: availability, inventory
+
+**Product**:
+A model the store sells, such as iPhone 17 or an Anker GaN charger, with its photos, description, specs and prices. A Product is public and is never deleted; when the store stops selling it, it becomes Retired.
+_Avoid_: item, listing, device
+
+**Retired**:
+A Product the store no longer sells. It is off the site but keeps all its details, so it can come back or be referred to later.
+_Avoid_: deleted, archived, discontinued
+
+**Device**:
+One physical phone or accessory sold to one customer, identified by its IMEI or serial number, with its buyer, sale date, Warranty and repairs. Device records hold customer details and are never kept in the Content portal or on the site.
+_Avoid_: unit, product (a Product is the model, a Device is one sold piece)
+
+**Phone brand**:
+A maker whose phones the store sells, such as Apple, Samsung, Honor or Xiaomi. Every phone belongs to one Phone brand and one of its Series.
+_Avoid_: brand on its own when an Accessory brand could be meant; manufacturer
+
+**Series**:
+A family of phones within a Phone brand, such as Galaxy S series or Redmi Note series.
+_Avoid_: line, range, collection

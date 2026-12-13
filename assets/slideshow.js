@@ -1,4 +1,4 @@
-/* Home page Slideshow. Builds the slides listed in assets/hero-slides.js into [data-slideshow].
+/* Home page Slideshow. Builds the slides in content/slides/ (window.TS.slides) into [data-slideshow].
    Crossfades every 6 s; pauses on hover, on focus inside, while the tab is hidden and after the
    pause button. Swipe, arrow keys (only while focus is inside), progress segments and arrows
    change slide. Only the active slide's video plays. Under reduced motion nothing animates and
@@ -207,10 +207,14 @@
   }
 
   function init(root) {
-    var data = window.TeleStoreSlides || [];
+    // the slides in content/slides/, showing today in Sri Lanka; a button href of 'whatsapp' is the store's chat
+    var lib = window.TSLib, TS = window.TS || { slides: [] };
+    var data = lib.slidesShowing(TS.slides, lib.colomboToday()).map(function (s) {
+      return Object.assign({}, s, { ctas: (s.ctas || []).map(function (c) { return Object.assign({}, c, { href: lib.linkHref(c.href, TS.view.wa) }); }) });
+    });
     if (root.__ss) root.__ss.destroy();
     root.textContent = '';
-    // no slides (or a broken hero-slides.js): hide the panel instead of leaving an empty box
+    // no slides (or none showing today): hide the panel instead of leaving an empty box
     root.hidden = !data.length;
     if (!data.length) return;
     root.tabIndex = -1;                   // lets focus park here when its slide goes away

@@ -1,0 +1,192 @@
+[
+  {
+    "slug": "apple",
+    "name": "Apple",
+    "page": "/iphone",
+    "onAndroidPage": false,
+    "series": []
+  },
+  {
+    "slug": "samsung",
+    "name": "Samsung",
+    "page": "/samsung",
+    "onAndroidPage": true,
+    "series": [
+      {
+        "name": "Galaxy S series",
+        "look": {
+          "back": "linear-gradient(160deg,#d6e3f0,#8fa9c6)",
+          "screen": "night",
+          "rank": 3
+        }
+      },
+      {
+        "name": "Galaxy Z series",
+        "look": {
+          "back": "linear-gradient(160deg,#47526b,#121722)",
+          "screen": "sky",
+          "rank": 4
+        }
+      },
+      {
+        "name": "Galaxy A series",
+        "look": {
+          "back": "linear-gradient(160deg,#e6eef7,#b9cbe0)",
+          "screen": "pink",
+          "rank": 1
+        }
+      }
+    ]
+  },
+  {
+    "slug": "huawei",
+    "name": "Huawei",
+    "page": "",
+    "onAndroidPage": true,
+    "series": [
+      {
+        "name": "Pura series",
+        "look": {
+          "back": "linear-gradient(160deg,#f3ead9,#cdb58c)",
+          "screen": "night",
+          "rank": 3
+        }
+      },
+      {
+        "name": "Mate series",
+        "look": {
+          "back": "linear-gradient(160deg,#2f3a3a,#0f1616)",
+          "screen": "sky",
+          "rank": 3.5
+        }
+      },
+      {
+        "name": "nova series",
+        "look": {
+          "back": "linear-gradient(160deg,#e6dcf6,#a88fd6)",
+          "screen": "pink",
+          "rank": 2
+        }
+      }
+    ]
+  },
+  {
+    "slug": "oppo",
+    "name": "OPPO",
+    "page": "",
+    "onAndroidPage": true,
+    "series": [
+      {
+        "name": "Find series",
+        "look": {
+          "back": "linear-gradient(160deg,#dfe7ec,#9fb3bf)",
+          "screen": "night",
+          "rank": 3
+        }
+      },
+      {
+        "name": "Reno series",
+        "look": {
+          "back": "linear-gradient(160deg,#d9f0ea,#7cc4b2)",
+          "screen": "sky",
+          "rank": 2
+        }
+      },
+      {
+        "name": "A series",
+        "look": {
+          "back": "linear-gradient(160deg,#e9edf3,#b7c2d1)",
+          "screen": "pink",
+          "rank": 1
+        }
+      }
+    ]
+  },
+  {
+    "slug": "sony",
+    "name": "Sony",
+    "page": "",
+    "onAndroidPage": true,
+    "series": [
+      {
+        "name": "Xperia 1 series",
+        "look": {
+          "back": "linear-gradient(160deg,#3a3f48,#101318)",
+          "screen": "night",
+          "rank": 3.5
+        }
+      },
+      {
+        "name": "Xperia 10 series",
+        "look": {
+          "back": "linear-gradient(160deg,#dfe8f2,#a8bcd3)",
+          "screen": "sky",
+          "rank": 2
+        }
+      }
+    ]
+  },
+  {
+    "slug": "xiaomi",
+    "name": "Xiaomi",
+    "page": "",
+    "onAndroidPage": true,
+    "series": [
+      {
+        "name": "Xiaomi number series",
+        "look": {
+          "back": "linear-gradient(160deg,#f2f2f2,#bdbdbd)",
+          "screen": "night",
+          "rank": 3
+        }
+      },
+      {
+        "name": "Redmi Note series",
+        "look": {
+          "back": "linear-gradient(160deg,#d7ecfa,#89bfe6)",
+          "screen": "sky",
+          "rank": 1
+        }
+      },
+      {
+        "name": "POCO series",
+        "look": {
+          "back": "linear-gradient(160deg,#f7e7a8,#e2b93b)",
+          "screen": "pink",
+          "rank": 2
+        }
+      }
+    ]
+  },
+  {
+    "slug": "oneplus",
+    "name": "OnePlus",
+    "page": "",
+    "onAndroidPage": true,
+    "series": [
+      {
+        "name": "OnePlus number series",
+        "look": {
+          "back": "linear-gradient(160deg,#4a5a52,#1b2420)",
+          "screen": "night",
+          "rank": 3
+        }
+      },
+      {
+        "name": "OnePlus Nord series",
+        "look": {
+          "back": "linear-gradient(160deg,#e2eef9,#9fc0e3)",
+          "screen": "sky",
+          "rank": 2
+        }
+      }
+    ]
+  },
+  {
+    "slug": "honor",
+    "name": "Honor",
+    "page": "/honor",
+    "onAndroidPage": false,
+    "series": []
+  }
+]
