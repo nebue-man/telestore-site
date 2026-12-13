@@ -1,4 +1,4 @@
-// Shared site rules (assets/ts-lib.js), run with: node --test scripts/
+// Shared site rules (assets/ts-lib.js), run with: node --test scripts/*.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createRequire } from 'node:module';
@@ -118,4 +118,26 @@ test('a phone without a look or price still makes a card', () => {
   assert.equal(c.isPhone, true);
   assert.equal(c.price, 'Rs 99,000');
   assert.equal(c.priceLkr, 99000);
+});
+
+test('a price row that leaves out the colour applies to every colour', () => {
+  const p = { prices: [{ storage: '256 GB', priceLkr: 389000 }, { storage: '512 GB', priceLkr: 449000 }] };
+  assert.equal(lib.priceFor(p, { colour: 'Blue', storage: '256 GB' }), 389000);
+  assert.equal(lib.priceFor(p, { colour: 'Blue', storage: '1 TB' }), null);
+});
+
+test('an exact colour price wins over a price for every colour', () => {
+  const p = { prices: [{ storage: '256 GB', priceLkr: 389000 }, { colour: 'Gold', storage: '256 GB', priceLkr: 399000 }] };
+  assert.equal(lib.priceFor(p, { colour: 'Gold', storage: '256 GB' }), 399000);
+  assert.equal(lib.priceFor(p, { colour: 'Black', storage: '256 GB' }), 389000);
+});
+
+test('sorting by price puts phones without a price last, ordered among themselves by rank (samples), no rank last', () => {
+  const list = [
+    { name: 'A', priceLkr: null, rank: 4 }, { name: 'B', priceLkr: 389000, rank: 1 },
+    { name: 'C', priceLkr: 99000, rank: 2 }, { name: 'D', priceLkr: null, rank: null }
+  ];
+  assert.deepEqual(lib.sortByPrice(list, 'low').map((x) => x.name), ['C', 'B', 'A', 'D']);
+  assert.deepEqual(lib.sortByPrice(list, 'high').map((x) => x.name), ['B', 'C', 'A', 'D']);
+  assert.deepEqual(lib.sortByPrice(list, 'featured').map((x) => x.name), ['A', 'B', 'C', 'D']);
 });

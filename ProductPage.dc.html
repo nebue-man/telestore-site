@@ -304,13 +304,14 @@ class Component extends DCLogic {
     const oi = Math.min(st.option, Math.max(0, options.length - 1));
     const colour = colours[ci], size = storage[si], option = options[oi];
     const colourLabel = (c, i) => c.name || 'Colour ' + (i + 1);
+    // the price lookup uses the colour's real name; the cart and WhatsApp say which swatch was picked
     const pick = { colour: colour && colour.name ? colour.name : '', storage: size || '', option: option || '' };
     const exact = lib.priceFor(p, pick);
     const anyPrice = lib.lowestPrice(p) !== null;
     // the price of this choice; a choice the shop has not priced says so, and with no prices at all
     // the card wording is used ([PRICE] for samples, Ask for price otherwise)
     const price = exact !== null ? lib.rupees(exact) : (anyPrice && (pick.colour || pick.storage || pick.option) ? 'Ask for price' : lib.priceLabel(p));
-    const choice = [pick.colour, pick.storage, pick.option].filter(Boolean).join(' / ');
+    const choice = [colour ? colourLabel(colour, ci) : '', pick.storage, pick.option].filter(Boolean).join(' / ');
 
     // photos: the chosen colour's own photos first, then the Product's
     const photos = ((colour && colour.photos && colour.photos.length) ? colour.photos : (p.photos || []));
@@ -343,8 +344,9 @@ class Component extends DCLogic {
       navAcc: isPhone ? '' : 'ts-active',
       photo: photos[pi] || '',
       photoAlt: p.name + (pick.colour ? ' in ' + pick.colour : ''),
-      drawPhone: !photos.length && isPhone && look.isPhone,
-      drawFold: !photos.length && isPhone && look.isFold,
+      // drawn from the look whenever the photos being shown run out (e.g. a colour with none)
+      drawPhone: !photos.length && isPhone && (p.look || {}).shape !== 'fold',
+      drawFold: !photos.length && isPhone && (p.look || {}).shape === 'fold',
       drawIcon: !photos.length && !isPhone,
       look, icon: isPhone ? '' : (A.icons[p.icon] || A.icons.charger),
       hasThumbs: photos.length > 1,

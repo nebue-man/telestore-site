@@ -1,4 +1,4 @@
-// Content checks and Product page details (scripts/content.mjs), run with: node --test scripts/
+// Content checks and Product page details (scripts/content.mjs), run with: node --test scripts/*.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
@@ -120,4 +120,11 @@ test('a Product page with no photo, tagline or price still has a sensible descri
   assert.equal(m.description, 'Pocket power bank at TeleStore. Ask for price.');
   assert.equal(m.image, '');
   assert.equal(m.url, '/product/anker-pocket-power-bank');
+});
+
+test('a real phone with more than one colour must name every colour', () => {
+  const c = base();
+  c.products = [phone({ colours: [{ name: 'Black', hex: '#000' }, { name: '', hex: '#fff' }] }),
+    phone({ slug: 's', sample: true, colours: [{ name: '', hex: '#000' }, { name: '', hex: '#fff' }] })];
+  assert.deepEqual(checkContent(c), ['iphone-17: colour 2 needs a name']);
 });

@@ -288,11 +288,8 @@ class Component extends DCLogic {
     const T = window.TS.pages.android;
     const B = window.TS.phoneBrands.filter((b) => b.onAndroidPage && b.series.length).map((b) => ({ id: b.slug, label: b.name, series: b.series }));
     const cardsFor = (b) => b.series.map((s) => ({ brand: b.label, series: s.name, rank: s.look.rank, priceLkr: null, back: s.look.back, screen: SCREENS[s.look.screen] || SCREENS.night }));
-    const sortBy = (list, how) => {
-      if (how === 'featured') return list;
-      const key = (x) => (typeof x.priceLkr === 'number' ? x.priceLkr : x.rank);
-      return list.slice().sort((a, b) => how === 'low' ? key(a) - key(b) : key(b) - key(a));
-    };
+    // priced phones by price, then unpriced ones (assets/ts-lib.js sortByPrice)
+    const sortBy = window.TSLib.sortByPrice;
     const cur = this.state.brand;
     const sel = B.find((b) => b.id === cur);
     const cards = sortBy(sel ? cardsFor(sel) : B.map((b) => cardsFor(b)[0]), this.state.sort);

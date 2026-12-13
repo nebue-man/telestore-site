@@ -29,15 +29,39 @@
     return (differ ? 'From ' : '') + rupees(low);
   }
 
-  // the price of one choice ({ colour, storage, option }), or null when that choice has no price
+  // the price of one choice ({ colour, storage, option }), or null when that choice has no price.
+  // A row that leaves a field out applies to every value of it (a storage price for every colour);
+  // the row that names the most of the choice wins.
   function priceFor(p, pick) {
     pick = pick || {};
-    var row = (p.prices || []).find(function (r) {
-      return (r.colour || '') === (pick.colour || '') &&
-             (r.storage || '') === (pick.storage || '') &&
-             (r.option || '') === (pick.option || '');
+    var best = null, bestScore = -1;
+    (p.prices || []).forEach(function (r) {
+      var score = 0, fits = ['colour', 'storage', 'option'].every(function (k) {
+        if (!r[k]) return true;
+        if (r[k] !== (pick[k] || '')) return false;
+        score++;
+        return true;
+      });
+      if (fits && score > bestScore) { best = r; bestScore = score; }
     });
-    return row && isPrice(row.priceLkr) ? row.priceLkr : null;
+    return best && isPrice(best.priceLkr) ? best.priceLkr : null;
+  }
+
+  // 'low' / 'high' sort cards ({ priceLkr, rank }) by price; 'featured' keeps the list order.
+  // Cards without a price go last, ordered among themselves by rank (the samples' stand-in for a
+  // price, in the same direction), and cards with neither keep their list order at the very end.
+  function sortByPrice(list, how) {
+    if (how !== 'low' && how !== 'high') return list.slice();
+    var dir = how === 'low' ? 1 : -1;
+    var num = function (v) { return typeof v === 'number' && isFinite(v); };
+    var tier = function (x) { return num(x.priceLkr) ? 0 : (num(x.rank) ? 1 : 2); };
+    return list.map(function (x, i) { return { x: x, i: i }; }).sort(function (a, b) {
+      var ta = tier(a.x), tb = tier(b.x);
+      if (ta !== tb) return ta - tb;
+      if (ta === 0 && a.x.priceLkr !== b.x.priceLkr) return (a.x.priceLkr - b.x.priceLkr) * dir;
+      if (ta === 1 && a.x.rank !== b.x.rank) return (a.x.rank - b.x.rank) * dir;
+      return a.i - b.i;
+    }).map(function (r) { return r.x; });
   }
 
   function productHref(p) { return '/product/' + p.slug; }
@@ -148,7 +172,7 @@
   // a button address in the content: 'whatsapp' means the store's WhatsApp chat
   function linkHref(href, wa) { return href === 'whatsapp' ? wa : href; }
 
-  var lib = { SCREENS: SCREENS, firstPhoto: firstPhoto, phoneCard: phoneCard, slidesShowing: slidesShowing, colomboToday: colomboToday, linkHref: linkHref, rupees: rupees, lowestPrice: lowestPrice, priceLabel: priceLabel, priceFor: priceFor,
+  var lib = { sortByPrice: sortByPrice, SCREENS: SCREENS, firstPhoto: firstPhoto, phoneCard: phoneCard, slidesShowing: slidesShowing, colomboToday: colomboToday, linkHref: linkHref, rupees: rupees, lowestPrice: lowestPrice, priceLabel: priceLabel, priceFor: priceFor,
     productHref: productHref, slugify: slugify, clock: clock, hoursLines: hoursLines, hoursMinutes: hoursMinutes };
   if (typeof module === 'object' && module.exports) module.exports = lib;
   else root.TSLib = lib;

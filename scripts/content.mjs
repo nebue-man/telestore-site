@@ -63,6 +63,10 @@ export function checkContent(c) {
 
     if (!STOCK.includes(p.stock)) say(p, 'Stock status "' + p.stock + '" must be ' + STOCK.slice(0, 2).join(', ') + ' or ' + STOCK[2]);
 
+    // more than one colour: each needs a name, or the cart and WhatsApp can't say which was chosen
+    if (!p.sample && (p.colours || []).length > 1) {
+      p.colours.forEach((x, i) => { if (!x.name) say(p, 'colour ' + (i + 1) + ' needs a name'); });
+    }
     const colours = new Set((p.colours || []).map((x) => x.name));
     const storage = new Set(p.storage || []);
     const rows = new Set();

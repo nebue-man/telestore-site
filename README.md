@@ -35,7 +35,7 @@ short URL (e.g. `href="/new-page"`).
 1. Push this folder to a GitHub repository.
 2. In Vercel: **Add New → Project**, import the repository.
 3. Framework preset: **Other**. Leave the output directory empty. The build command comes from
-   `vercel.json` (`node --test scripts/ && node scripts/build.mjs`): it runs the tests, checks the
+   `vercel.json` (`node --test scripts/*.test.mjs && node scripts/build.mjs`): it runs the tests, checks the
    content, and stops the deploy if anything is wrong.
 4. Click **Deploy**. Each push to `main` redeploys the live site; each push to another branch (such as
    `dev`) gets its own preview address.
@@ -50,7 +50,7 @@ under **Project → Settings → Domains**. No file changes are needed.
 
 Run `start.bat` (Windows) or `./start.sh` (macOS/Linux), then open http://localhost:5173. Needs Node.js.
 Both run the build first. After changing anything in `content/`, run `node scripts/build.mjs` again
-(the server can keep running) and reload. Tests: `node --test scripts/`. `serve.json` holds the same short-URL rewrites as
+(the server can keep running) and reload. Tests: `node --test scripts/*.test.mjs`. `serve.json` holds the same short-URL rewrites as
 `vercel.json`; if you add a page, add its rewrite to both files.
 
 ## How it works

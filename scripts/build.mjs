@@ -80,8 +80,10 @@ for (const p of pages) {
     p.retired ? '<meta name="robots" content="noindex">' : ''
   ].filter(Boolean).join('\n');
   const html = template
-    .replace(/<title>[^<]*<\/title>/, head)
-    .replace('window.TS_PRODUCT = null;', 'window.TS_PRODUCT = ' + json(strip(p)) + ';');
+    // functions, not strings, as replacements: a string replacement would treat "$&" or "$'" in
+    // the content as replace patterns and garble the page
+    .replace(/<title>[^<]*<\/title>/, () => head)
+    .replace('window.TS_PRODUCT = null;', () => 'window.TS_PRODUCT = ' + json(strip(p)) + ';');
   fs.writeFileSync(path.join(outDir, p.slug + '.html'), html);
 }
 
