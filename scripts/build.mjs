@@ -33,6 +33,7 @@ const base = host ? 'https://' + host : '';
 const TS = {
   site: content.site,
   store,
+  pages: content.pages,
   phoneBrands: content.phoneBrands,
   accessoryCategories: content.accessoryCategories,
   accessoryBrands: content.accessoryBrands,

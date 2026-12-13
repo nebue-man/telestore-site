@@ -1,0 +1,170 @@
+{
+  "footer": {
+    "text": "Brand-new phones and genuine accessories, with honest advice and help that doesn’t end at the counter.",
+    "copyright": "© [YEAR] TeleStore. All rights reserved."
+  },
+  "home": {
+    "departmentsTitle": "Accessories. Apple. Android.",
+    "accessoriesEyebrow": "Accessories",
+    "accessoriesTitle": "Everything your phone needs",
+    "accessoriesText": "Add as many items as you like. You’ll get one bill for the whole cart.",
+    "phonesEyebrow": "Phones",
+    "phonesTitle": "Apple and Android phones",
+    "phonesText": "Brand new, with company warranty. Add a phone and its accessories to the same cart.",
+    "departments": [
+      {
+        "eyebrow": "ACCESSORIES",
+        "title": "Accessories",
+        "text": "EarPods, chargers, cables, power banks and cases."
+      },
+      {
+        "eyebrow": "APPLE",
+        "title": "Apple",
+        "text": "The latest iPhone models, brand new with warranty."
+      },
+      {
+        "eyebrow": "ANDROID",
+        "title": "Android",
+        "text": "Samsung, Huawei, OPPO, Sony, Xiaomi and OnePlus."
+      }
+    ]
+  },
+  "apple": {
+    "eyebrow": "Apple at TeleStore",
+    "lineupTitle": "Meet the iPhone family."
+  },
+  "samsung": {
+    "eyebrow": "Samsung at TeleStore",
+    "lineupTitle": "Meet the Galaxy family."
+  },
+  "honor": {
+    "eyebrow": "Honor at TeleStore",
+    "lineupTitle": "Meet the HONOR family."
+  },
+  "phones": {
+    "whyTitle": "Why buy at TeleStore.",
+    "whySub": "Help that doesn’t end at the counter.",
+    "essentialsTitle": "Essentials.",
+    "essentialsSub": "Accessories that go with your phone.",
+    "perks": [
+      {
+        "kicker": "Order on WhatsApp",
+        "title": "Chat, choose and order in minutes.",
+        "text": "Message us your pick and we’ll confirm stock, price and delivery right in the chat."
+      },
+      {
+        "kicker": "Trade in",
+        "title": "Put your old phone toward a new one.",
+        "text": "Bring your current phone in for a trade-in quote on the spot."
+      },
+      {
+        "kicker": "Delivery and pickup",
+        "title": "To your door, or ready in store.",
+        "text": "Choose home delivery or pick up your order from the counter."
+      },
+      {
+        "kicker": "Setup help",
+        "title": "We set it up before you leave.",
+        "text": "Contacts, photos and apps moved over, and the features that matter explained."
+      },
+      {
+        "kicker": "Genuine stock",
+        "title": "Official products with full warranty.",
+        "text": "Every phone comes with a company warranty, and every accessory with our own."
+      }
+    ]
+  },
+  "shared": {
+    "switchTitle": "See how easy it is to switch.",
+    "switchText": "Bring your old phone in. We move your contacts, photos and chats to the new one before you leave.",
+    "togetherTitle": "Better together.",
+    "togetherSub": "Your phone and everything around it.",
+    "together": [
+      {
+        "title": "Phone and earbuds",
+        "text": "Pair Breeze Buds with a tap and switch between calls and music without fiddling with settings."
+      },
+      {
+        "title": "Phone and watch",
+        "text": "See calls, messages and reminders on your wrist with Drift Watch, and find your phone when it goes missing."
+      },
+      {
+        "title": "Phone and charger",
+        "text": "Cloud Charge tops up your battery fast, so a short break is enough to get through the evening."
+      }
+    ]
+  },
+  "accessories": {
+    "title": "Choose your extras."
+  },
+  "category": {
+    "eyebrow": "ACCESSORIES",
+    "moreTitle": "More accessories"
+  },
+  "brands": {
+    "eyebrow": "SHOP BY BRAND",
+    "allText": "Pick a brand below to see its chargers, cables, audio, cases, power banks and watches.",
+    "brandText": "Genuine {brand} accessories at TeleStore. Pick a category or add straight to your cart."
+  },
+  "android": {
+    "eyebrow": "Android",
+    "title": "Pick your brand.",
+    "intro": "Brand-new Android phones from the names you trust. Choose a brand to see what we carry, then message us on WhatsApp to order.",
+    "helpTitle": "Can’t see the model you want?",
+    "helpText": "Tell us the brand and model on WhatsApp and we’ll check stock and price for you.",
+    "allTitle": "All Android brands",
+    "allText": "One highlight from each brand. Pick a brand above to see all its ranges.",
+    "brandTitle": "{brand} phones",
+    "brandText": "The {brand} ranges we carry. Message us for the latest models and prices."
+  },
+  "about": {
+    "eyebrow": "Contact",
+    "title": "Contact & store info",
+    "intro": "Two stores, one number, island-wide delivery in 48 hours.",
+    "facts": {
+      "warrantyTitle": "[WARRANTY PERIOD] Warranty",
+      "warrantyText": "On every phone and accessory. 100% genuine products.",
+      "deliveryTitle": "Island-wide Delivery",
+      "deliveryText": "Delivered to your door, anywhere in Sri Lanka",
+      "timeTitle": "Within 48 Hours",
+      "timeText": "Most orders reach you within 48 hours",
+      "helpTitle": "Expert Help"
+    },
+    "storesTitle": "Our stores",
+    "messageTitle": "Send us a message",
+    "messageText": "It opens WhatsApp with your message ready to send.",
+    "storyEyebrow": "Our story",
+    "storyTitle": "From one small counter to your pocket",
+    "story": [
+      "TeleStore started in [YEAR] in [CITY] with a single counter and a handful of phones. Customers kept coming back for the same reason: we took the time to find the right device, not the most expensive one.",
+      "Today we carry smartphones, tablets and a full range of accessories — and we still set up every phone, move your contacts and photos, and explain the features that matter to you."
+    ],
+    "valuesEyebrow": "What we believe",
+    "valuesTitle": "Three things we never cut corners on",
+    "values": [
+      {
+        "title": "Genuine, always",
+        "text": "Every phone and accessory is official stock, sold with a warranty: a company warranty on phones and our own warranty on accessories."
+      },
+      {
+        "title": "Advice, not pressure",
+        "text": "We ask how you use your phone first, then suggest what fits your budget."
+      },
+      {
+        "title": "Here after you buy",
+        "text": "Setup, data transfer, repairs and trade-ins — come back whenever you need us."
+      }
+    ]
+  },
+  "footCards": {
+    "wholesaleTitle": "Wholesale & bulk orders",
+    "wholesaleText": "Shops, resellers and corporate buyers get wholesale prices. Message us with the items and quantities, or call to talk it through.",
+    "wholesaleMessage": "Hi TeleStore, I'd like a wholesale quote.\nItems:\nQuantity:\nBusiness name:\nLocation:",
+    "kokoTitle": "Pay in 3 with KOKO",
+    "kokoText": "Buy now and pay in 3 interest-free instalments over 60 days with KOKO. Ask us on WhatsApp to pay with KOKO.",
+    "kokoTags": [
+      "3 interest-free instalments",
+      "Debit or credit card"
+    ]
+  }
+}

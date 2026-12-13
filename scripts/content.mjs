@@ -24,6 +24,7 @@ export function loadContent(dir) {
   return {
     site: readJson(path.join(dir, 'site.json')),
     store: readJson(path.join(dir, 'store.json')),
+    pages: readJson(path.join(dir, 'pages.json')),
     phoneBrands: readJson(path.join(dir, 'phone-brands.json')),
     accessoryCategories: readJson(path.join(dir, 'accessory-categories.json')),
     accessoryBrands: readJson(path.join(dir, 'accessory-brands.json')),

@@ -12,7 +12,10 @@
   var HOTLINE = { label: window.TS.store.phone.display, tel: window.TS.store.phone.tel };
   var KOKO_LOGO = window.TS.store.kokoLogo || '';
 
-  var WHOLESALE_MSG = "Hi TeleStore, I'd like a wholesale quote.\nItems:\nQuantity:\nBusiness name:\nLocation:";
+  // the words: page text (content/pages.json footCards)
+  var T = window.TS.pages.footCards;
+  var WHOLESALE_MSG = T.wholesaleMessage;
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
   var ICON_WA = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"></path></svg>';
   var ICON_PHONE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>';
@@ -26,8 +29,8 @@
       '<section class="fc-card" aria-labelledby="fc-wholesale">' +
         '<span class="fc-icon" aria-hidden="true">' + ICON_BOX + '</span>' +
         '<div class="fc-body">' +
-          '<h2 class="fc-title" id="fc-wholesale">Wholesale &amp; bulk orders</h2>' +
-          '<p class="fc-text">Shops, resellers and corporate buyers get wholesale prices. Message us with the items and quantities, or call to talk it through.</p>' +
+          '<h2 class="fc-title" id="fc-wholesale">' + esc(T.wholesaleTitle) + '</h2>' +
+          '<p class="fc-text">' + esc(T.wholesaleText) + '</p>' +
           '<div class="fc-actions">' +
             '<a class="fc-wa" href="' + WA + '?text=' + encodeURIComponent(WHOLESALE_MSG) + '">' + ICON_WA + 'Wholesale inquiry on WhatsApp</a>' +
             '<a class="fc-hot" href="tel:' + HOTLINE.tel + '">' + ICON_PHONE + 'Hotline ' + HOTLINE.label + '</a>' +
@@ -37,9 +40,9 @@
       '<section class="fc-card" aria-labelledby="fc-koko">' +
         '<span class="fc-koko">' + koko + '</span>' +
         '<div class="fc-body">' +
-          '<h2 class="fc-title" id="fc-koko">Pay in 3 with KOKO</h2>' +
-          '<p class="fc-text">Buy now and pay in 3 interest-free instalments over 60 days with KOKO. Ask us on WhatsApp to pay with KOKO.</p>' +
-          '<ul class="fc-tags"><li>3 interest-free instalments</li><li>Debit or credit card</li></ul>' +
+          '<h2 class="fc-title" id="fc-koko">' + esc(T.kokoTitle) + '</h2>' +
+          '<p class="fc-text">' + esc(T.kokoText) + '</p>' +
+          '<ul class="fc-tags">' + T.kokoTags.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' +
         '</div>' +
       '</section>';
   }

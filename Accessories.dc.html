@@ -24,7 +24,7 @@
 <script src="assets/pill-nav.js" defer></script>
 </head>
 <body>
-<!-- Opening hours bar: outside the page template so a re-render never removes it. Placeholder hours: set them in assets/hours-bar.js -->
+<!-- Opening hours bar: outside the page template so a re-render never removes it. The hours come from Store details (content/store.json); the line inside only shows without JavaScript -->
 <div class="hours-bar" data-hours-bar><p class="hours-static">Open Monday to Saturday 9:00 AM – 7:30 PM · Sunday 10:00 AM – 3:00 PM</p></div>
 <!-- Mobile PillNav (760px and below), shown fixed at the bottom of the screen but first in reading order: assets/pill-nav.js. Outside the page template so re-renders never touch it. data-active = the link to light, empty for none -->
 <div class="pn-row" data-pill-nav data-active="/accessories"></div>
@@ -180,7 +180,7 @@ a{color:#1d6590}a:hover{color:#155074}
 .acc-item{border-top:1px solid #e3e8ee}
 .acc-btn{color:#0f1b2d}
 
-/* ===== "Choose your extras." and the brand cards (assets/accessories.css) ===== */
+/* ===== "{{ site.pages.accessories.title }}" and the brand cards (assets/accessories.css) ===== */
 .ax-sec{border-radius:32px}
 .ax-first{margin-top:24px}
 .ax-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:28px}
@@ -228,7 +228,7 @@ a{color:#1d6590}a:hover{color:#155074}
     </ul>
   </section>
 
-  <!-- Brand logos: a brand with no logo file yet shows its name. Add files in assets/accessories.js (logo) -->
+  <!-- Brand logos: a brand with no logo file yet shows its name. Set its logo in content/accessory-brands.json -->
   <section class="glass-sec ax-sec" aria-label="Shop by brand" style="padding: 32px 50px">
     <ul class="ax-brands">
       <sc-for list="{{ brands }}" as="b" hint-placeholder-count="10">
@@ -240,8 +240,8 @@ a{color:#1d6590}a:hover{color:#155074}
   <section class="glass-sec g-indigo" style="padding: 50px">
     <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px; padding: 56px; border-radius: 18px; background: linear-gradient(120deg,#e6f1fb,#ffffff); border: 1px solid #dbe7f3">
       <div style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 14px">
-        <h2 class="h-sec">See how easy it is to switch.</h2>
-        <p style="margin: 0; font-size: 18px; line-height: 1.5; color: #3d4b5b">Bring your old phone in. We move your contacts, photos and chats to the new one before you leave.</p>
+        <h2 class="h-sec">{{ site.pages.shared.switchTitle }}</h2>
+        <p style="margin: 0; font-size: 18px; line-height: 1.5; color: #3d4b5b">{{ site.pages.shared.switchText }}</p>
         <a class="more" href="/about">Learn more about switching ›</a>
       </div>
       <div aria-hidden="true" style="flex: 1 1 360px; position: relative; height: 300px">
@@ -253,7 +253,7 @@ a{color:#1d6590}a:hover{color:#155074}
   </section>
 
   <section class="glass-sec g-mint" style="padding: 56px 50px 64px">
-    <h2 class="h-sec" style="margin-bottom: 32px">Better together. <span>Your phone and everything around it.</span></h2>
+    <h2 class="h-sec" style="margin-bottom: 32px">{{ site.pages.shared.togetherTitle }} <span>{{ site.pages.shared.togetherSub }}</span></h2>
     <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
       <div style="flex: 1 1 380px">
         <sc-for list="{{ together }}" as="t" hint-placeholder-count="3">
@@ -282,7 +282,7 @@ a{color:#1d6590}a:hover{color:#155074}
           <img src="assets/14c5c83979c4c431c6bb61c3d1c45528.png" alt="" width="48" height="48" style="display: block; flex: none; width: 48px; height: 48px; border-radius: 50%">
           <span><span class="ts-logo-name">TeleStore</span><span class="ts-logo-tag">Let's Relish The Technology</span></span>
         </a>
-        <p class="ts-foot-text">Brand-new phones and genuine accessories, with honest advice and help that doesn’t end at the counter.</p>
+        <p class="ts-foot-text">{{ site.pages.footer.text }}</p>
       </div>
       <nav class="ts-foot-col" aria-label="Shop">
         <p class="ts-foot-head">Shop</p>
@@ -312,7 +312,7 @@ a{color:#1d6590}a:hover{color:#155074}
     <!-- Wholesale and KOKO cards: filled by assets/foot-cards.js -->
     <div class="fc" data-foot-cards data-dc-keep data-ac-skip></div>
     <div class="ts-foot-bottom">
-      <span>© [YEAR] TeleStore. All rights reserved.</span>
+      <span>{{ site.pages.footer.copyright }}</span>
       <span><a href="/about">Privacy</a> · <a href="/about">Terms</a></span>
     </div>
   </footer>
@@ -334,11 +334,13 @@ class Component extends DCLogic {
     const st = this.state;
     const A = window.TeleStoreAccessories;
     const blueScreen = "radial-gradient(ellipse 38% 9% at 50% 47%,#bfe2ff 0%,#4f9bff 40%,rgba(30,80,220,0) 100%),linear-gradient(135deg,rgba(0,0,0,0) 30%,rgba(90,160,255,.55) 42%,rgba(0,0,0,0) 54%),linear-gradient(170deg,#05124a 0%,#0d2fb0 45%,#09228a 70%,#040c33 100%)";
-    const TOGETHER = [
-      { title: "Phone and earbuds", text: "Pair Breeze Buds with a tap and switch between calls and music without fiddling with settings.", icon: "M7 6a3 3 0 0 1 3 3v6a2 2 0 0 1-4 0V9M17 6a3 3 0 0 0-3 3v6a2 2 0 0 0 4 0V9M5 9a2 2 0 0 1 2-3M19 9a2 2 0 0 0-2-3" },
-      { title: "Phone and watch", text: "See calls, messages and reminders on your wrist with Drift Watch, and find your phone when it goes missing.", icon: "M9 2h6l1 4H8zM8 18h8l-1 4H9zM7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM12 9v3l2 1" },
-      { title: "Phone and charger", text: "Cloud Charge tops up your battery fast, so a short break is enough to get through the evening.", icon: "M7 3h10v11a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3zM10 3V1M14 3V1M12 17v6M10 8l-1 3h3l-1 3" }
+    // "Better together": the words are page text (content/pages.json shared.together); icons stay here
+    const TOGETHER_ICONS = [
+      'M7 6a3 3 0 0 1 3 3v6a2 2 0 0 1-4 0V9M17 6a3 3 0 0 0-3 3v6a2 2 0 0 0 4 0V9M5 9a2 2 0 0 1 2-3M19 9a2 2 0 0 0-2-3',
+      'M9 2h6l1 4H8zM8 18h8l-1 4H9zM7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM12 9v3l2 1',
+      'M7 3h10v11a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3zM10 3V1M14 3V1M12 17v6M10 8l-1 3h3l-1 3'
     ];
+    const TOGETHER = window.TS.pages.shared.together.map((t, i) => Object.assign({ icon: TOGETHER_ICONS[i % TOGETHER_ICONS.length] }, t));
     return {
       cats: A.categories.map(c => ({ name: c.name, art: c.art, href: "/accessories/" + c.slug })),
       brands: A.brands.map(b => ({ name: b.name, logo: b.logo || false, noLogo: !b.logo, href: "/brands#" + b.slug })),

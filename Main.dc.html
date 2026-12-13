@@ -25,7 +25,7 @@
 <script src="assets/slideshow.js" defer></script>
 </head>
 <body>
-<!-- Opening hours bar: outside the page template so a re-render never removes it. Placeholder hours: set them in assets/hours-bar.js -->
+<!-- Opening hours bar: outside the page template so a re-render never removes it. The hours come from Store details (content/store.json); the line inside only shows without JavaScript -->
 <div class="hours-bar" data-hours-bar><p class="hours-static">Open Monday to Saturday 9:00 AM – 7:30 PM · Sunday 10:00 AM – 3:00 PM</p></div>
 <!-- Mobile PillNav (760px and below), shown fixed at the bottom of the screen but first in reading order: assets/pill-nav.js. Outside the page template so re-renders never touch it. data-active = the link to light, empty for none -->
 <div class="pn-row" data-pill-nav data-active=""></div>
@@ -182,7 +182,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
     <section class="ss" data-slideshow data-dc-keep data-ac-skip aria-roledescription="carousel" aria-label="Offers and news"></section>
 
     <section class="sec" aria-labelledby="cats-h">
-      <div class="sec-head"><h2 class="sec-h" id="cats-h">Accessories. Apple. Android.</h2></div>
+      <div class="sec-head"><h2 class="sec-h" id="cats-h">{{ site.pages.home.departmentsTitle }}</h2></div>
       <div class="cats">
         <sc-for list="{{ cats }}" as="c" hint-placeholder-count="3">
           <a class="cat" href="{{ c.href }}" style="background: {{ c.bg }}">
@@ -198,7 +198,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 
     <section class="sec" aria-labelledby="acc-h" data-filter-group>
       <div class="sec-head">
-        <div><p class="sec-eyebrow">Accessories</p><h2 class="sec-h" id="acc-h">Everything your phone needs</h2><p class="sec-sub">Add as many items as you like. You’ll get one bill for the whole cart.</p></div>
+        <div><p class="sec-eyebrow">{{ site.pages.home.accessoriesEyebrow }}</p><h2 class="sec-h" id="acc-h">{{ site.pages.home.accessoriesTitle }}</h2><p class="sec-sub">{{ site.pages.home.accessoriesText }}</p></div>
         <a class="sec-link" href="/accessories">View all accessories →</a>
       </div>
       <div class="chips" role="group" aria-label="Filter accessories">
@@ -222,7 +222,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 
     <section class="sec" aria-labelledby="phones-h" data-filter-group>
       <div class="sec-head">
-        <div><p class="sec-eyebrow">Phones</p><h2 class="sec-h" id="phones-h">Apple and Android phones</h2><p class="sec-sub">Brand new, with company warranty. Add a phone and its accessories to the same cart.</p></div>
+        <div><p class="sec-eyebrow">{{ site.pages.home.phonesEyebrow }}</p><h2 class="sec-h" id="phones-h">{{ site.pages.home.phonesTitle }}</h2><p class="sec-sub">{{ site.pages.home.phonesText }}</p></div>
         <a class="sec-link" href="/products">View all phones →</a>
       </div>
       <div class="chips" role="group" aria-label="Filter phones">
@@ -253,7 +253,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
           <img src="assets/14c5c83979c4c431c6bb61c3d1c45528.png" alt="" width="56" height="56" style="display: block; flex: none; width: 56px; height: 56px; border-radius: 50%">
           <span><span class="logo-name">TeleStore</span><span class="logo-tag">Let's Relish The Technology</span></span>
         </a>
-        <p class="foot-text">Brand-new phones and genuine accessories, with honest advice and help that doesn’t end at the counter.</p>
+        <p class="foot-text">{{ site.pages.footer.text }}</p>
       </div>
       <nav class="foot-col" aria-label="Shop">
         <p class="foot-head">Shop</p>
@@ -282,7 +282,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
     <!-- Wholesale and KOKO cards: filled by assets/foot-cards.js -->
     <div class="fc" data-foot-cards data-dc-keep data-ac-skip></div>
     <div class="foot-bottom">
-      <span>© [YEAR] TeleStore. All rights reserved.</span>
+      <span>{{ site.pages.footer.copyright }}</span>
       <span><a href="/about">Privacy</a> · <a href="/about">Terms</a></span>
     </div>
   </footer>
@@ -324,13 +324,14 @@ class Component extends DCLogic {
     const chips = (list) => list.map(([key, label], i) => ({ key, label, pressed: i === 0 ? 'true' : 'false' }));
     return {
       wa: window.TS.view.wa,
+      // the three Department cards: the words are page text (content/pages.json), the rest stays here
       cats: [
-        { eyebrow: 'ACCESSORIES', title: 'Accessories', desc: 'EarPods, chargers, cables, power banks and cases.', href: '/accessories', bg: '#e6f0fb', icon: I.buds },
-        { eyebrow: 'APPLE', title: 'Apple', desc: 'The latest iPhone models, brand new with warranty.', href: '/iphone', bg: '#f5f6f8', icon: I.phone },
-        { eyebrow: 'ANDROID', title: 'Android', desc: 'Samsung, Huawei, OPPO, Sony, Xiaomi and OnePlus.', href: '/android', bg: '#f1f3f6', icon: I.android }
-      ],
+        { href: '/accessories', bg: '#e6f0fb', icon: I.buds },
+        { href: '/iphone', bg: '#f5f6f8', icon: I.phone },
+        { href: '/android', bg: '#f1f3f6', icon: I.android }
+      ].map((c, i) => { const t = window.TS.pages.home.departments[i] || {}; return Object.assign(c, { eyebrow: t.eyebrow, title: t.title, desc: t.text }); }),
       // shop sections: placeholders until TeleStore sends real stock, models and prices
-      // accessories: the products marked home: true in assets/accessories.js, filtered by Accessory category
+      // accessories: the accessories marked showOnHome in content/products/, filtered by Accessory category
       accChips: chips([["all", "All"]].concat(ACC.categories.map(c => [c.slug, c.name]))),
       shopAcc: ACC.products.filter(p => p.home).map(ACC.card).map(c => Object.assign(item(c.id, c.cat, c.catName, c.cartName, c.icon, c.model, c.price, 'accessory'), { href: c.href })),
       // phones: the phones marked showOnHome in content/products/, filtered by Phone brand

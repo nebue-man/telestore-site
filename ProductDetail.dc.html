@@ -22,7 +22,7 @@
 <script src="assets/pill-nav.js" defer></script>
 </head>
 <body>
-<!-- Opening hours bar: outside the page template so a re-render never removes it. Placeholder hours: set them in assets/hours-bar.js -->
+<!-- Opening hours bar: outside the page template so a re-render never removes it. The hours come from Store details (content/store.json); the line inside only shows without JavaScript -->
 <div class="hours-bar" data-hours-bar><p class="hours-static">Open Monday to Saturday 9:00 AM – 7:30 PM · Sunday 10:00 AM – 3:00 PM</p></div>
 <!-- Mobile PillNav (760px and below), shown fixed at the bottom of the screen but first in reading order: assets/pill-nav.js. Outside the page template so re-renders never touch it. data-active = the link to light, empty for none -->
 <div class="pn-row" data-pill-nav data-active=""></div>
@@ -564,7 +564,7 @@ a{color:#1d6590}a:hover{color:#155074}
           <img src="assets/14c5c83979c4c431c6bb61c3d1c45528.png" alt="" width="48" height="48" style="display: block; flex: none; width: 48px; height: 48px; border-radius: 50%">
           <span><span class="ts-logo-name">TeleStore</span><span class="ts-logo-tag">Let's Relish The Technology</span></span>
         </a>
-        <p class="ts-foot-text">Brand-new phones and genuine accessories, with honest advice and help that doesn’t end at the counter.</p>
+        <p class="ts-foot-text">{{ site.pages.footer.text }}</p>
       </div>
       <nav class="ts-foot-col" aria-label="Shop">
         <p class="ts-foot-head">Shop</p>
@@ -594,7 +594,7 @@ a{color:#1d6590}a:hover{color:#155074}
     <!-- Wholesale and KOKO cards: filled by assets/foot-cards.js -->
     <div class="fc" data-foot-cards data-dc-keep data-ac-skip></div>
     <div class="ts-foot-bottom">
-      <span>© [YEAR] TeleStore. All rights reserved.</span>
+      <span>{{ site.pages.footer.copyright }}</span>
       <span><a href="/about">Privacy</a> · <a href="/about">Terms</a></span>
     </div>
   </footer>

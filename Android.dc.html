@@ -22,7 +22,7 @@
 <script src="assets/pill-nav.js" defer></script>
 </head>
 <body>
-<!-- Opening hours bar: outside the page template so a re-render never removes it. Placeholder hours: set them in assets/hours-bar.js -->
+<!-- Opening hours bar: outside the page template so a re-render never removes it. The hours come from Store details (content/store.json); the line inside only shows without JavaScript -->
 <div class="hours-bar" data-hours-bar><p class="hours-static">Open Monday to Saturday 9:00 AM – 7:30 PM · Sunday 10:00 AM – 3:00 PM</p></div>
 <!-- Mobile PillNav (760px and below), shown fixed at the bottom of the screen but first in reading order: assets/pill-nav.js. Outside the page template so re-renders never touch it. data-active = the link to light, empty for none -->
 <div class="pn-row" data-pill-nav data-active="/android"></div>
@@ -165,9 +165,9 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 
   <main class="wrap">
     <section class="a-hero" aria-labelledby="a-h1">
-      <p class="a-eyebrow">Android</p>
-      <h1 class="a-h1" id="a-h1">Pick your brand.</h1>
-      <p class="a-lead">Brand-new Android phones from the names you trust. Choose a brand to see what we carry, then message us on WhatsApp to order.</p>
+      <p class="a-eyebrow">{{ site.pages.android.eyebrow }}</p>
+      <h1 class="a-h1" id="a-h1">{{ site.pages.android.title }}</h1>
+      <p class="a-lead">{{ site.pages.android.intro }}</p>
     </section>
 
     <div class="picker" role="group" aria-labelledby="pick-label">
@@ -221,8 +221,8 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 
     <section class="help" aria-labelledby="help-h">
       <div>
-        <h2 class="help-h" id="help-h">Can’t see the model you want?</h2>
-        <p class="help-p">Tell us the brand and model on WhatsApp and we’ll check stock and price for you.</p>
+        <h2 class="help-h" id="help-h">{{ site.pages.android.helpTitle }}</h2>
+        <p class="help-p">{{ site.pages.android.helpText }}</p>
       </div>
       <a class="btn-buy" href="{{ site.view.wa }}" style="min-height: 48px; padding: 0 22px; font-size: 15px">Ask on WhatsApp</a>
     </section>
@@ -235,7 +235,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
           <img src="assets/14c5c83979c4c431c6bb61c3d1c45528.png" alt="" width="48" height="48" style="display: block; flex: none; width: 48px; height: 48px; border-radius: 50%">
           <span><span class="ts-logo-name">TeleStore</span><span class="ts-logo-tag">Let's Relish The Technology</span></span>
         </a>
-        <p class="ts-foot-text">Brand-new phones and genuine accessories, with honest advice and help that doesn’t end at the counter.</p>
+        <p class="ts-foot-text">{{ site.pages.footer.text }}</p>
       </div>
       <nav class="ts-foot-col" aria-label="Shop">
         <p class="ts-foot-head">Shop</p>
@@ -265,7 +265,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
     <!-- Wholesale and KOKO cards: filled by assets/foot-cards.js -->
     <div class="fc" data-foot-cards data-dc-keep data-ac-skip></div>
     <div class="ts-foot-bottom">
-      <span>© [YEAR] TeleStore. All rights reserved.</span>
+      <span>{{ site.pages.footer.copyright }}</span>
       <span><a href="/about">Privacy</a> · <a href="/about">Terms</a></span>
     </div>
   </footer>
@@ -285,6 +285,7 @@ class Component extends DCLogic {
   renderVals() {
     // the Phone brands on this page and their Series: content/phone-brands.json (onAndroidPage, series)
     const SCREENS = window.TSLib.SCREENS;
+    const T = window.TS.pages.android;
     const B = window.TS.phoneBrands.filter((b) => b.onAndroidPage && b.series.length).map((b) => ({ id: b.slug, label: b.name, series: b.series }));
     const cardsFor = (b) => b.series.map((s) => ({ brand: b.label, series: s.name, rank: s.look.rank, priceLkr: null, back: s.look.back, screen: SCREENS[s.look.screen] || SCREENS.night }));
     const sortBy = (list, how) => {
@@ -305,8 +306,9 @@ class Component extends DCLogic {
         style: cur === t.id ? on : off,
         pick: () => this.setState({ brand: t.id })
       })),
-      heading: sel ? sel.label + ' phones' : 'All Android brands',
-      sub: sel ? 'The ' + sel.label + ' ranges we carry. Message us for the latest models and prices.' : 'One highlight from each brand. Pick a brand above to see all its ranges.',
+      // page text (content/pages.json android); {brand} is the brand's name
+      heading: sel ? T.brandTitle.split('{brand}').join(sel.label) : T.allTitle,
+      sub: sel ? T.brandText.split('{brand}').join(sel.label) : T.allText,
       cards,
       sort: this.state.sort,
       pickSort: (e) => this.setState({ sort: e.target.value })
