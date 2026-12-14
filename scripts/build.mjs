@@ -9,7 +9,8 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { loadContent, checkContent, listedProducts, pagedProducts, productMeta } from './content.mjs';
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
+// TS_ROOT: build another copy of the site (the local portal preview uses this)
+const ROOT = process.env.TS_ROOT || path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const lib = createRequire(import.meta.url)('../assets/ts-lib.js');
 
 const content = loadContent(path.join(ROOT, 'content'));

@@ -128,3 +128,13 @@ test('a real phone with more than one colour must name every colour', () => {
     phone({ slug: 's', sample: true, colours: [{ name: '', hex: '#000' }, { name: '', hex: '#fff' }] })];
   assert.deepEqual(checkContent(c), ['iphone-17: colour 2 needs a name']);
 });
+
+test('links in slide buttons and social links must be a page, a web address or whatsapp', () => {
+  const c = base();
+  c.slides = [{ id: 'a', ctas: [{ label: 'Go', href: 'javascript:alert(1)' }, { href: '/accessories' }, { href: 'whatsapp' }, { href: 'https://example.com' }] }];
+  c.store.social = { tiktok: 'javascript:alert(1)', facebook: 'https://facebook.com/x', instagram: '' };
+  assert.deepEqual(checkContent(c), [
+    'slide a: button 1 must link to a page (/...), a web address (https://...) or whatsapp',
+    'Store details: the tiktok link must be a web address (https://...), or empty'
+  ]);
+});

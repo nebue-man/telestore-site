@@ -1,0 +1,115 @@
+// TeleStore content rules, shared by the build (scripts/content.mjs) and the Content portal
+// (api/_lib/portal.js): how the content/ files fit together, and what makes them wrong.
+// Tests: scripts/content.test.mjs
+'use strict';
+
+// the single files in content/, by the name the site uses for them
+const DOCUMENTS = {
+  site: 'content/site.json',
+  store: 'content/store.json',
+  pages: 'content/pages.json',
+  phoneBrands: 'content/phone-brands.json',
+  accessoryCategories: 'content/accessory-categories.json',
+  accessoryBrands: 'content/accessory-brands.json'
+};
+// the folders with one file per item
+const COLLECTIONS = { products: 'content/products', slides: 'content/slides' };
+
+const byOrder = (a, b) => (a.order ?? 0) - (b.order ?? 0);
+
+// files: { 'content/store.json': '<text>', 'content/products/x.json': '<text>', ... } -> the content
+function contentFromFiles(files) {
+  const c = {};
+  for (const [key, file] of Object.entries(DOCUMENTS)) {
+    if (files[file] == null) throw new Error(file + ' is missing');
+    c[key] = JSON.parse(files[file]);
+  }
+  for (const [key, dir] of Object.entries(COLLECTIONS)) {
+    c[key] = Object.keys(files)
+      .filter((f) => f.startsWith(dir + '/') && f.endsWith('.json') && !f.slice(dir.length + 1).includes('/'))
+      .sort()
+      .map((f) => Object.assign(JSON.parse(files[f]), { __file: f.slice(dir.length + 1) }))
+      .sort(byOrder);
+  }
+  return c;
+}
+
+const STOCK = ['in-stock', 'out-of-stock', 'pre-order'];
+
+// every problem in the content, as one readable line each; [] when it is all good
+function checkContent(c) {
+  const problems = [];
+  const say = (p, msg) => problems.push(p.slug + ': ' + msg);
+  const seen = new Set();
+  const phoneBrand = new Set(c.phoneBrands.map((b) => b.slug));
+  const accBrand = new Set(c.accessoryBrands.map((b) => b.slug));
+  const cats = new Map(c.accessoryCategories.map((x) => [x.slug, x]));
+
+  for (const p of c.products) {
+    if (seen.has(p.slug)) { say(p, 'two Products have this address'); continue; }
+    seen.add(p.slug);
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug)) say(p, 'the address may only use a-z, 0-9 and dashes');
+    if (p.__file && p.__file !== p.slug + '.json') say(p, 'the file must be named ' + p.slug + '.json');
+    if (!p.name) say(p, 'needs a name');
+
+    if (p.kind === 'phone') {
+      if (!phoneBrand.has(p.brand)) say(p, 'phone brand "' + p.brand + '" does not exist');
+    } else if (p.kind === 'accessory') {
+      if (!accBrand.has(p.brand)) say(p, 'accessory brand "' + p.brand + '" does not exist');
+      const cat = cats.get(p.category);
+      if (!cat) say(p, 'Accessory category "' + p.category + '" does not exist');
+      else if (!cat.types.includes(p.type)) say(p, 'type "' + p.type + '" is not one of ' + cat.name + '\'s types');
+    } else {
+      say(p, 'kind must be phone or accessory');
+    }
+
+    if (!STOCK.includes(p.stock)) say(p, 'Stock status "' + p.stock + '" must be ' + STOCK.slice(0, 2).join(', ') + ' or ' + STOCK[2]);
+
+    // more than one colour: each needs a name, or the cart and WhatsApp can't say which was chosen
+    if (!p.sample && (p.colours || []).length > 1) {
+      p.colours.forEach((x, i) => { if (!x.name) say(p, 'colour ' + (i + 1) + ' needs a name'); });
+    }
+    const colours = new Set((p.colours || []).map((x) => x.name));
+    const storage = new Set(p.storage || []);
+    const rows = new Set();
+    for (const r of p.prices || []) {
+      const label = [r.colour, r.storage, r.option].filter(Boolean).join(' / ') || 'the Product';
+      if (r.colour && !colours.has(r.colour)) { say(p, 'price for ' + label + ': the phone has no colour "' + r.colour + '"'); continue; }
+      if (r.storage && !storage.has(r.storage)) { say(p, 'price for ' + label + ': the phone has no storage "' + r.storage + '"'); continue; }
+      if (rows.has(label)) { say(p, 'price for ' + label + ' is listed twice'); continue; }
+      rows.add(label);
+      if (r.priceLkr != null && !(Number.isInteger(r.priceLkr) && r.priceLkr > 0)) say(p, 'price for ' + label + ' must be a whole number of rupees, or empty');
+    }
+  }
+
+  const slideIds = new Set();
+  for (const s of c.slides) {
+    const name = 'slide ' + s.id;
+    if (slideIds.has(s.id)) problems.push(name + ': two slides have this id');
+    slideIds.add(s.id);
+    if (s.__file && s.__file !== s.id + '.json') problems.push(name + ': the file must be named ' + s.id + '.json');
+    // only links that can't run script: a page on the site, a web address, or the WhatsApp chat
+    (s.ctas || []).forEach((c, i) => {
+      if (!/^(whatsapp$|\/(?!\/)|https?:\/\/)/.test(String(c.href || ''))) problems.push(name + ': button ' + (i + 1) + ' must link to a page (/...), a web address (https://...) or whatsapp');
+    });
+    for (const k of ['startDate', 'endDate']) {
+      if (s[k] && !/^\d{4}-\d{2}-\d{2}$/.test(s[k])) problems.push(name + ': ' + k + ' must look like 2026-12-31, or be empty');
+    }
+  }
+  for (const [k, v] of Object.entries((c.store && c.store.social) || {})) {
+    if (v && !/^https?:\/\//.test(v)) problems.push('Store details: the ' + k + ' link must be a web address (https://...), or empty');
+  }
+  return problems;
+}
+
+// the Products customers see in lists, in order: not Retired, and samples only until launch day
+function listedProducts(c) {
+  return c.products.filter((p) => !p.retired && (c.site.showSamples || !p.sample)).sort(byOrder);
+}
+
+// the Products that get a page: every listed one, plus Retired ones so shared links keep working
+function pagedProducts(c) {
+  return c.products.filter((p) => c.site.showSamples || !p.sample);
+}
+
+module.exports = { DOCUMENTS, COLLECTIONS, byOrder, contentFromFiles, checkContent, listedProducts, pagedProducts };

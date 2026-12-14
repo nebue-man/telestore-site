@@ -1,8 +1,8 @@
 # TeleStore website
 
 Static site (11 pages plus one page per Product). The content (products, slides, Store details and page
-text) lives in `content/`, and a small build step turns it into what the pages read. The Content portal
-(see `docs/adr/0001-own-content-portal.md`) will edit those same files.
+text) lives in `content/`, and a small build step turns it into what the pages read. The Content portal at
+`/portal` edits those same files (see below and `docs/adr/0001-own-content-portal.md`).
 
 ## Pages and URLs
 
@@ -52,6 +52,66 @@ Run `start.bat` (Windows) or `./start.sh` (macOS/Linux), then open http://localh
 Both run the build first. After changing anything in `content/`, run `node scripts/build.mjs` again
 (the server can keep running) and reload. Tests: `node --test scripts/*.test.mjs`. `serve.json` holds the same short-URL rewrites as
 `vercel.json`; if you add a page, add its rewrite to both files.
+
+## Content portal
+
+`/portal` is where the Owner, Publishers and Editors change the content without GitHub accounts. Every
+**Save draft** is a commit to `dev` (shown on the preview address); **Publish** copies that one item, and
+the photos it uses, to `main` (the live site). Commits are made as "TeleStore portal" with the person's
+Editor code (E1, E2, ...), never their name, because the repository is public.
+
+| Part | File |
+| --- | --- |
+| Screens (sign-in, lists, editors, uploads, price grid) | `portal/index.html`, `portal/portal.js`, `portal/portal.css` |
+| Server on Vercel (`/api/portal?action=...`) | `api/portal.js` |
+| What each action does, who may do it | `api/_lib/portal.js`, `api/_lib/auth.js` |
+| Reading and writing GitHub (or a local folder, or memory for tests) | `api/_lib/stores.js` |
+| Content rules, shared with the build | `api/_lib/content-rules.js` |
+
+Photos are made smaller in the browser before they are sent (longest side 2000 px, WebP), because Vercel
+refuses requests over 4.5 MB. Pick up to 15 MB; what is sent must be under 3 MB.
+
+### Setting it up on Vercel (once)
+
+1. **GitHub key.** On GitHub: Settings → Developer settings → Fine-grained tokens → Generate. Repository
+   access: only this repository. Permissions: **Contents: Read and write**. Copy the token.
+2. **Your account.** On your computer run `node scripts/portal-hash.mjs` and answer the questions (role
+   `owner`). It prints your account line.
+3. **Secret settings.** Vercel → the project → Settings → Environment Variables, for Production and
+   Preview:
+   - `GITHUB_REPO`: `nebue-man/telestore-site`
+   - `GITHUB_TOKEN`: the token from step 1
+   - `PORTAL_SECRET`: 32 or more random characters (changing it later signs everyone out)
+   - `PORTAL_ACCOUNTS`: `[` your account line `]`. More people are added from the portal's Accounts screen.
+   - `PORTAL_PREVIEW_URL`: the `dev` preview address; `PORTAL_LIVE_URL`: the live address
+4. Redeploy. Sign in at `https://<live address>/portal`.
+5. Staff can only see Drafts on the preview address if previews are not behind a Vercel login:
+   Settings → Deployment Protection → Vercel Authentication off (or Production only). The Drafts are in the
+   public repository anyway.
+6. Optional: Vercel → Firewall → a rate limit rule on `/api/portal`, on top of the portal's own wait on
+   every sign-in attempt.
+
+### The rule for code changes
+
+Drafts live on `dev`, next to code changes. So that making code live never publishes someone's
+half-finished Draft, **main keeps its own `content/` when code is merged**; only the portal's Publish
+changes live content:
+
+```
+git checkout main && git pull && git merge --no-commit --no-ff dev
+git restore --source=HEAD --staged --worktree -- content   # keep the live content exactly as it is
+git commit && git push
+```
+
+(The first merge after the portal is added is a normal merge: `main` has no `content/` yet.) The portal
+also commits to `dev` and `main`, so always `git pull` before working on either.
+
+### Trying the portal locally
+
+`node scripts/dev-server.mjs` serves the site and the portal at http://localhost:5173 (sign in as
+`owner@localhost` or `editor@localhost`, password `local password`). Drafts are written straight into
+`content/` and the site is rebuilt; the "live" copy is kept in `.portal-local/`. Nothing goes to GitHub.
+Give it another folder to work on a copy: `node scripts/dev-server.mjs ../copy 5174`.
 
 ## How it works
 
