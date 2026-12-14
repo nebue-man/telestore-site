@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "node --test scripts/*.test.mjs && node scripts/build.mjs",
+  "outputDirectory": ".",
   "rewrites": [
     {
       "source": "/",
