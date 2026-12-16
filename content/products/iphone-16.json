@@ -26,6 +26,14 @@
     }
   ],
   "photos": [],
+  "heroPhotos": [
+    "/assets/products/iphone-16/hero-1.webp",
+    "/assets/products/iphone-16/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/iphone-16/detail-1.webp",
+    "/assets/products/iphone-16/detail-2.webp"
+  ],
   "colours": [
     {
       "name": "Black",

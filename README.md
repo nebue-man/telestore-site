@@ -167,6 +167,10 @@ Everything a customer reads, apart from menus, buttons and layout, is in `conten
   `worksWith`. Their `prices` rows have just a `priceLkr`, or an `option` (e.g. a colour or size) each.
 - **prices**: one row per colour and storage the shop sells, in plain rupees. A missing price shows
   "Ask for price"; several prices show "From Rs …" on cards. Samples show [PRICE] until launch day.
+- **heroPhotos** (optional): large official shots shown at the top after the main photo, filling the
+  square frame. The top shows 3 photos at most (the colour's photo, then these).
+- **detailPhotos** (optional): side, edge and close-up shots shown beside the description, after the
+  colour's second photo (its close-up). 3 photos at most.
 - **highlights** (optional): up to four Key facts `{ "value": "6.3\"", "label": "ProMotion display" }` shown beside the
   description. A colour's second photo (e.g. a close-up) shows there too.
 - **stock**: `in-stock`, `out-of-stock` or `pre-order`.

@@ -26,6 +26,14 @@
     }
   ],
   "photos": [],
+  "heroPhotos": [
+    "/assets/products/iphone-duo/hero-1.webp",
+    "/assets/products/iphone-duo/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/iphone-duo/detail-1.webp",
+    "/assets/products/iphone-duo/detail-2.webp"
+  ],
   "colours": [
     {
       "name": "Star White",

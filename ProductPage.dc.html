@@ -130,7 +130,7 @@ a{color:#1d6590}a:hover{color:#155074}
     <section class="pp-top" aria-labelledby="page-h">
       <div class="pp-gallery">
         <div class="pp-stage">
-          <sc-if value="{{ photo }}" hint-placeholder-val="{{ false }}"><img src="{{ photo }}" alt="{{ photoAlt }}"></sc-if>
+          <sc-if value="{{ photo }}" hint-placeholder-val="{{ false }}"><img class="{{ photoFit }}" src="{{ photo }}" alt="{{ photoAlt }}"></sc-if>
           <sc-if value="{{ drawPhone }}" hint-placeholder-val="{{ true }}">
             <div class="pp-draw" role="img" aria-label="{{ p.name }}">
               <div class="pp-back" style="left: 20%; top: 14%; width: 30%; height: 70%; background: {{ look.back }}; transform: rotate(-7deg)">
@@ -157,7 +157,7 @@ a{color:#1d6590}a:hover{color:#155074}
         </div>
         <sc-if value="{{ hasThumbs }}" hint-placeholder-val="{{ false }}">
           <ul class="pp-thumbs" aria-label="Photos">
-            <sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="3"><li><button type="button" class="pp-thumb" aria-pressed="{{ t.pressed }}" aria-label="Photo {{ t.n }}" onClick="{{ t.pick }}"><img src="{{ t.src }}" alt=""></button></li></sc-for>
+            <sc-for list="{{ thumbs }}" as="t" hint-placeholder-count="3"><li><button type="button" class="pp-thumb {{ t.fit }}" aria-pressed="{{ t.pressed }}" aria-label="Photo {{ t.n }}" onClick="{{ t.pick }}"><img src="{{ t.src }}" alt=""></button></li></sc-for>
           </ul>
         </sc-if>
       </div>
@@ -202,7 +202,7 @@ a{color:#1d6590}a:hover{color:#155074}
     </section>
 
     <sc-if value="{{ p.description }}" hint-placeholder-val="{{ true }}">
-      <!-- About: the text and its Key facts, beside a second photo of the chosen colour (its close-up) -->
+      <!-- About: the text and its Key facts, beside up to 3 photos: the chosen colour's close-up, then the Detail photos -->
       <section class="ax-panel pp-about {{ aboutClass }}" aria-labelledby="about-h">
         <div class="pp-about-text">
           <h2 class="ax-h2" id="about-h">About {{ p.name }}</h2>
@@ -211,8 +211,8 @@ a{color:#1d6590}a:hover{color:#155074}
             <ul class="pp-facts"><sc-for list="{{ facts }}" as="f" hint-placeholder-count="4"><li class="pp-fact"><span class="pp-fact-v">{{ f.value }}</span><span class="pp-fact-l">{{ f.label }}</span></li></sc-for></ul>
           </sc-if>
         </div>
-        <sc-if value="{{ hasAboutPhoto }}" hint-placeholder-val="{{ true }}">
-          <div class="pp-about-photo"><img src="{{ aboutPhoto }}" alt="{{ aboutAlt }}" loading="lazy"></div>
+        <sc-if value="{{ hasAboutPhotos }}" hint-placeholder-val="{{ true }}">
+          <div class="pp-about-photos"><sc-for list="{{ aboutPhotos }}" as="a" hint-placeholder-count="3"><div class="pp-about-photo"><img src="{{ a.src }}" alt="{{ a.alt }}" loading="lazy"></div></sc-for></div>
         </sc-if>
       </section>
     </sc-if>
@@ -322,12 +322,16 @@ class Component extends DCLogic {
     const price = exact !== null ? lib.rupees(exact) : (anyPrice && (pick.colour || pick.storage || pick.option) ? 'Ask for price' : lib.priceLabel(p));
     const choice = [colour ? colourLabel(colour, ci) : '', pick.storage, pick.option].filter(Boolean).join(' / ');
 
-    // photos: the chosen colour's own photos first, then the Product's
-    const photos = ((colour && colour.photos && colour.photos.length) ? colour.photos : (p.photos || []));
+    // the top photos (3 at most): the chosen colour's main photo (or the Product's photos), then the
+    // Hero photos, which are square shots that fill the frame
+    const own = (colour && colour.photos && colour.photos.length) ? colour.photos : (p.photos || []);
+    const top = (colour && colour.photos && colour.photos.length ? own.slice(0, 1) : own).map((src) => ({ src, fill: false }))
+      .concat((p.heroPhotos || []).map((src) => ({ src, fill: true }))).slice(0, 3);
+    const photos = top.map((x) => x.src);
     const pi = Math.min(st.photo, Math.max(0, photos.length - 1));
-    // About: up to four Key facts, and the shown photos' second picture (a colour's close-up)
+    // About: up to four Key facts, and up to 3 photos: the colour's other photos (its close-up), then the Detail photos
     const facts = (p.highlights || []).filter((h) => h && h.value).slice(0, 4);
-    const aboutPhoto = photos.length > 1 ? photos[photos.length - 1] : '';
+    const aboutPhotos = ((colour && colour.photos) || []).slice(1).concat(p.detailPhotos || []).slice(0, 3);
     // the drawn phone takes the chosen colour, with a soft sheen so light colours keep their edge
     const look = lib.phoneCard(p);
     if (colour && colour.hex) look.back = 'linear-gradient(160deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 45%,rgba(0,0,0,.18) 100%),' + colour.hex;
@@ -355,6 +359,7 @@ class Component extends DCLogic {
       navAndroid: isPhone && p.brand !== 'apple' ? 'ts-active' : '',
       navAcc: isPhone ? '' : 'ts-active',
       photo: photos[pi] || '',
+      photoFit: top[pi] && top[pi].fill ? 'pp-fill' : '',
       photoAlt: p.name + (pick.colour ? ' in ' + pick.colour : ''),
       // drawn from the look whenever the photos being shown run out (e.g. a colour with none)
       drawPhone: !photos.length && isPhone && (p.look || {}).shape !== 'fold',
@@ -362,7 +367,7 @@ class Component extends DCLogic {
       drawIcon: !photos.length && !isPhone,
       look, icon: isPhone ? '' : (A.icons[p.icon] || A.icons.charger),
       hasThumbs: photos.length > 1,
-      thumbs: photos.map((src, i) => ({ src, n: i + 1, pressed: i === pi ? 'true' : 'false', pick: () => this.setState({ photo: i }) })),
+      thumbs: top.map(({ src, fill }, i) => ({ src, fit: fill ? 'pp-thumb--fill' : '', n: i + 1, pressed: i === pi ? 'true' : 'false', pick: () => this.setState({ photo: i }) })),
       forSale: !p.retired,
       price, stockLabel: STOCK[p.stock] || '',
       hasColours: colours.length > 0,
@@ -378,8 +383,9 @@ class Component extends DCLogic {
       askLabel: p.stock === 'out-of-stock' ? 'Ask when it’s back' : 'Ask on WhatsApp',
       specs,
       hasFacts: facts.length > 0, facts,
-      hasAboutPhoto: !!aboutPhoto, aboutPhoto, aboutAlt: 'Close-up of the ' + p.name + (pick.colour ? ' in ' + pick.colour : ''),
-      aboutClass: aboutPhoto ? '' : 'pp-about--text',
+      hasAboutPhotos: aboutPhotos.length > 0,
+      aboutPhotos: aboutPhotos.map((src, i) => ({ src, alt: p.name + (i === 0 && pick.colour ? ' in ' + pick.colour : '') + ', detail ' + (i + 1) })),
+      aboutClass: aboutPhotos.length ? 'pp-about--n' + aboutPhotos.length : 'pp-about--text',
       hasMore: more.length > 0,
       more: more.map((x) => ({ name: x.name, price: lib.priceLabel(x), href: lib.productHref(x) }))
     };

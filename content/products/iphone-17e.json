@@ -26,6 +26,14 @@
     }
   ],
   "photos": [],
+  "heroPhotos": [
+    "/assets/products/iphone-17e/hero-1.webp",
+    "/assets/products/iphone-17e/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/iphone-17e/detail-1.webp",
+    "/assets/products/iphone-17e/detail-2.webp"
+  ],
   "colours": [
     {
       "name": "Black",

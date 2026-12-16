@@ -667,6 +667,10 @@
       { type: 'section', label: 'Photos', fields: [
         { key: 'photos', type: 'images', label: 'Photos', folder: function (p) { return 'products/' + (p.slug || 'new'); },
           help: 'Official photos from the manufacturer. The first one is the main photo. Photos of one colour go with that colour below.' },
+        { key: 'heroPhotos', type: 'images', label: 'Hero photos', folder: function (p) { return 'products/' + (p.slug || 'new'); },
+          help: 'Large official shots shown after the main photo at the top, filling the square frame (they are cropped to a square). Up to 2: the top shows 3 photos at most.' },
+        { key: 'detailPhotos', type: 'images', label: 'Detail photos', folder: function (p) { return 'products/' + (p.slug || 'new'); },
+          help: 'Side, edge and close-up shots shown beside the description, after the colour\'s close-up. Up to 2: that area shows 3 photos at most.' },
         { key: 'icon', type: 'select', label: 'Drawing shown until there is a photo', show: isAcc, options: ACC_ICONS }
       ] },
       { type: 'section', label: 'Colours' + ' and storage', fields: [
@@ -675,7 +679,7 @@
           fields: [
             { key: 'name', type: 'text', label: 'Colour name', rerender: true, placeholder: 'Deep Blue' },
             { key: 'hex', type: 'color', label: 'Colour' },
-            { key: 'photos', type: 'images', label: 'Photos of this colour', help: 'The first is the main photo. A second one, such as a close-up, also shows beside the description.', folder: function (p) { return 'products/' + (p.slug || 'new'); } }
+            { key: 'photos', type: 'images', label: 'Photos of this colour', help: 'The first is the main photo, at the top. A second one, such as a close-up, shows first beside the description.', folder: function (p) { return 'products/' + (p.slug || 'new'); } }
           ] },
         { key: 'storage', type: 'list', label: 'Storage sizes', show: isPhone, rerender: true, placeholder: '256 GB' }
       ] },
@@ -702,7 +706,7 @@
   function newProduct(kind) {
     var same = S.overview.products.filter(function (p) { return p.kind === kind; });
     var order = same.reduce(function (m, p) { return Math.max(m, p.order || 0); }, kind === 'phone' ? 0 : 1000) + 1;
-    var base = { slug: '', kind: kind, sample: false, name: '', brand: '', tagline: '', description: '', photos: [], colours: [], storage: [], prices: [], specs: {}, extraSpecs: [], highlights: [],
+    var base = { slug: '', kind: kind, sample: false, name: '', brand: '', tagline: '', description: '', photos: [], colours: [], storage: [], prices: [], specs: {}, extraSpecs: [], highlights: [], heroPhotos: [], detailPhotos: [],
       stock: 'in-stock', isNew: true, showOnHome: false, retired: false, order: order };
     if (kind === 'phone') return Object.assign(base, { series: '', specs: { display: '', chip: '', memory: '', rearCameras: '', frontCamera: '', battery: '', sim: '', connectivity: '' }, brandHero: null });
     return Object.assign(base, { category: '', type: '', model: '', icon: 'charger', worksWith: '' });
