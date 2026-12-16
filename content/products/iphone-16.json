@@ -6,48 +6,75 @@
   "brand": "apple",
   "series": "",
   "tagline": "Last year’s model at a lower price.",
-  "description": "",
+  "description": "iPhone 16 is still a very capable phone. It has the A18 chip with Apple Intelligence, a 48 MP main camera with 2x optical-quality zoom, and a 12 MP ultra wide that also takes macro shots. The Camera Control button opens the camera and lets you zoom with a slide of your finger, and the Action button can be set to the shortcut you use most. The display is 6.1 inches with Dynamic Island, and battery life is up to 22 hours of video playback.",
   "photos": [],
   "colours": [
     {
-      "name": "",
-      "hex": "#5a6fd0",
-      "photos": []
+      "name": "Black",
+      "hex": "#3c3d3a",
+      "photos": [
+        "/assets/products/iphone-16/black.webp"
+      ]
     },
     {
-      "name": "",
-      "hex": "#4f9c9a",
-      "photos": []
+      "name": "White",
+      "hex": "#f5f5f0",
+      "photos": [
+        "/assets/products/iphone-16/white.webp"
+      ]
     },
     {
-      "name": "",
-      "hex": "#f0b7c8",
-      "photos": []
+      "name": "Pink",
+      "hex": "#f2c7d6",
+      "photos": [
+        "/assets/products/iphone-16/pink.webp"
+      ]
     },
     {
-      "name": "",
-      "hex": "#f3f4f6",
-      "photos": []
+      "name": "Teal",
+      "hex": "#a9cfcc",
+      "photos": [
+        "/assets/products/iphone-16/teal.webp"
+      ]
     },
     {
-      "name": "",
-      "hex": "#1f2329",
-      "photos": []
+      "name": "Ultramarine",
+      "hex": "#8c9ff0",
+      "photos": [
+        "/assets/products/iphone-16/ultramarine.webp"
+      ]
     }
   ],
-  "storage": [],
+  "storage": [
+    "128 GB",
+    "256 GB",
+    "512 GB"
+  ],
   "prices": [],
   "specs": {
-    "display": "",
-    "chip": "",
+    "display": "6.1-inch Super Retina XDR OLED, Dynamic Island",
+    "chip": "A18 (6-core CPU, 5-core GPU)",
     "memory": "",
-    "rearCameras": "",
-    "frontCamera": "",
-    "battery": "",
-    "sim": "",
-    "connectivity": ""
+    "rearCameras": "48 MP Fusion + 12 MP Ultra Wide (with macro)",
+    "frontCamera": "12 MP TrueDepth",
+    "battery": "Up to 22 hours video playback, MagSafe and Qi2 wireless charging",
+    "sim": "Dual SIM (nano-SIM and eSIM)",
+    "connectivity": "5G, Wi‑Fi 7, Bluetooth 5.3, USB‑C"
   },
-  "extraSpecs": [],
+  "extraSpecs": [
+    {
+      "label": "Buttons",
+      "value": "Camera Control and Action button"
+    },
+    {
+      "label": "Water resistance",
+      "value": "IP68 (6 m for up to 30 minutes)"
+    },
+    {
+      "label": "Weight",
+      "value": "170 g"
+    }
+  ],
   "stock": "in-stock",
   "isNew": false,
   "showOnHome": false,

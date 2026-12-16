@@ -5,44 +5,70 @@
   "name": "iPhone 18 Pro",
   "brand": "apple",
   "series": "",
-  "tagline": "The top iPhone for camera and performance.",
-  "description": "",
+  "tagline": "Three 48 MP cameras and the A20 Pro chip.",
+  "description": "iPhone 18 Pro is Apple’s top camera phone. All three rear cameras are 48 MP, and the main camera has a variable aperture, so you can control how much light comes in. The telephoto gives you 4x and 8x optical-quality zoom. A 6.3-inch ProMotion display, the A20 Pro chip and up to 34 hours of video playback make it fast and long-lasting. It has an aluminium unibody with Ceramic Shield on the front and back, and IP68 water resistance.",
   "photos": [],
   "colours": [
     {
-      "name": "",
-      "hex": "#7a2a3a",
-      "photos": []
+      "name": "Black",
+      "hex": "#2b2b2d",
+      "photos": [
+        "/assets/products/iphone-18-pro/black.webp"
+      ]
     },
     {
-      "name": "",
-      "hex": "#bcd3e2",
-      "photos": []
+      "name": "Silver",
+      "hex": "#e3e4e5",
+      "photos": [
+        "/assets/products/iphone-18-pro/silver.webp"
+      ]
     },
     {
-      "name": "",
-      "hex": "#e3e4e6",
-      "photos": []
+      "name": "Glacier",
+      "hex": "#c9dbe6",
+      "photos": [
+        "/assets/products/iphone-18-pro/glacier.webp"
+      ]
     },
     {
-      "name": "",
-      "hex": "#2b2f36",
-      "photos": []
+      "name": "Burgundy",
+      "hex": "#5a1f2b",
+      "photos": [
+        "/assets/products/iphone-18-pro/burgundy.webp"
+      ]
     }
   ],
-  "storage": [],
+  "storage": [
+    "256 GB",
+    "512 GB",
+    "1 TB",
+    "2 TB"
+  ],
   "prices": [],
   "specs": {
-    "display": "",
-    "chip": "",
+    "display": "6.3-inch Super Retina XDR OLED, ProMotion up to 120 Hz, Always-On",
+    "chip": "A20 Pro (6-core CPU, 7-core GPU)",
     "memory": "",
-    "rearCameras": "",
-    "frontCamera": "",
-    "battery": "",
-    "sim": "",
-    "connectivity": ""
+    "rearCameras": "48 MP Main (variable aperture) + 48 MP Ultra Wide + 48 MP 4x Telephoto",
+    "frontCamera": "18 MP Center Stage",
+    "battery": "Up to 34 hours video playback, MagSafe and Qi2 wireless charging",
+    "sim": "Dual SIM (nano-SIM and eSIM)",
+    "connectivity": "5G, Wi‑Fi 7, Bluetooth 6, USB‑C"
   },
-  "extraSpecs": [],
+  "extraSpecs": [
+    {
+      "label": "Water resistance",
+      "value": "IP68 (6 m for up to 30 minutes)"
+    },
+    {
+      "label": "Weight",
+      "value": "211 g"
+    },
+    {
+      "label": "Unlock",
+      "value": "Face ID"
+    }
+  ],
   "stock": "in-stock",
   "isNew": true,
   "showOnHome": true,

@@ -5,34 +5,60 @@
   "name": "iPhone Duo",
   "brand": "apple",
   "series": "",
-  "tagline": "Apple’s first foldable iPhone, with a large inner display.",
-  "description": "",
+  "tagline": "Apple’s first foldable iPhone. A phone when closed, a small tablet when open.",
+  "description": "iPhone Duo opens out to a 7.6-inch screen for reading, video and working in two apps side by side, then folds shut to a 5.4-inch phone that fits in your pocket. It runs on the A20 Pro chip, has two 48 MP rear cameras, and works with Apple Pencil (USB-C). The frame and hinge are titanium, it is rated IP68, and you unlock it with Touch ID in the side button. It uses eSIM only, with no physical SIM slot.",
   "photos": [],
   "colours": [
     {
-      "name": "",
-      "hex": "#ffffff",
-      "photos": []
+      "name": "Star White",
+      "hex": "#ecebe6",
+      "photos": [
+        "/assets/products/iphone-duo/star-white.webp"
+      ]
     },
     {
-      "name": "",
-      "hex": "#1c2330",
-      "photos": []
+      "name": "Night Sky",
+      "hex": "#2d3644",
+      "photos": [
+        "/assets/products/iphone-duo/night-sky.webp"
+      ]
     }
   ],
-  "storage": [],
+  "storage": [
+    "256 GB",
+    "512 GB",
+    "1 TB",
+    "2 TB"
+  ],
   "prices": [],
   "specs": {
-    "display": "",
-    "chip": "",
+    "display": "7.6-inch inner folding OLED + 5.4-inch outer OLED, ProMotion up to 120 Hz",
+    "chip": "A20 Pro (6-core CPU, 7-core GPU)",
     "memory": "",
-    "rearCameras": "",
-    "frontCamera": "",
-    "battery": "",
-    "sim": "",
-    "connectivity": ""
+    "rearCameras": "48 MP Main + 48 MP Ultra Wide",
+    "frontCamera": "12 MP Center Stage, under the display",
+    "battery": "Up to 31 hours video on the inner screen, 44 hours on the outer screen",
+    "sim": "Dual eSIM (no physical SIM slot)",
+    "connectivity": "5G, Wi‑Fi 7, Bluetooth 6, USB‑C (USB 3)"
   },
-  "extraSpecs": [],
+  "extraSpecs": [
+    {
+      "label": "Water resistance",
+      "value": "IP68 (6 m for up to 30 minutes)"
+    },
+    {
+      "label": "Weight",
+      "value": "254 g"
+    },
+    {
+      "label": "Unlock",
+      "value": "Touch ID (side button)"
+    },
+    {
+      "label": "Apple Pencil",
+      "value": "Supports Apple Pencil (USB-C)"
+    }
+  ],
   "stock": "in-stock",
   "isNew": true,
   "showOnHome": false,

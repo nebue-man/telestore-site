@@ -5,44 +5,69 @@
   "name": "iPhone Air",
   "brand": "apple",
   "series": "",
-  "tagline": "The thinnest, lightest iPhone.",
-  "description": "",
+  "tagline": "The thinnest iPhone ever, at 5.64 mm.",
+  "description": "iPhone Air is 5.64 mm thin and weighs 165 g, yet it has a large 6.5-inch ProMotion display and the A19 Pro chip. The 48 MP main camera also gives you 2x optical-quality zoom, and the 18 MP Center Stage front camera widens the shot for group selfies. Battery life is up to 27 hours of video playback. It uses eSIM only, with no physical SIM slot.",
   "photos": [],
   "colours": [
     {
-      "name": "",
-      "hex": "#a9c9e6",
-      "photos": []
+      "name": "Sky Blue",
+      "hex": "#c9dcec",
+      "photos": [
+        "/assets/products/iphone-air/skyblue.webp"
+      ]
     },
     {
-      "name": "",
-      "hex": "#efe0c2",
-      "photos": []
+      "name": "Light Gold",
+      "hex": "#eadfc8",
+      "photos": [
+        "/assets/products/iphone-air/lightgold.webp"
+      ]
     },
     {
-      "name": "",
-      "hex": "#f3f4f6",
-      "photos": []
+      "name": "Cloud White",
+      "hex": "#f2f1ed",
+      "photos": [
+        "/assets/products/iphone-air/cloudwhite.webp"
+      ]
     },
     {
-      "name": "",
-      "hex": "#1f2329",
-      "photos": []
+      "name": "Space Black",
+      "hex": "#232426",
+      "photos": [
+        "/assets/products/iphone-air/spaceblack.webp"
+      ]
     }
   ],
-  "storage": [],
+  "storage": [
+    "256 GB",
+    "512 GB",
+    "1 TB"
+  ],
   "prices": [],
   "specs": {
-    "display": "",
-    "chip": "",
+    "display": "6.5-inch Super Retina XDR OLED, ProMotion up to 120 Hz, Always-On",
+    "chip": "A19 Pro (6-core CPU, 5-core GPU)",
     "memory": "",
-    "rearCameras": "",
-    "frontCamera": "",
-    "battery": "",
-    "sim": "",
-    "connectivity": ""
+    "rearCameras": "48 MP Fusion Main (2x optical-quality zoom)",
+    "frontCamera": "18 MP Center Stage",
+    "battery": "Up to 27 hours video playback, MagSafe and Qi2 wireless charging",
+    "sim": "Dual eSIM (no physical SIM slot)",
+    "connectivity": "5G, Wi‑Fi 7, Bluetooth 6, USB‑C"
   },
-  "extraSpecs": [],
+  "extraSpecs": [
+    {
+      "label": "Thickness",
+      "value": "5.64 mm"
+    },
+    {
+      "label": "Weight",
+      "value": "165 g"
+    },
+    {
+      "label": "Water resistance",
+      "value": "IP68 (6 m for up to 30 minutes)"
+    }
+  ],
   "stock": "in-stock",
   "isNew": false,
   "showOnHome": false,

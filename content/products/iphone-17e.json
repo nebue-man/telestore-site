@@ -6,38 +6,60 @@
   "brand": "apple",
   "series": "",
   "tagline": "The most affordable new iPhone.",
-  "description": "",
+  "description": "iPhone 17e gives you a new iPhone with the A19 chip, Apple Intelligence and a 48 MP camera at the lowest price in the range. It has a 6.1-inch OLED display, Face ID, MagSafe charging and up to 26 hours of video playback. It is rated IP68 and has a Ceramic Shield 2 front. A good choice if you want a new iPhone without paying for extras you won’t use.",
   "photos": [],
   "colours": [
     {
-      "name": "",
-      "hex": "#f2c9d2",
-      "photos": []
+      "name": "Black",
+      "hex": "#2b2b2d",
+      "photos": [
+        "/assets/products/iphone-17e/black.webp"
+      ]
     },
     {
-      "name": "",
-      "hex": "#f3f4f6",
-      "photos": []
+      "name": "White",
+      "hex": "#f3f3f1",
+      "photos": [
+        "/assets/products/iphone-17e/white.webp"
+      ]
     },
     {
-      "name": "",
-      "hex": "#1f2329",
-      "photos": []
+      "name": "Soft Pink",
+      "hex": "#f3d9dc",
+      "photos": [
+        "/assets/products/iphone-17e/softpink.webp"
+      ]
     }
   ],
-  "storage": [],
+  "storage": [
+    "256 GB",
+    "512 GB"
+  ],
   "prices": [],
   "specs": {
-    "display": "",
-    "chip": "",
+    "display": "6.1-inch Super Retina XDR OLED",
+    "chip": "A19 (6-core CPU, 4-core GPU)",
     "memory": "",
-    "rearCameras": "",
-    "frontCamera": "",
-    "battery": "",
-    "sim": "",
-    "connectivity": ""
+    "rearCameras": "48 MP Fusion Main (2x optical-quality zoom)",
+    "frontCamera": "12 MP TrueDepth",
+    "battery": "Up to 26 hours video playback, MagSafe and Qi2 wireless charging",
+    "sim": "Dual SIM (nano-SIM and eSIM)",
+    "connectivity": "5G, Wi‑Fi 6, Bluetooth 5.3, USB‑C"
   },
-  "extraSpecs": [],
+  "extraSpecs": [
+    {
+      "label": "Water resistance",
+      "value": "IP68 (6 m for up to 30 minutes)"
+    },
+    {
+      "label": "Weight",
+      "value": "169 g"
+    },
+    {
+      "label": "Unlock",
+      "value": "Face ID"
+    }
+  ],
   "stock": "in-stock",
   "isNew": false,
   "showOnHome": false,
