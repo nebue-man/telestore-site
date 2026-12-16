@@ -167,6 +167,8 @@ Everything a customer reads, apart from menus, buttons and layout, is in `conten
   `worksWith`. Their `prices` rows have just a `priceLkr`, or an `option` (e.g. a colour or size) each.
 - **prices**: one row per colour and storage the shop sells, in plain rupees. A missing price shows
   "Ask for price"; several prices show "From Rs …" on cards. Samples show [PRICE] until launch day.
+- **highlights** (optional): up to four Key facts `{ "value": "6.3\"", "label": "ProMotion display" }` shown beside the
+  description. A colour's second photo (e.g. a close-up) shows there too.
 - **stock**: `in-stock`, `out-of-stock` or `pre-order`.
 - **retired**: `true` takes it off every list but keeps its page, marked as no longer sold, so shared links still work.
 - **order**: lower comes first on its page.
