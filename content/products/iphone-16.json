@@ -7,41 +7,64 @@
   "series": "",
   "tagline": "Last year’s model at a lower price.",
   "description": "iPhone 16 is still a very capable phone. It has the A18 chip with Apple Intelligence, a 48 MP main camera with 2x optical-quality zoom, and a 12 MP ultra wide that also takes macro shots. The Camera Control button opens the camera and lets you zoom with a slide of your finger, and the Action button can be set to the shortcut you use most. The display is 6.1 inches with Dynamic Island, and battery life is up to 22 hours of video playback.",
+  "highlights": [
+    {
+      "value": "6.1\"",
+      "label": "display with Dynamic Island"
+    },
+    {
+      "value": "48 MP",
+      "label": "main camera"
+    },
+    {
+      "value": "A18",
+      "label": "chip"
+    },
+    {
+      "value": "22 h",
+      "label": "video playback"
+    }
+  ],
   "photos": [],
   "colours": [
     {
       "name": "Black",
       "hex": "#3c3d3a",
       "photos": [
-        "/assets/products/iphone-16/black.webp"
+        "/assets/products/iphone-16/black.webp",
+        "/assets/products/iphone-16/black-detail.webp"
       ]
     },
     {
       "name": "White",
       "hex": "#f5f5f0",
       "photos": [
-        "/assets/products/iphone-16/white.webp"
+        "/assets/products/iphone-16/white.webp",
+        "/assets/products/iphone-16/white-detail.webp"
       ]
     },
     {
       "name": "Pink",
       "hex": "#f2c7d6",
       "photos": [
-        "/assets/products/iphone-16/pink.webp"
+        "/assets/products/iphone-16/pink.webp",
+        "/assets/products/iphone-16/pink-detail.webp"
       ]
     },
     {
       "name": "Teal",
       "hex": "#a9cfcc",
       "photos": [
-        "/assets/products/iphone-16/teal.webp"
+        "/assets/products/iphone-16/teal.webp",
+        "/assets/products/iphone-16/teal-detail.webp"
       ]
     },
     {
       "name": "Ultramarine",
       "hex": "#8c9ff0",
       "photos": [
-        "/assets/products/iphone-16/ultramarine.webp"
+        "/assets/products/iphone-16/ultramarine.webp",
+        "/assets/products/iphone-16/ultramarine-detail.webp"
       ]
     }
   ],

@@ -7,20 +7,40 @@
   "series": "",
   "tagline": "Apple’s first foldable iPhone. A phone when closed, a small tablet when open.",
   "description": "iPhone Duo opens out to a 7.6-inch screen for reading, video and working in two apps side by side, then folds shut to a 5.4-inch phone that fits in your pocket. It runs on the A20 Pro chip, has two 48 MP rear cameras, and works with Apple Pencil (USB-C). The frame and hinge are titanium, it is rated IP68, and you unlock it with Touch ID in the side button. It uses eSIM only, with no physical SIM slot.",
+  "highlights": [
+    {
+      "value": "7.6\"",
+      "label": "inner folding screen"
+    },
+    {
+      "value": "5.4\"",
+      "label": "outer screen"
+    },
+    {
+      "value": "2 × 48 MP",
+      "label": "rear cameras"
+    },
+    {
+      "value": "44 h",
+      "label": "video on the outer screen"
+    }
+  ],
   "photos": [],
   "colours": [
     {
       "name": "Star White",
       "hex": "#ecebe6",
       "photos": [
-        "/assets/products/iphone-duo/star-white.webp"
+        "/assets/products/iphone-duo/star-white.webp",
+        "/assets/products/iphone-duo/star-white-detail.webp"
       ]
     },
     {
       "name": "Night Sky",
       "hex": "#2d3644",
       "photos": [
-        "/assets/products/iphone-duo/night-sky.webp"
+        "/assets/products/iphone-duo/night-sky.webp",
+        "/assets/products/iphone-duo/night-sky-detail.webp"
       ]
     }
   ],

@@ -7,34 +7,56 @@
   "series": "",
   "tagline": "Three 48 MP cameras and the A20 Pro chip.",
   "description": "iPhone 18 Pro is Apple’s top camera phone. All three rear cameras are 48 MP, and the main camera has a variable aperture, so you can control how much light comes in. The telephoto gives you 4x and 8x optical-quality zoom. A 6.3-inch ProMotion display, the A20 Pro chip and up to 34 hours of video playback make it fast and long-lasting. It has an aluminium unibody with Ceramic Shield on the front and back, and IP68 water resistance.",
+  "highlights": [
+    {
+      "value": "6.3\"",
+      "label": "ProMotion display"
+    },
+    {
+      "value": "3 × 48 MP",
+      "label": "rear cameras"
+    },
+    {
+      "value": "8×",
+      "label": "optical-quality zoom"
+    },
+    {
+      "value": "34 h",
+      "label": "video playback"
+    }
+  ],
   "photos": [],
   "colours": [
     {
       "name": "Black",
       "hex": "#2b2b2d",
       "photos": [
-        "/assets/products/iphone-18-pro/black.webp"
+        "/assets/products/iphone-18-pro/black.webp",
+        "/assets/products/iphone-18-pro/black-detail.webp"
       ]
     },
     {
       "name": "Silver",
       "hex": "#e3e4e5",
       "photos": [
-        "/assets/products/iphone-18-pro/silver.webp"
+        "/assets/products/iphone-18-pro/silver.webp",
+        "/assets/products/iphone-18-pro/silver-detail.webp"
       ]
     },
     {
       "name": "Glacier",
       "hex": "#c9dbe6",
       "photos": [
-        "/assets/products/iphone-18-pro/glacier.webp"
+        "/assets/products/iphone-18-pro/glacier.webp",
+        "/assets/products/iphone-18-pro/glacier-detail.webp"
       ]
     },
     {
       "name": "Burgundy",
       "hex": "#5a1f2b",
       "photos": [
-        "/assets/products/iphone-18-pro/burgundy.webp"
+        "/assets/products/iphone-18-pro/burgundy.webp",
+        "/assets/products/iphone-18-pro/burgundy-detail.webp"
       ]
     }
   ],

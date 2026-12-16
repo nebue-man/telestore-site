@@ -7,41 +7,64 @@
   "series": "",
   "tagline": "The everyday iPhone, now with a 120 Hz display.",
   "description": "iPhone 17 brings the smooth 120 Hz ProMotion display to the standard iPhone, on a 6.3-inch screen that stays on with Always-On. Both rear cameras are 48 MP, main and ultra wide, and the new 18 MP Center Stage front camera takes wider selfies without turning the phone. The A19 chip keeps everything fast, and battery life is up to 30 hours of video playback.",
+  "highlights": [
+    {
+      "value": "6.3\"",
+      "label": "120 Hz display"
+    },
+    {
+      "value": "2 × 48 MP",
+      "label": "rear cameras"
+    },
+    {
+      "value": "18 MP",
+      "label": "Center Stage selfies"
+    },
+    {
+      "value": "30 h",
+      "label": "video playback"
+    }
+  ],
   "photos": [],
   "colours": [
     {
       "name": "Lavender",
       "hex": "#d9cfe6",
       "photos": [
-        "/assets/products/iphone-17/lavender.webp"
+        "/assets/products/iphone-17/lavender.webp",
+        "/assets/products/iphone-17/lavender-detail.webp"
       ]
     },
     {
       "name": "Sage",
       "hex": "#c4cfb6",
       "photos": [
-        "/assets/products/iphone-17/sage.webp"
+        "/assets/products/iphone-17/sage.webp",
+        "/assets/products/iphone-17/sage-detail.webp"
       ]
     },
     {
       "name": "Mist Blue",
       "hex": "#b5c7d9",
       "photos": [
-        "/assets/products/iphone-17/mistblue.webp"
+        "/assets/products/iphone-17/mistblue.webp",
+        "/assets/products/iphone-17/mistblue-detail.webp"
       ]
     },
     {
       "name": "White",
       "hex": "#f4f4f2",
       "photos": [
-        "/assets/products/iphone-17/white.webp"
+        "/assets/products/iphone-17/white.webp",
+        "/assets/products/iphone-17/white-detail.webp"
       ]
     },
     {
       "name": "Black",
       "hex": "#2a2b2e",
       "photos": [
-        "/assets/products/iphone-17/black.webp"
+        "/assets/products/iphone-17/black.webp",
+        "/assets/products/iphone-17/black-detail.webp"
       ]
     }
   ],

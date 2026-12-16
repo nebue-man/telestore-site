@@ -7,34 +7,56 @@
   "series": "",
   "tagline": "The thinnest iPhone ever, at 5.64 mm.",
   "description": "iPhone Air is 5.64 mm thin and weighs 165 g, yet it has a large 6.5-inch ProMotion display and the A19 Pro chip. The 48 MP main camera also gives you 2x optical-quality zoom, and the 18 MP Center Stage front camera widens the shot for group selfies. Battery life is up to 27 hours of video playback. It uses eSIM only, with no physical SIM slot.",
+  "highlights": [
+    {
+      "value": "5.64 mm",
+      "label": "thin"
+    },
+    {
+      "value": "165 g",
+      "label": "light"
+    },
+    {
+      "value": "6.5\"",
+      "label": "ProMotion display"
+    },
+    {
+      "value": "27 h",
+      "label": "video playback"
+    }
+  ],
   "photos": [],
   "colours": [
     {
       "name": "Sky Blue",
       "hex": "#c9dcec",
       "photos": [
-        "/assets/products/iphone-air/skyblue.webp"
+        "/assets/products/iphone-air/skyblue.webp",
+        "/assets/products/iphone-air/skyblue-detail.webp"
       ]
     },
     {
       "name": "Light Gold",
       "hex": "#eadfc8",
       "photos": [
-        "/assets/products/iphone-air/lightgold.webp"
+        "/assets/products/iphone-air/lightgold.webp",
+        "/assets/products/iphone-air/lightgold-detail.webp"
       ]
     },
     {
       "name": "Cloud White",
       "hex": "#f2f1ed",
       "photos": [
-        "/assets/products/iphone-air/cloudwhite.webp"
+        "/assets/products/iphone-air/cloudwhite.webp",
+        "/assets/products/iphone-air/cloudwhite-detail.webp"
       ]
     },
     {
       "name": "Space Black",
       "hex": "#232426",
       "photos": [
-        "/assets/products/iphone-air/spaceblack.webp"
+        "/assets/products/iphone-air/spaceblack.webp",
+        "/assets/products/iphone-air/spaceblack-detail.webp"
       ]
     }
   ],

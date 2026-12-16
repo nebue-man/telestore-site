@@ -7,27 +7,48 @@
   "series": "",
   "tagline": "The most affordable new iPhone.",
   "description": "iPhone 17e gives you a new iPhone with the A19 chip, Apple Intelligence and a 48 MP camera at the lowest price in the range. It has a 6.1-inch OLED display, Face ID, MagSafe charging and up to 26 hours of video playback. It is rated IP68 and has a Ceramic Shield 2 front. A good choice if you want a new iPhone without paying for extras you won’t use.",
+  "highlights": [
+    {
+      "value": "6.1\"",
+      "label": "OLED display"
+    },
+    {
+      "value": "48 MP",
+      "label": "main camera"
+    },
+    {
+      "value": "A19",
+      "label": "chip"
+    },
+    {
+      "value": "26 h",
+      "label": "video playback"
+    }
+  ],
   "photos": [],
   "colours": [
     {
       "name": "Black",
       "hex": "#2b2b2d",
       "photos": [
-        "/assets/products/iphone-17e/black.webp"
+        "/assets/products/iphone-17e/black.webp",
+        "/assets/products/iphone-17e/black-detail.webp"
       ]
     },
     {
       "name": "White",
       "hex": "#f3f3f1",
       "photos": [
-        "/assets/products/iphone-17e/white.webp"
+        "/assets/products/iphone-17e/white.webp",
+        "/assets/products/iphone-17e/white-detail.webp"
       ]
     },
     {
       "name": "Soft Pink",
       "hex": "#f3d9dc",
       "photos": [
-        "/assets/products/iphone-17e/softpink.webp"
+        "/assets/products/iphone-17e/softpink.webp",
+        "/assets/products/iphone-17e/softpink-detail.webp"
       ]
     }
   ],

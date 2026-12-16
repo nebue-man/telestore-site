@@ -202,9 +202,18 @@ a{color:#1d6590}a:hover{color:#155074}
     </section>
 
     <sc-if value="{{ p.description }}" hint-placeholder-val="{{ true }}">
-      <section class="ax-panel" aria-labelledby="about-h">
-        <h2 class="ax-h2" id="about-h">About {{ p.name }}</h2>
-        <p class="pp-desc">{{ p.description }}</p>
+      <!-- About: the text and its Key facts, beside a second photo of the chosen colour (its close-up) -->
+      <section class="ax-panel pp-about {{ aboutClass }}" aria-labelledby="about-h">
+        <div class="pp-about-text">
+          <h2 class="ax-h2" id="about-h">About {{ p.name }}</h2>
+          <p class="pp-desc">{{ p.description }}</p>
+          <sc-if value="{{ hasFacts }}" hint-placeholder-val="{{ true }}">
+            <ul class="pp-facts"><sc-for list="{{ facts }}" as="f" hint-placeholder-count="4"><li class="pp-fact"><span class="pp-fact-v">{{ f.value }}</span><span class="pp-fact-l">{{ f.label }}</span></li></sc-for></ul>
+          </sc-if>
+        </div>
+        <sc-if value="{{ hasAboutPhoto }}" hint-placeholder-val="{{ true }}">
+          <div class="pp-about-photo"><img src="{{ aboutPhoto }}" alt="{{ aboutAlt }}" loading="lazy"></div>
+        </sc-if>
       </section>
     </sc-if>
 
@@ -316,6 +325,9 @@ class Component extends DCLogic {
     // photos: the chosen colour's own photos first, then the Product's
     const photos = ((colour && colour.photos && colour.photos.length) ? colour.photos : (p.photos || []));
     const pi = Math.min(st.photo, Math.max(0, photos.length - 1));
+    // About: up to four Key facts, and the shown photos' second picture (a colour's close-up)
+    const facts = (p.highlights || []).filter((h) => h && h.value).slice(0, 4);
+    const aboutPhoto = photos.length > 1 ? photos[photos.length - 1] : '';
     // the drawn phone takes the chosen colour, with a soft sheen so light colours keep their edge
     const look = lib.phoneCard(p);
     if (colour && colour.hex) look.back = 'linear-gradient(160deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 45%,rgba(0,0,0,.18) 100%),' + colour.hex;
@@ -365,6 +377,9 @@ class Component extends DCLogic {
       askHref: TS.view.wa + '?text=' + encodeURIComponent(ask),
       askLabel: p.stock === 'out-of-stock' ? 'Ask when it’s back' : 'Ask on WhatsApp',
       specs,
+      hasFacts: facts.length > 0, facts,
+      hasAboutPhoto: !!aboutPhoto, aboutPhoto, aboutAlt: 'Close-up of the ' + p.name + (pick.colour ? ' in ' + pick.colour : ''),
+      aboutClass: aboutPhoto ? '' : 'pp-about--text',
       hasMore: more.length > 0,
       more: more.map((x) => ({ name: x.name, price: lib.priceLabel(x), href: lib.productHref(x) }))
     };
