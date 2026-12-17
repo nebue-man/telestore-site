@@ -73,8 +73,13 @@
 .pp-spec dt{font-weight:600;color:#55657a}
 .pp-spec dd{margin:0;color:#0f1b2d}
 .pp-more{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
-.pp-more a{display:flex;flex-direction:column;gap:4px;height:100%;padding:18px;border-radius:18px;border:1px solid #e3e8ee;background:#f8fafc;color:#0f1b2d}
+.pp-more a{display:flex;flex-direction:column;gap:4px;height:100%;padding:12px 12px 18px;border-radius:18px;border:1px solid #e3e8ee;background:#f8fafc;color:#0f1b2d}
 .pp-more a:hover{border-color:#b9cbe0;color:#0f1b2d}
+/* the same frame as the top photo (.pp-stage), at card size */
+.pp-more-stage{position:relative;display:block;aspect-ratio:1/1;margin-bottom:10px;border-radius:14px;overflow:hidden;background:linear-gradient(180deg,#e7f0f8,#f6f9fc)}
+.pp-more-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:16px;transition:transform .3s ease}
+.pp-more a:hover .pp-more-stage img{transform:scale(1.04)}
+.pp-more-name,.pp-more-price{padding:0 6px}
 .pp-more-name{font-size:16px;font-weight:700}
 .pp-more-price{font-size:14px;color:#55657a}
 @media (max-width:900px){

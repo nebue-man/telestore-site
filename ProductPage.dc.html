@@ -226,7 +226,7 @@ a{color:#1d6590}a:hover{color:#155074}
     <sc-if value="{{ hasMore }}" hint-placeholder-val="{{ true }}">
       <section class="ax-panel" aria-labelledby="more-h">
         <h2 class="ax-h2" id="more-h">More from {{ brandName }}</h2>
-        <ul class="pp-more"><sc-for list="{{ more }}" as="m" hint-placeholder-count="4"><li><a href="{{ m.href }}"><span class="pp-more-name">{{ m.name }}</span><span class="pp-more-price">{{ m.price }}</span></a></li></sc-for></ul>
+        <ul class="pp-more"><sc-for list="{{ more }}" as="m" hint-placeholder-count="4"><li><a href="{{ m.href }}"><sc-if value="{{ m.photo }}" hint-placeholder-val="{{ true }}"><span class="pp-more-stage"><img src="{{ m.photo }}" alt="" loading="lazy"></span></sc-if><span class="pp-more-name">{{ m.name }}</span><span class="pp-more-price">{{ m.price }}</span></a></li></sc-for></ul>
       </section>
     </sc-if>
   </main>
@@ -387,7 +387,11 @@ class Component extends DCLogic {
       aboutPhotos: aboutPhotos.map((src, i) => ({ src, alt: p.name + (i === 0 && pick.colour ? ' in ' + pick.colour : '') + ', detail ' + (i + 1) })),
       aboutClass: aboutPhotos.length ? 'pp-about--n' + aboutPhotos.length : 'pp-about--text',
       hasMore: more.length > 0,
-      more: more.map((x) => ({ name: x.name, price: lib.priceLabel(x), href: lib.productHref(x) }))
+      // each card shows the Product's main photo: its first colour's photo, else its own first photo
+      more: more.map((x) => {
+        const c = (x.colours || []).find((k) => k.photos && k.photos.length);
+        return { name: x.name, price: lib.priceLabel(x), href: lib.productHref(x), photo: c ? c.photos[0] : (x.photos || [])[0] || '' };
+      })
     };
   }
 }
