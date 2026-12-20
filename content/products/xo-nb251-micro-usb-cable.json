@@ -1,0 +1,56 @@
+{
+  "slug": "xo-nb251-micro-usb-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "NB251 Micro USB Cable",
+  "brand": "xo",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "NB251",
+  "icon": "cable",
+  "tagline": "A soft silicone Micro USB cable for fast charging.",
+  "description": "A 1 m USB-A to Micro USB cable from XO with a soft, flexible silicone jacket that resists tangles. It supports high-current fast charging for Android phones and other devices with a Micro USB port.",
+  "highlights": [
+    {
+      "value": "6 A",
+      "label": "max current"
+    },
+    {
+      "value": "1 m",
+      "label": "silicone cable"
+    }
+  ],
+  "worksWith": "Android phones, power banks, speakers and other devices with a Micro USB port",
+  "photos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 1500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-A to Micro USB"
+    },
+    {
+      "label": "Length",
+      "value": "1 m"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 6 A"
+    },
+    {
+      "label": "Jacket",
+      "value": "Silicone"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 992
+}

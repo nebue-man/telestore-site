@@ -1,0 +1,57 @@
+{
+  "slug": "xo-nb103-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "NB103 Charging Cable",
+  "brand": "xo",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "NB103",
+  "icon": "cable",
+  "tagline": "A simple everyday USB-A cable, with a Micro USB or Type-C plug.",
+  "description": "A basic 1 m USB-A charging cable from XO for everyday charging at up to 2.1 A.\n\nPick the plug your phone needs: Type-C for most Android phones and iPhone 15 and later, or Micro USB for older Android phones.",
+  "highlights": [
+    {
+      "value": "2.1 A",
+      "label": "charging"
+    },
+    {
+      "value": "1 m",
+      "label": "cable length"
+    }
+  ],
+  "worksWith": "Any USB-A charger. Type-C: Android phones and iPhone 15 and later. Micro USB: older Android phones",
+  "photos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [
+    {
+      "option": "Micro USB",
+      "priceLkr": 850
+    },
+    {
+      "option": "Type-C",
+      "priceLkr": 850
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-A to Micro USB or Type-C"
+    },
+    {
+      "label": "Length",
+      "value": "1 m"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 2.1 A"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 991
+}

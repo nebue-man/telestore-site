@@ -1,0 +1,56 @@
+{
+  "slug": "xo-nb-q282b-usbc-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "NB-Q282B Silicone USB-C to USB-C Cable",
+  "brand": "xo",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "NB-Q282B",
+  "icon": "cable",
+  "tagline": "60 W USB-C charging, in soft silicone.",
+  "description": "A 1 m USB-C to USB-C cable from XO with a soft, brushed silicone jacket. With a USB-C Power Delivery charger it carries up to 60 W, enough to fast charge phones and tablets and to charge many laptops, and it also syncs data.",
+  "highlights": [
+    {
+      "value": "60 W",
+      "label": "fast charging"
+    },
+    {
+      "value": "1 m",
+      "label": "silicone cable"
+    }
+  ],
+  "worksWith": "USB-C phones, tablets and laptops, such as Samsung Galaxy, iPhone 15 and later and iPad",
+  "photos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 2500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-C to USB-C"
+    },
+    {
+      "label": "Length",
+      "value": "1 m"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 60 W with a USB-C Power Delivery charger"
+    },
+    {
+      "label": "Jacket",
+      "value": "Silicone"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 994
+}

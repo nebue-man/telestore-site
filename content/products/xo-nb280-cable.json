@@ -1,0 +1,107 @@
+{
+  "slug": "xo-nb280-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "NB280 Charging Cable",
+  "brand": "xo",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "NB280",
+  "icon": "cable",
+  "tagline": "A soft, everyday 3 A cable with a Lightning, Type-C or Micro USB plug.",
+  "description": "A 1 m USB-A charging cable from XO's Jian Yan series, with a soft TPE jacket and grip ridges on each plug. It charges at up to 3 A and syncs data at USB 2.0 speed.\n\nPick the plug your phone needs: Lightning for older iPhones, Type-C for most Android phones and iPhone 15 and later, or Micro USB for older Android phones.",
+  "highlights": [
+    {
+      "value": "3 A",
+      "label": "fast charging"
+    },
+    {
+      "value": "1 m",
+      "label": "cable length"
+    },
+    {
+      "value": "3",
+      "label": "plug types"
+    }
+  ],
+  "worksWith": "Any USB-A charger. Lightning: iPhone 14 and earlier. Type-C: Android phones and iPhone 15 and later. Micro USB: older Android phones",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/xo-nb280-cable/hero-1.webp",
+    "/assets/products/xo-nb280-cable/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/xo-nb280-cable/detail-1.webp",
+    "/assets/products/xo-nb280-cable/detail-2.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#2a2b2e",
+      "photos": [
+        "/assets/products/xo-nb280-cable/black.webp"
+      ]
+    },
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/xo-nb280-cable/white.webp"
+      ]
+    },
+    {
+      "name": "Blue",
+      "hex": "#a9c8e8",
+      "photos": [
+        "/assets/products/xo-nb280-cable/blue.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "option": "Lightning",
+      "priceLkr": 850
+    },
+    {
+      "option": "Type-C",
+      "priceLkr": 850
+    },
+    {
+      "option": "Micro USB",
+      "priceLkr": 850
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-A to Lightning, Type-C or Micro USB"
+    },
+    {
+      "label": "Length",
+      "value": "1 m"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 3 A"
+    },
+    {
+      "label": "Data transfer",
+      "value": "USB 2.0, up to 480 Mbps"
+    },
+    {
+      "label": "Jacket",
+      "value": "TPE"
+    },
+    {
+      "label": "Weight",
+      "value": "20 g"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 990
+}

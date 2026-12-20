@@ -1,0 +1,56 @@
+{
+  "slug": "xo-nb-q273-usbc-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "NB-Q273 Braided USB-C to USB-C Cable",
+  "brand": "xo",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "NB-Q273",
+  "icon": "cable",
+  "tagline": "A woven 60 W USB-C cable for quick charging.",
+  "description": "A 1 m USB-C to USB-C cable from XO with a woven jacket, in the style of the cable that comes with iPhone 15. With a USB-C Power Delivery charger it carries up to 60 W for quick charging of phones, tablets and laptops, and it also syncs data.",
+  "highlights": [
+    {
+      "value": "60 W",
+      "label": "quick charging"
+    },
+    {
+      "value": "1 m",
+      "label": "woven cable"
+    }
+  ],
+  "worksWith": "USB-C phones, tablets and laptops, such as Samsung Galaxy, iPhone 15 and later and iPad",
+  "photos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 1400
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-C to USB-C"
+    },
+    {
+      "label": "Length",
+      "value": "1 m"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 60 W with a USB-C Power Delivery charger"
+    },
+    {
+      "label": "Jacket",
+      "value": "Woven (braided)"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 995
+}
