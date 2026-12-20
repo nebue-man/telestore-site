@@ -1,0 +1,92 @@
+{
+  "slug": "anker-322-usbc-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "322 USB-C to USB-C Cable",
+  "brand": "anker",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "A81F6",
+  "icon": "cable",
+  "tagline": "A tough braided USB-C cable for fast charging.",
+  "description": "A braided USB-C to USB-C cable that fast charges almost any USB-C phone, tablet or laptop. With a USB-C Power Delivery charger it charges a Samsung Galaxy S23 to 55% in 30 minutes, and it carries up to 60 W. It is USB-IF certified for safe charging, and lab tests show it survives 12,000 bends.\n\nIt needs a USB-C charger. It does not fit the older USB-A chargers with the rectangle plug.",
+  "highlights": [
+    {
+      "value": "60 W",
+      "label": "fast charging"
+    },
+    {
+      "value": "1.8 m",
+      "label": "braided cable"
+    },
+    {
+      "value": "12,000",
+      "label": "bends tested"
+    },
+    {
+      "value": "USB-IF",
+      "label": "certified"
+    }
+  ],
+  "worksWith": "USB-C phones, tablets and laptops, such as Samsung Galaxy, iPhone 15 and later, iPad and Google Pixel",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/anker-322-usbc-cable/hero-1.webp",
+    "/assets/products/anker-322-usbc-cable/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/anker-322-usbc-cable/detail-1.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#2a2b2e",
+      "photos": [
+        "/assets/products/anker-322-usbc-cable/black.webp",
+        "/assets/products/anker-322-usbc-cable/black-detail.webp"
+      ]
+    },
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/anker-322-usbc-cable/white.webp",
+        "/assets/products/anker-322-usbc-cable/white-detail.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-C to USB-C"
+    },
+    {
+      "label": "Length",
+      "value": "1.8 m (6 ft)"
+    },
+    {
+      "label": "Charging power",
+      "value": "Up to 60 W with a USB-C Power Delivery charger"
+    },
+    {
+      "label": "Data transfer",
+      "value": "USB 2.0, up to 480 Mbps"
+    },
+    {
+      "label": "Build",
+      "value": "Braided nylon, tested to 12,000 bends"
+    },
+    {
+      "label": "Certification",
+      "value": "USB-IF certified"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 998
+}

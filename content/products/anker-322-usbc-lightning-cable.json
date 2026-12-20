@@ -1,0 +1,79 @@
+{
+  "slug": "anker-322-usbc-lightning-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "322 USB-C to Lightning Cable",
+  "brand": "anker",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "A81B6",
+  "icon": "cable",
+  "tagline": "Fast charging for Lightning iPhones, Apple MFi certified.",
+  "description": "A braided USB-C to Lightning cable for iPhones, iPads and AirPods with a Lightning port. With a USB-C Power Delivery charger it charges an iPhone 14 Pro to 50% in 30 minutes. It is MFi certified by Apple, so the iPhone never shows an \"accessory not supported\" warning, and lab tests show it survives 10,000 bends.\n\nIt needs a USB-C charger. It does not fit the older USB-A chargers with the rectangle plug.",
+  "highlights": [
+    {
+      "value": "MFi",
+      "label": "Apple certified"
+    },
+    {
+      "value": "50%",
+      "label": "in 30 minutes"
+    },
+    {
+      "value": "1.8 m",
+      "label": "braided cable"
+    },
+    {
+      "value": "10,000",
+      "label": "bends tested"
+    }
+  ],
+  "worksWith": "iPhone 14 and earlier (back to iPhone 8 and SE), AirPods, AirPods Max and iPads with a Lightning port",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/anker-322-usbc-lightning-cable/hero-1.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/anker-322-usbc-lightning-cable/detail-1.webp",
+    "/assets/products/anker-322-usbc-lightning-cable/detail-2.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#2a2b2e",
+      "photos": [
+        "/assets/products/anker-322-usbc-lightning-cable/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-C to Lightning"
+    },
+    {
+      "label": "Length",
+      "value": "1.8 m (6 ft)"
+    },
+    {
+      "label": "Charging",
+      "value": "Fast charging with a USB-C Power Delivery charger"
+    },
+    {
+      "label": "Build",
+      "value": "Braided nylon, tested to 10,000 bends"
+    },
+    {
+      "label": "Certification",
+      "value": "Apple MFi (Made for iPhone)"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 999
+}
