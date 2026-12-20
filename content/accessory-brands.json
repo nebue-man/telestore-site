@@ -94,5 +94,15 @@
     ],
     "text": "dark",
     "logo": "/assets/brands/oraimo.svg"
+  },
+  {
+    "slug": "xo",
+    "name": "XO",
+    "colours": [
+      "#e60012"
+    ],
+    "text": "white",
+    "logo": "/assets/brands/xo.png",
+    "watermark": "luminance"
   }
 ]
