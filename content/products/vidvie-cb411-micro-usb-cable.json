@@ -9,15 +9,15 @@
   "model": "CB411",
   "icon": "cable",
   "tagline": "A flat, tangle-resistant Micro USB cable.",
-  "description": "A flat USB-A to Micro USB (V8) cable from VIDVIE for charging and syncing older Android phones and other Micro USB devices. The flat, soft TPE jacket resists tangles, and the plug ends bend instead of cracking.",
+  "description": "A flat USB-A to Micro USB (V8) cable from VIDVIE's Cobblestone series for charging and syncing older Android phones and other Micro USB devices. It carries up to 2.1 A, the flat TPE jacket resists tangles, and the plug ends bend instead of cracking.",
   "highlights": [
     {
-      "value": "Flat",
-      "label": "tangle-resistant"
+      "value": "2.1 A",
+      "label": "charging"
     },
     {
-      "value": "TPE",
-      "label": "soft jacket"
+      "value": "Flat",
+      "label": "tangle-resistant TPE"
     }
   ],
   "worksWith": "Older Android phones, power banks, speakers and other devices with a Micro USB port. Plugs into a USB-A charger or computer",
@@ -27,7 +27,8 @@
     "/assets/products/vidvie-cb411-micro-usb-cable/hero-2.webp"
   ],
   "detailPhotos": [
-    "/assets/products/vidvie-cb411-micro-usb-cable/detail-1.webp"
+    "/assets/products/vidvie-cb411-micro-usb-cable/detail-1.webp",
+    "/assets/products/vidvie-cb411-micro-usb-cable/box.webp"
   ],
   "colours": [
     {
@@ -49,6 +50,10 @@
     {
       "label": "Connectors",
       "value": "USB-A to Micro USB"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 2.1 A"
     },
     {
       "label": "Jacket",
