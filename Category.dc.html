@@ -150,7 +150,7 @@ a{color:#1d6590}a:hover{color:#155074}
         <ul class="ax-grid">
           <sc-for list="{{ items }}" as="p" hint-placeholder-count="8">
           <li><article class="ax-card">
-            <div class="ax-card-art" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6aa8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="{{ p.icon }}"></path></svg></div>
+            <div class="ax-card-art" aria-hidden="true"><sc-if value="{{ p.photo }}" hint-placeholder-val="{{ false }}"><img src="{{ p.photo }}" alt="" loading="lazy"></sc-if><sc-if value="{{ p.noPhoto }}" hint-placeholder-val="{{ true }}"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6aa8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="{{ p.icon }}"></path></svg></sc-if></div>
             <p class="ax-card-meta"><span class="ax-card-brand">{{ p.brandName }}</span><span class="ax-card-type">{{ p.type }}</span></p>
             <h3 class="ax-card-name"><a class="ax-card-link" href="{{ p.href }}">{{ p.name }}</a></h3>
             <p class="ax-card-model">{{ p.model }}</p>

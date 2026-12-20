@@ -50,7 +50,7 @@
   var PRODUCTS = TS.products.filter(function (p) { return p.kind === 'accessory'; }).map(function (p) {
     return { id: p.slug, cat: p.category, brand: p.brand, type: p.type, name: p.name,
       model: p.model || (p.sample ? '[MODEL]' : ''), priceLkr: lib.lowestPrice(p), price: lib.priceLabel(p),
-      href: lib.productHref(p), icon: p.icon, home: !!p.showOnHome };
+      href: lib.productHref(p), icon: p.icon, photo: lib.firstPhoto(p), home: !!p.showOnHome };
   });
 
   /* ---------- helpers (pure: no page access) ---------- */
@@ -110,6 +110,8 @@
       id: p.id, cat: p.cat, catName: c ? c.name : '', type: p.type,
       brandName: brandName, name: p.name, model: p.model,
       price: p.price, href: p.href, icon: ICONS[p.icon] || ICONS.charger,
+      // the Product's first photo; the icon is drawn until it has one
+      photo: p.photo || '', noPhoto: !p.photo,
       cartName: brandName + ' ' + p.name
     };
   }

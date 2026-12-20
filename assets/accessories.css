@@ -99,6 +99,10 @@
 .ax-card-art{display:grid;place-items:center;height:150px;border-radius:16px;background:linear-gradient(160deg,#e3f1fb 0%,#f3f8fd 100%)}
 .ax-card-art svg{width:64px;height:64px;transition:transform .3s ease}
 .ax-card:hover .ax-card-art svg{transform:scale(1.06)}
+/* a Product's photo, when it has one, in place of the icon */
+.ax-card-art{position:relative;overflow:hidden}
+.ax-card-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px;transition:transform .3s ease}
+.ax-card:hover .ax-card-art img{transform:scale(1.04)}
 .ax-card-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 0 0;font-size:12px}
 .ax-card-brand{font-weight:800;letter-spacing:1px;text-transform:uppercase;color:#155074}
 .ax-card-type{color:#55657a;text-align:right}
@@ -177,6 +181,6 @@
 }
 
 @media (prefers-reduced-motion:reduce){
-  .ax-cat,.ax-brand,.ax-card,.ax-pick,.ax-card-art svg,.ax-hero--brand,.ax-hero--brand h1,.ax-hero--brand .ax-eyebrow,.ax-hero--brand .ax-hero-desc{transition:none}
+  .ax-cat,.ax-brand,.ax-card,.ax-pick,.ax-card-art svg,.ax-card-art img,.ax-hero--brand,.ax-hero--brand h1,.ax-hero--brand .ax-eyebrow,.ax-hero--brand .ax-hero-desc{transition:none}
   .ax-cat:hover,.ax-brand:hover,.ax-card:hover,.ax-pick:hover{transform:none}
 }

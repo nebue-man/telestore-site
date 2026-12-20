@@ -165,6 +165,7 @@ Everything a customer reads, apart from menus, buttons and layout, is in `conten
 - **brand** is a Phone brand slug for phones, an Accessory brand slug for accessories.
 - **Accessories** also have `category` and `type` (one of that category's types), `model`, `icon` and
   `worksWith`. Their `prices` rows have just a `priceLkr`, or an `option` (e.g. a colour or size) each.
+  On the category and brand pages, an accessory's card shows its first photo, or its `icon` until it has one.
 - **prices**: one row per colour and storage the shop sells, in plain rupees. A missing price shows
   "Ask for price"; several prices show "From Rs …" on cards. Samples show [PRICE] until launch day.
 - **heroPhotos** (optional): large official shots shown at the top after the main photo, filling the
