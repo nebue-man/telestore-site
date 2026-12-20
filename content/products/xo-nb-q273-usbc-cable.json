@@ -22,7 +22,23 @@
   ],
   "worksWith": "USB-C phones, tablets and laptops, such as Samsung Galaxy, iPhone 15 and later and iPad",
   "photos": [],
-  "colours": [],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#2a2b2e",
+      "photos": [
+        "/assets/products/xo-nb-q273-usbc-cable/black.webp",
+        "/assets/products/xo-nb-q273-usbc-cable/black-detail.webp"
+      ]
+    },
+    {
+      "name": "Blue",
+      "hex": "#c3d3e4",
+      "photos": [
+        "/assets/products/xo-nb-q273-usbc-cable/blue.webp"
+      ]
+    }
+  ],
   "storage": [],
   "prices": [
     {

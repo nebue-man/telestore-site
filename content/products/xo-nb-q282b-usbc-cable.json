@@ -22,7 +22,28 @@
   ],
   "worksWith": "USB-C phones, tablets and laptops, such as Samsung Galaxy, iPhone 15 and later and iPad",
   "photos": [],
-  "colours": [],
+  "heroPhotos": [
+    "/assets/products/xo-nb-q282b-usbc-cable/hero-1.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/xo-nb-q282b-usbc-cable/detail-1.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#2a2b2e",
+      "photos": [
+        "/assets/products/xo-nb-q282b-usbc-cable/black.webp"
+      ]
+    },
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/xo-nb-q282b-usbc-cable/white.webp"
+      ]
+    }
+  ],
   "storage": [],
   "prices": [
     {

@@ -21,7 +21,9 @@
     }
   ],
   "worksWith": "Any USB-A charger. Type-C: Android phones and iPhone 15 and later. Micro USB: older Android phones",
-  "photos": [],
+  "photos": [
+    "/assets/products/xo-nb103-cable/box.webp"
+  ],
   "colours": [],
   "storage": [],
   "prices": [
