@@ -12,5 +12,6 @@ The logos are the brands' trademarks, shown here only to say which brands TeleSt
 | baseus.png | baseus.com (the 2026 "b" mark, cut from its 520x200 logo) |
 | oraimo.svg | oraimo.com (the site's own SVG logo) |
 | xo.png | xoglobal.cn (the site's own logo, trimmed) |
+| vidvie.png | vidvie.com (the site's own logo, trimmed) |
 
 To swap one for a file from the client, keep the same name, or change `logo` for that brand in assets/accessories.js.

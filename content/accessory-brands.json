@@ -104,5 +104,14 @@
     "text": "white",
     "logo": "/assets/brands/xo.png",
     "watermark": "luminance"
+  },
+  {
+    "slug": "vidvie",
+    "name": "VIDVIE",
+    "colours": [
+      "#e47219"
+    ],
+    "text": "dark",
+    "logo": "/assets/brands/vidvie.png"
   }
 ]

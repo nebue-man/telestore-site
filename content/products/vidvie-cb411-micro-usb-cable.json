@@ -1,0 +1,67 @@
+{
+  "slug": "vidvie-cb411-micro-usb-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "CB411 USB to Micro USB Cable",
+  "brand": "vidvie",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "CB411",
+  "icon": "cable",
+  "tagline": "A flat, tangle-resistant Micro USB cable.",
+  "description": "A flat USB-A to Micro USB (V8) cable from VIDVIE for charging and syncing older Android phones and other Micro USB devices. The flat, soft TPE jacket resists tangles, and the plug ends bend instead of cracking.",
+  "highlights": [
+    {
+      "value": "Flat",
+      "label": "tangle-resistant"
+    },
+    {
+      "value": "TPE",
+      "label": "soft jacket"
+    }
+  ],
+  "worksWith": "Older Android phones, power banks, speakers and other devices with a Micro USB port. Plugs into a USB-A charger or computer",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/vidvie-cb411-micro-usb-cable/hero-1.webp",
+    "/assets/products/vidvie-cb411-micro-usb-cable/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/vidvie-cb411-micro-usb-cable/detail-1.webp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/vidvie-cb411-micro-usb-cable/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 850
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-A to Micro USB"
+    },
+    {
+      "label": "Jacket",
+      "value": "Flat TPE"
+    },
+    {
+      "label": "Function",
+      "value": "Charging and data"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 983
+}

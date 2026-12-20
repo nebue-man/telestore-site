@@ -1,0 +1,53 @@
+{
+  "slug": "vidvie-cb4013c-usbc-lightning-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "CB4013C Type-C to Lightning Cable",
+  "brand": "vidvie",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "CB4013C",
+  "icon": "cable",
+  "tagline": "30 W fast charging for Lightning iPhones.",
+  "description": "A Type-C to Lightning cable from VIDVIE. With a USB-C Power Delivery charger it fast charges iPhones with a Lightning port at up to 30 W, and it also syncs data.",
+  "highlights": [
+    {
+      "value": "30 W",
+      "label": "fast charging"
+    }
+  ],
+  "worksWith": "iPhone 14 and earlier, AirPods and iPads with a Lightning port. Needs a USB-C charger",
+  "photos": [
+    "/assets/products/vidvie-cb4013c-usbc-lightning-cable/hero-1.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/vidvie-cb4013c-usbc-lightning-cable/detail-1.webp"
+  ],
+  "colours": [],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 1900
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-C to Lightning"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 30 W with a USB-C Power Delivery charger"
+    },
+    {
+      "label": "Colour",
+      "value": "White"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 982
+}
