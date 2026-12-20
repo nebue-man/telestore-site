@@ -47,7 +47,11 @@
     }
   ],
   "storage": [],
-  "prices": [],
+  "prices": [
+    {
+      "priceLkr": 4800
+    }
+  ],
   "specs": {},
   "extraSpecs": [
     {
