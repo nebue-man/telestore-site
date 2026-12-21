@@ -1,0 +1,76 @@
+{
+  "slug": "ldnio-lc341i-usbc-lightning-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "LC341i Type-C to Lightning Cable",
+  "brand": "ldnio",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "LC341i",
+  "icon": "cable",
+  "tagline": "30 W fast charging for Lightning iPhones, in braided nylon.",
+  "description": "A 1 m Type-C to Lightning cable from LDNIO with a braided nylon jacket and a metal collar at each plug that stops the cable breaking where it bends. With a USB-C Power Delivery charger it fast charges iPhones with a Lightning port at up to 30 W, and it also syncs data.",
+  "highlights": [
+    {
+      "value": "30 W",
+      "label": "PD fast charging"
+    },
+    {
+      "value": "1 m",
+      "label": "braided cable"
+    }
+  ],
+  "worksWith": "iPhone 14 and earlier, AirPods and iPads with a Lightning port. Needs a USB-C charger",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/ldnio-lc341i-usbc-lightning-cable/hero-1.webp",
+    "/assets/products/ldnio-lc341i-usbc-lightning-cable/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/ldnio-lc341i-usbc-lightning-cable/detail-1.webp",
+    "/assets/products/ldnio-lc341i-usbc-lightning-cable/detail-2.webp"
+  ],
+  "colours": [
+    {
+      "name": "Beige",
+      "hex": "#d9d2c2",
+      "photos": [
+        "/assets/products/ldnio-lc341i-usbc-lightning-cable/beige.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 2500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-C to Lightning"
+    },
+    {
+      "label": "Length",
+      "value": "1 m"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 30 W with a USB-C Power Delivery charger"
+    },
+    {
+      "label": "Cable",
+      "value": "Braided nylon, metal collar plugs"
+    },
+    {
+      "label": "Function",
+      "value": "Charging and data"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 972
+}

@@ -1,0 +1,84 @@
+{
+  "slug": "ldnio-lc901c-usbc-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "LC901C Type-C to Type-C Cable",
+  "brand": "ldnio",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "LC901C",
+  "icon": "cable",
+  "tagline": "65 W USB-C charging for phones and laptops, 1 m.",
+  "description": "A 1 m Type-C to Type-C cable from LDNIO with a woven jacket. It supports USB Power Delivery and Quick Charge 3.0 up to 65 W, enough to fast charge phones and tablets and to charge many laptops, and it transfers data at up to 480 Mbps.",
+  "highlights": [
+    {
+      "value": "65 W",
+      "label": "fast charging"
+    },
+    {
+      "value": "1 m",
+      "label": "woven cable"
+    },
+    {
+      "value": "480 Mbps",
+      "label": "data transfer"
+    }
+  ],
+  "worksWith": "USB-C phones, tablets and laptops, such as Samsung Galaxy, iPhone 15 and later and iPad",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/ldnio-lc901c-usbc-cable/hero-1.webp",
+    "/assets/products/ldnio-lc901c-usbc-cable/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/ldnio-lc901c-usbc-cable/detail-1.webp",
+    "/assets/products/ldnio-lc901c-usbc-cable/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/ldnio-lc901c-usbc-cable/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 1800
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-C to USB-C"
+    },
+    {
+      "label": "Length",
+      "value": "1 m"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 65 W (USB PD and QC 3.0)"
+    },
+    {
+      "label": "Data",
+      "value": "Up to 480 Mbps"
+    },
+    {
+      "label": "Cable",
+      "value": "Woven"
+    },
+    {
+      "label": "Function",
+      "value": "Charging and data"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 974
+}

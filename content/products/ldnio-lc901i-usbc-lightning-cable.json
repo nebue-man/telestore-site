@@ -1,0 +1,71 @@
+{
+  "slug": "ldnio-lc901i-usbc-lightning-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "LC901i Type-C to Lightning Cable",
+  "brand": "ldnio",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "LC901i",
+  "icon": "cable",
+  "tagline": "30 W fast charging for Lightning iPhones, 1 m.",
+  "description": "A 1 m Type-C to Lightning cable from LDNIO with a woven jacket. With a USB-C Power Delivery charger it fast charges iPhones with a Lightning port at up to 30 W, and it also syncs data.",
+  "highlights": [
+    {
+      "value": "30 W",
+      "label": "PD fast charging"
+    },
+    {
+      "value": "1 m",
+      "label": "woven cable"
+    }
+  ],
+  "worksWith": "iPhone 14 and earlier, AirPods and iPads with a Lightning port. Needs a USB-C charger",
+  "photos": [],
+  "detailPhotos": [
+    "/assets/products/ldnio-lc901i-usbc-lightning-cable/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/ldnio-lc901i-usbc-lightning-cable/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 1900
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-C to Lightning"
+    },
+    {
+      "label": "Length",
+      "value": "1 m"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 30 W with a USB-C Power Delivery charger"
+    },
+    {
+      "label": "Cable",
+      "value": "Woven"
+    },
+    {
+      "label": "Function",
+      "value": "Charging and data"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 973
+}

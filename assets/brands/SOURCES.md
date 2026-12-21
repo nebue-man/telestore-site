@@ -13,5 +13,6 @@ The logos are the brands' trademarks, shown here only to say which brands TeleSt
 | oraimo.svg | oraimo.com (the site's own SVG logo) |
 | xo.png | xoglobal.cn (the site's own logo, trimmed) |
 | vidvie.png | vidvie.com (the site's own logo, trimmed) |
+| ldnio.svg | ldnio.com.sa, LDNIO's official agent in Saudi Arabia (its SVG logo, wordmark only, without the agent's name line) |
 
 To swap one for a file from the client, keep the same name, or change `logo` for that brand in assets/accessories.js.

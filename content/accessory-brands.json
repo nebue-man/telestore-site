@@ -113,5 +113,14 @@
     ],
     "text": "dark",
     "logo": "/assets/brands/vidvie.png"
+  },
+  {
+    "slug": "ldnio",
+    "name": "LDNIO",
+    "colours": [
+      "#e7640d"
+    ],
+    "text": "dark",
+    "logo": "/assets/brands/ldnio.svg"
   }
 ]
