@@ -1,0 +1,72 @@
+{
+  "slug": "denmen-d39t-usbc-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "D39T USB to Type-C Cable",
+  "brand": "denmen",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "D39T",
+  "icon": "cable",
+  "tagline": "A braided 1 m Type-C cable with metal plug shells.",
+  "description": "A 1 m USB-A to Type-C cable from DENMEN with a woven nylon jacket and aluminium alloy plug shells. It charges at up to 3.6 A and syncs data, and the braid resists knots and fraying.",
+  "highlights": [
+    {
+      "value": "3.6 A",
+      "label": "fast charging"
+    },
+    {
+      "value": "1 m",
+      "label": "braided cable"
+    }
+  ],
+  "worksWith": "Android phones, iPhone 15 and later, and other devices with a Type-C port. Plugs into a USB-A charger or computer",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/denmen-d39t-usbc-cable/hero-1.webp",
+    "/assets/products/denmen-d39t-usbc-cable/hero-2.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1f1f1f",
+      "photos": [
+        "/assets/products/denmen-d39t-usbc-cable/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 600
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-A to Type-C"
+    },
+    {
+      "label": "Length",
+      "value": "1 m"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 3.6 A"
+    },
+    {
+      "label": "Cable",
+      "value": "Braided nylon, aluminium alloy plug shells"
+    },
+    {
+      "label": "Function",
+      "value": "Charging and data"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 960
+}

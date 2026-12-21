@@ -122,5 +122,14 @@
     ],
     "text": "dark",
     "logo": "/assets/brands/ldnio.svg"
+  },
+  {
+    "slug": "denmen",
+    "name": "DENMEN",
+    "colours": [
+      "#27cfc9"
+    ],
+    "text": "dark",
+    "logo": "/assets/brands/denmen.png"
   }
 ]

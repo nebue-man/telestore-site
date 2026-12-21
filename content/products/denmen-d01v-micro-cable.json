@@ -1,0 +1,86 @@
+{
+  "slug": "denmen-d01v-micro-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "D01V USB to Micro-USB Cable",
+  "brand": "denmen",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "D01V",
+  "icon": "cable",
+  "tagline": "An everyday 1 m charging cable for Micro-USB devices.",
+  "description": "A 1 m USB-A to Micro-USB cable from DENMEN for charging and syncing older Android phones, speakers, power banks and other Micro-USB devices. It carries up to 2.4 A, with gold-plated pins and a soft PVC jacket.",
+  "highlights": [
+    {
+      "value": "2.4 A",
+      "label": "charging"
+    },
+    {
+      "value": "1 m",
+      "label": "cable length"
+    }
+  ],
+  "worksWith": "Older Android phones, Bluetooth speakers, power banks and other devices with a Micro-USB port. Plugs into a USB-A charger or computer",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/denmen-d01v-micro-cable/hero-1.webp",
+    "/assets/products/denmen-d01v-micro-cable/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/denmen-d01v-micro-cable/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/denmen-d01v-micro-cable/white.webp"
+      ]
+    },
+    {
+      "name": "Black",
+      "hex": "#1f1f1f",
+      "photos": [
+        "/assets/products/denmen-d01v-micro-cable/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 450
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-A to Micro-USB"
+    },
+    {
+      "label": "Length",
+      "value": "1 m"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 2.4 A"
+    },
+    {
+      "label": "Cable",
+      "value": "PVC, 3.5 mm thick, 100 copper strands"
+    },
+    {
+      "label": "Plugs",
+      "value": "Gold-plated pins"
+    },
+    {
+      "label": "Function",
+      "value": "Charging and data"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 964
+}

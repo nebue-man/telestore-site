@@ -1,0 +1,74 @@
+{
+  "slug": "denmen-d39l-lightning-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "D39L USB to Lightning Cable",
+  "brand": "denmen",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "D39L",
+  "icon": "cable",
+  "tagline": "A braided 1 m Lightning cable with metal plug shells.",
+  "description": "A 1 m USB-A to Lightning cable from DENMEN with a woven nylon jacket and aluminium alloy plug shells. It charges iPhones with a Lightning port and syncs data, and the braid resists knots and fraying.",
+  "highlights": [
+    {
+      "value": "3.6 A",
+      "label": "rated output"
+    },
+    {
+      "value": "1 m",
+      "label": "braided cable"
+    }
+  ],
+  "worksWith": "iPhone 14 and earlier, AirPods and iPads with a Lightning port. Plugs into a USB-A charger or computer",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/denmen-d39l-lightning-cable/hero-1.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/denmen-d39l-lightning-cable/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1f1f1f",
+      "photos": [
+        "/assets/products/denmen-d39l-lightning-cable/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 900
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-A to Lightning"
+    },
+    {
+      "label": "Length",
+      "value": "1 m"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 3.6 A"
+    },
+    {
+      "label": "Cable",
+      "value": "Braided nylon, aluminium alloy plug shells"
+    },
+    {
+      "label": "Function",
+      "value": "Charging and data"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 961
+}
