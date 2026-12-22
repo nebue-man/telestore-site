@@ -97,6 +97,9 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 .shop-art{display:grid;place-items:center;height:188px;border-radius:16px;background:linear-gradient(160deg,#eaf2fb 0%,#f6f9fd 100%)}
 .shop-art svg{transition:transform .3s ease}
 .shop-card:hover .shop-art svg{transform:scale(1.06)}
+.shop-art{position:relative;overflow:hidden}
+.shop-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;transition:transform .3s ease}
+.shop-card:hover .shop-art img{transform:scale(1.04)}
 .shop-cat{margin:20px 0 0;font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#1d6590}
 .shop-name{margin:8px 0 0;font-size:20px;line-height:1.25;font-weight:700;letter-spacing:-.3px;color:#0f1b2d}
 .shop-link,.shop-link:hover{color:inherit}.shop-link:hover{text-decoration:underline}
@@ -209,7 +212,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
       <div class="shop-grid">
         <sc-for list="{{ shopAcc }}" as="p" hint-placeholder-count="8">
           <article class="shop-card" data-card data-cat="{{ p.cat }}">
-            <div class="shop-art"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#2f6aa8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ p.icon }}"></path></svg></div>
+            <div class="shop-art"><sc-if value="{{ p.photo }}" hint-placeholder-val="{{ false }}"><img src="{{ p.photo }}" alt="" loading="lazy"></sc-if><sc-if value="{{ p.noPhoto }}" hint-placeholder-val="{{ true }}"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#2f6aa8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ p.icon }}"></path></svg></sc-if></div>
             <p class="shop-cat">{{ p.catLabel }}</p>
             <h3 class="shop-name"><a class="shop-link" href="{{ p.href }}">{{ p.name }}</a></h3>
             <p class="shop-detail">{{ p.detail }}</p>
@@ -333,7 +336,7 @@ class Component extends DCLogic {
       // shop sections: placeholders until TeleStore sends real stock, models and prices
       // accessories: the accessories marked showOnHome in content/products/, filtered by Accessory category
       accChips: chips([["all", "All"]].concat(ACC.categories.map(c => [c.slug, c.name]))),
-      shopAcc: ACC.products.filter(p => p.home).map(ACC.card).map(c => Object.assign(item(c.id, c.cat, c.catName, c.cartName, c.icon, c.model, c.price, 'accessory'), { href: c.href })),
+      shopAcc: ACC.products.filter(p => p.home).map(ACC.card).map(c => Object.assign(item(c.id, c.cat, c.catName, c.cartName, c.icon, c.model, c.price, 'accessory'), { href: c.href, photo: c.photo, noPhoto: c.noPhoto })),
       // phones: the phones marked showOnHome in content/products/, filtered by Phone brand
       phoneChips: chips([['all', 'All']].concat(PHONE_CHIPS.filter(([key]) => shopPhones.some(p => p.cat === key)))),
       shopPhones
