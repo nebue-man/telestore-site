@@ -1,0 +1,77 @@
+{
+  "slug": "ldnio-q229-lightning-charger-kit",
+  "kind": "accessory",
+  "sample": false,
+  "name": "Q229 20W Charger Kit with Lightning Cable",
+  "brand": "ldnio",
+  "category": "chargers-cables",
+  "type": "Charger kits",
+  "model": "Q229",
+  "icon": "charger",
+  "tagline": "A 20 W USB-C and USB-A charger with a Lightning cable.",
+  "description": "A 20 W fast charger from LDNIO with a USB-C Power Delivery port and a USB-A Quick Charge 3.0 port, sold with a USB-C to Lightning cable. Its fireproof shell resists burning.",
+  "highlights": [
+    {
+      "value": "20 W",
+      "label": "USB-C fast charging"
+    },
+    {
+      "value": "2",
+      "label": "ports, USB-C and USB-A"
+    },
+    {
+      "value": "PD + QC 3.0",
+      "label": "fast charge support"
+    }
+  ],
+  "worksWith": "iPhone 14 and earlier with the Lightning cable. The charger also charges other phones and earbuds",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/ldnio-q229-lightning-charger-kit/hero-1.webp",
+    "/assets/products/ldnio-q229-lightning-charger-kit/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/ldnio-q229-lightning-charger-kit/detail-1.webp",
+    "/assets/products/ldnio-q229-lightning-charger-kit/detail-2.webp",
+    "/assets/products/ldnio-q229-lightning-charger-kit/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/ldnio-q229-lightning-charger-kit/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 4000
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Ports",
+      "value": "1 × USB-C, 1 × USB-A"
+    },
+    {
+      "label": "USB-C output",
+      "value": "Up to 20 W (PD)"
+    },
+    {
+      "label": "USB-A output",
+      "value": "Up to 18 W (QC 3.0)"
+    },
+    {
+      "label": "In the kit",
+      "value": "Charger and USB-C to Lightning cable"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 947
+}

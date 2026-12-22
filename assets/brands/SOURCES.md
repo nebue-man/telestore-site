@@ -15,5 +15,6 @@ The logos are the brands' trademarks, shown here only to say which brands TeleSt
 | vidvie.png | vidvie.com (the site's own logo, trimmed) |
 | ldnio.svg | ldnio.com.sa, LDNIO's official agent in Saudi Arabia (its SVG logo, wordmark only, without the agent's name line) |
 | denmen.png | denmen888.com, DENMEN's official site (its logo, which now reads VDENMENV) |
+| joyroom.png | joyroom.com, JOYROOM's official store (its logo, trimmed) |
 
 To swap one for a file from the client, keep the same name, or change `logo` for that brand in assets/accessories.js.

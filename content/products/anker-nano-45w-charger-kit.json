@@ -1,0 +1,73 @@
+{
+  "slug": "anker-nano-45w-charger-kit",
+  "kind": "accessory",
+  "sample": false,
+  "name": "Nano Charger 45W with USB-C to USB-C Cable",
+  "brand": "anker",
+  "category": "chargers-cables",
+  "type": "Charger kits",
+  "model": "B2692",
+  "icon": "charger",
+  "tagline": "A tiny 45 W charger and cable for fast charging phones and tablets.",
+  "description": "The Anker Nano 45 W charger with a USB-C to USB-C cable. It fast charges the latest iPhones and supports Samsung Super Fast Charging, and has enough power for an iPad or a light laptop.\n\nIt is about half the size of an original 30 W charger, and it checks its temperature millions of times a day to charge safely.",
+  "highlights": [
+    {
+      "value": "45 W",
+      "label": "max output"
+    },
+    {
+      "value": "GaN",
+      "label": "Nano size"
+    },
+    {
+      "value": "PPS",
+      "label": "Samsung Super Fast"
+    }
+  ],
+  "worksWith": "iPhone 15 and later, Samsung Galaxy, Google Pixel, iPad and other USB-C devices",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/anker-nano-45w-charger-kit/hero-1.webp",
+    "/assets/products/anker-nano-45w-charger-kit/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/anker-nano-45w-charger-kit/detail-1.webp",
+    "/assets/products/anker-nano-45w-charger-kit/detail-2.webp",
+    "/assets/products/anker-nano-45w-charger-kit/detail-3.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#2b2d31",
+      "photos": [
+        "/assets/products/anker-nano-45w-charger-kit/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 13000
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Ports",
+      "value": "1 × USB-C"
+    },
+    {
+      "label": "Output",
+      "value": "Up to 45 W (PD, PPS)"
+    },
+    {
+      "label": "In the kit",
+      "value": "Charger and USB-C to USB-C cable"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 943
+}

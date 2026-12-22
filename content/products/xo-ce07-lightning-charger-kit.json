@@ -1,0 +1,77 @@
+{
+  "slug": "xo-ce07-lightning-charger-kit",
+  "kind": "accessory",
+  "sample": false,
+  "name": "CE07 35W GaN Charger Kit with Lightning Cable",
+  "brand": "xo",
+  "category": "chargers-cables",
+  "type": "Charger kits",
+  "model": "CE07",
+  "icon": "charger",
+  "tagline": "A 35 W GaN charger with two USB-C ports and a Lightning cable.",
+  "description": "A 35 W GaN fast charger from XO with two USB-C ports and a small light that shows it is on, sold with a USB-C to Lightning cable.\n\nOne port gives the full 35 W. With both ports in use, each gets 17.5 W.",
+  "highlights": [
+    {
+      "value": "35 W",
+      "label": "fast charging"
+    },
+    {
+      "value": "2",
+      "label": "USB-C ports"
+    },
+    {
+      "value": "GaN",
+      "label": "compact charger"
+    }
+  ],
+  "worksWith": "iPhone 14 and earlier with the Lightning cable. The charger also fast charges USB-C phones, iPads and AirPods",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/xo-ce07-lightning-charger-kit/hero-1.webp",
+    "/assets/products/xo-ce07-lightning-charger-kit/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/xo-ce07-lightning-charger-kit/detail-1.webp",
+    "/assets/products/xo-ce07-lightning-charger-kit/detail-2.webp",
+    "/assets/products/xo-ce07-lightning-charger-kit/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/xo-ce07-lightning-charger-kit/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 5000
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Ports",
+      "value": "2 × USB-C"
+    },
+    {
+      "label": "Output",
+      "value": "Up to 35 W on one port, 17.5 W each on two"
+    },
+    {
+      "label": "Protocols",
+      "value": "PD 3.0, PPS, QC 4.0+"
+    },
+    {
+      "label": "In the kit",
+      "value": "Charger and USB-C to Lightning cable"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 946
+}

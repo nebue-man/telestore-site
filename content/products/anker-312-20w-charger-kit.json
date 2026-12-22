@@ -1,0 +1,72 @@
+{
+  "slug": "anker-312-20w-charger-kit",
+  "kind": "accessory",
+  "sample": false,
+  "name": "312 Charger 20W Kit with USB-C to USB-C Cable",
+  "brand": "anker",
+  "category": "chargers-cables",
+  "type": "Charger kits",
+  "model": "B2347",
+  "icon": "charger",
+  "tagline": "An everyday 20 W USB-C charger with a matching cable.",
+  "description": "The Anker 312 20 W USB-C charger with a 1.5 m USB-C to USB-C cable. It charges an iPhone up to three times faster than an old 5 W charger, and has built-in protection against over-voltage, over-current and short circuits.",
+  "highlights": [
+    {
+      "value": "20 W",
+      "label": "fast charging"
+    },
+    {
+      "value": "1.5 m",
+      "label": "USB-C cable"
+    },
+    {
+      "value": "3×",
+      "label": "faster than 5 W"
+    }
+  ],
+  "worksWith": "iPhone 15 and later, iPad, Samsung Galaxy and other USB-C phones. Older Lightning iPhones need a USB-C to Lightning cable (not included)",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/anker-312-20w-charger-kit/hero-1.webp",
+    "/assets/products/anker-312-20w-charger-kit/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/anker-312-20w-charger-kit/detail-1.webp",
+    "/assets/products/anker-312-20w-charger-kit/detail-2.webp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/anker-312-20w-charger-kit/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 7000
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Ports",
+      "value": "1 × USB-C"
+    },
+    {
+      "label": "Output",
+      "value": "Up to 20 W (PIQ 3.0)"
+    },
+    {
+      "label": "In the kit",
+      "value": "Charger and 1.5 m USB-C to USB-C cable"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 944
+}
