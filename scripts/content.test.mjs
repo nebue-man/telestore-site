@@ -1,6 +1,7 @@
 // Content checks and Product page details (scripts/content.mjs), run with: node --test scripts/*.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkContent, loadContent, productMeta, listedProducts } from './content.mjs';
@@ -156,4 +157,16 @@ test('Store contact details must be plain numbers and the KOKO logo an uploaded 
   const svg = base();
   svg.store = { name: 'TeleStore', kokoLogo: '/assets/brands/koko.svg' };
   assert.deepEqual(checkContent(svg), []);
+});
+
+test('every Phone brand address opens the Phone brand page, on Vercel and in the local preview', () => {
+  const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
+  const addresses = read('content/phone-brands.json').map((b) => b.page).filter(Boolean);
+  for (const old of ['/iphone', '/samsung', '/honor']) assert.ok(addresses.includes(old), old + ' keeps working');
+  for (const file of ['vercel.json', 'serve.json']) {
+    const { rewrites } = read(file);
+    for (const page of addresses) {
+      assert.equal((rewrites.find((r) => r.source === page) || {}).destination, '/PhoneBrand.dc.html', page + ' in ' + file);
+    }
+  }
 });

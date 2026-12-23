@@ -262,3 +262,35 @@ test('a colour, storage or option with only one value is not a choice, so the Ca
   const priced = Object.assign({}, oneColour, { prices: [{ colour: 'Black', priceLkr: 900 }] });
   assert.equal(lib.productCard(priced, TS_FIX).price, 'Rs 900');
 });
+
+/* ---------- Phone brand page ---------- */
+const PHONE_BRANDS = {
+  phoneBrands: [
+    { slug: 'apple', name: 'Apple', page: '/iphone' },
+    { slug: 'huawei', name: 'Huawei', page: '' },
+    { slug: 'honor', name: 'Honor', page: '/honor' },
+    { slug: 'nokia', name: 'Nokia', page: '/nokia' }
+  ],
+  pages: {
+    apple: { eyebrow: 'Apple at TeleStore', lineupTitle: 'Meet the iPhone family.' },
+    honor: { eyebrow: 'Honor at TeleStore', lineupTitle: 'Meet the HONOR family.' }
+  }
+};
+
+test('the Phone brand page finds its Phone brand and words from the address', () => {
+  assert.deepEqual(lib.phoneBrandPage('/iphone', PHONE_BRANDS),
+    { slug: 'apple', name: 'Apple', department: '/iphone', eyebrow: 'Apple at TeleStore', lineupTitle: 'Meet the iPhone family.' });
+  assert.deepEqual(lib.phoneBrandPage('/honor', PHONE_BRANDS),
+    { slug: 'honor', name: 'Honor', department: '/android', eyebrow: 'Honor at TeleStore', lineupTitle: 'Meet the HONOR family.' });
+});
+
+test('a Phone brand address works with a trailing slash or capitals, and any other address has no Phone brand', () => {
+  assert.equal(lib.phoneBrandPage('/honor/', PHONE_BRANDS).slug, 'honor');
+  assert.equal(lib.phoneBrandPage('/iPhone', PHONE_BRANDS).slug, 'apple');
+  for (const path of ['/PhoneBrand.dc.html', '/huawei', '/', '']) assert.equal(lib.phoneBrandPage(path, PHONE_BRANDS), null);
+});
+
+test('a Phone brand with no page text yet gets plain words with its name', () => {
+  assert.deepEqual(lib.phoneBrandPage('/nokia', PHONE_BRANDS),
+    { slug: 'nokia', name: 'Nokia', department: '/android', eyebrow: 'Nokia at TeleStore', lineupTitle: 'Meet the Nokia family.' });
+});

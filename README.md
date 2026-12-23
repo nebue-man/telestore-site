@@ -1,6 +1,6 @@
 # TeleStore website
 
-Static site (11 pages plus one page per Product). The content (products, slides, Store details and page
+Static site (9 pages plus one page per Product). The content (products, slides, Store details and page
 text) lives in `content/`, and a small build step turns it into what the pages read. The Content portal at
 `/portal` edits those same files (see below and `docs/adr/0001-own-content-portal.md`).
 
@@ -11,10 +11,8 @@ Short URLs are mapped to the page files in `vercel.json`.
 | URL | File | Page |
 | --- | --- | --- |
 | `/` | Main.dc.html | Home |
-| `/iphone` | iPhone.dc.html | Apple |
+| `/iphone`, `/samsung`, `/honor` | PhoneBrand.dc.html | One page for every Phone brand with its own address (reads the brand from the address) |
 | `/android` | Android.dc.html | Android (brand picker + price sort) |
-| `/samsung` | Samsung.dc.html | Samsung |
-| `/honor` | Honor.dc.html | Honor |
 | `/accessories` | Accessories.dc.html | Accessories |
 | `/accessories/chargers-cables`, `/accessories/earbuds-audio`, `/accessories/cases-protection`, `/accessories/power-banks`, `/accessories/smart-watches` | Category.dc.html | One page for the five Accessory categories (reads the category from the address) |
 | `/brands` | Brands.dc.html | Accessories by brand; `/brands#anker` opens with Anker picked |
@@ -25,6 +23,11 @@ Short URLs are mapped to the page files in `vercel.json`.
 
 Category.dc.html is served one folder deep (`/accessories/<slug>`), so it links every file from the
 site root (`/assets/...`, `/support.js`); Brands.dc.html does the same so the two stay alike.
+
+Giving another Phone brand its own page: set its `page` in `content/phone-brands.json` (e.g. `"/huawei"`)
+and add that address to the rewrites in `vercel.json` and `serve.json`, pointing to `/PhoneBrand.dc.html`.
+Its words can go in `content/pages.json` under the brand's slug; without them the page uses the brand's name.
+A test stops the deploy if a rewrite is missing.
 
 Adding a page: create the `.dc.html` file, add a rewrite to `vercel.json` (and `serve.json` for
 the local preview), and link to its

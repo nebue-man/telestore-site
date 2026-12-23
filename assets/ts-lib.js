@@ -232,6 +232,22 @@
     };
   }
 
+  /* ---------- Phone brand page ----------
+     One page (PhoneBrand.dc.html) for every Phone brand with an address of its own: page in
+     content/phone-brands.json. */
+  // what that page shows for an address ('/samsung'): the Phone brand, its words (content/pages.json)
+  // and the Department to light in the menus
+  function phoneBrandPage(path, ts) {
+    var at = String(path || '').toLowerCase().replace(/\/$/, '');
+    var b = at && ts.phoneBrands.find(function (x) { return x.page === at; });
+    if (!b) return null;
+    var words = ts.pages[b.slug] || {};
+    return {
+      slug: b.slug, name: b.name, department: b.slug === 'apple' ? '/iphone' : '/android',
+      eyebrow: words.eyebrow || b.name + ' at TeleStore', lineupTitle: words.lineupTitle || 'Meet the ' + b.name + ' family.'
+    };
+  }
+
   /* ---------- slides ---------- */
 
   // the slides to show on a day ('2026-12-14'): start and end dates are both included, and an
@@ -250,7 +266,7 @@
   // a button address in the content: 'whatsapp' means the store's WhatsApp chat
   function linkHref(href, wa) { return href === 'whatsapp' ? wa : href; }
 
-  var lib = { sortByPrice: sortByPrice, SCREENS: SCREENS, productCard: productCard, choice: choice, cartLine: cartLine, colourLabel: colourLabel, ICONS: ICONS, slidesShowing: slidesShowing, colomboToday: colomboToday, linkHref: linkHref, rupees: rupees, lowestPrice: lowestPrice, priceLabel: priceLabel, priceFor: priceFor,
+  var lib = { sortByPrice: sortByPrice, SCREENS: SCREENS, productCard: productCard, choice: choice, cartLine: cartLine, phoneBrandPage: phoneBrandPage, colourLabel: colourLabel, ICONS: ICONS, slidesShowing: slidesShowing, colomboToday: colomboToday, linkHref: linkHref, rupees: rupees, lowestPrice: lowestPrice, priceLabel: priceLabel, priceFor: priceFor,
     productHref: productHref, slugify: slugify, clock: clock, hoursLines: hoursLines, hoursMinutes: hoursMinutes };
   if (typeof module === 'object' && module.exports) module.exports = lib;
   else root.TSLib = lib;

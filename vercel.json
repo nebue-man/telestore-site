@@ -2,6 +2,23 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "node --test scripts/*.test.mjs && node scripts/build.mjs",
   "outputDirectory": ".",
+  "redirects": [
+    {
+      "source": "/iPhone.dc.html",
+      "destination": "/iphone",
+      "permanent": true
+    },
+    {
+      "source": "/Samsung.dc.html",
+      "destination": "/samsung",
+      "permanent": true
+    },
+    {
+      "source": "/Honor.dc.html",
+      "destination": "/honor",
+      "permanent": true
+    }
+  ],
   "rewrites": [
     {
       "source": "/",
@@ -9,7 +26,7 @@
     },
     {
       "source": "/iphone",
-      "destination": "/iPhone.dc.html"
+      "destination": "/PhoneBrand.dc.html"
     },
     {
       "source": "/android",
@@ -17,11 +34,11 @@
     },
     {
       "source": "/samsung",
-      "destination": "/Samsung.dc.html"
+      "destination": "/PhoneBrand.dc.html"
     },
     {
       "source": "/honor",
-      "destination": "/Honor.dc.html"
+      "destination": "/PhoneBrand.dc.html"
     },
     {
       "source": "/accessories",

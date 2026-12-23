@@ -7,7 +7,7 @@
     },
     {
       "source": "/iphone",
-      "destination": "/iPhone.dc.html"
+      "destination": "/PhoneBrand.dc.html"
     },
     {
       "source": "/android",
@@ -15,11 +15,11 @@
     },
     {
       "source": "/samsung",
-      "destination": "/Samsung.dc.html"
+      "destination": "/PhoneBrand.dc.html"
     },
     {
       "source": "/honor",
-      "destination": "/Honor.dc.html"
+      "destination": "/PhoneBrand.dc.html"
     },
     {
       "source": "/accessories",
