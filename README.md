@@ -22,12 +22,13 @@ Short URLs are mapped to the page files in `vercel.json`.
 | `/about` | About.dc.html | About / Contact |
 
 Category.dc.html is served one folder deep (`/accessories/<slug>`), so it links every file from the
-site root (`/assets/...`, `/support.js`); Brands.dc.html does the same so the two stay alike.
+site root (`/assets/...`, `/support.js`); Brands.dc.html and PhoneBrand.dc.html do the same so they stay alike.
 
 Giving another Phone brand its own page: set its `page` in `content/phone-brands.json` (e.g. `"/huawei"`)
 and add that address to the rewrites in `vercel.json` and `serve.json`, pointing to `/PhoneBrand.dc.html`.
 Its words can go in `content/pages.json` under the brand's slug; without them the page uses the brand's name.
-A test stops the deploy if a rewrite is missing.
+A test stops the deploy if a rewrite is missing. The menus and footers don't link to it by themselves: add
+those links by hand.
 
 Adding a page: create the `.dc.html` file, add a rewrite to `vercel.json` (and `serve.json` for
 the local preview), and link to its

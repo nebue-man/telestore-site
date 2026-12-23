@@ -835,7 +835,7 @@
       intro: 'The words on each page. Menus, buttons and layout stay as they are. Words in curly brackets, like {brand}, are filled in by the site: keep them.',
       auto: true },
     phoneBrands: { path: 'content/phone-brands.json', title: 'Phone brands', nav: 'brands', list: true,
-      intro: 'A new brand gets the shared brand page on the Android page. Apple, Samsung and Honor keep their own pages.',
+      intro: 'A new brand gets the shared brand page on the Android page. Apple, Samsung and Honor also have an address of their own.',
       fields: [{ key: 'items', type: 'repeat', noun: 'brand', title: function (b) { return b.name || 'New brand'; },
         make: function () { return { __new: true, slug: '', name: '', page: '', onAndroidPage: true, series: [] }; },
         fields: [brandName, brandSlug('brand'),

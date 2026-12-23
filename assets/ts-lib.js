@@ -236,14 +236,14 @@
      One page (PhoneBrand.dc.html) for every Phone brand with an address of its own: page in
      content/phone-brands.json. */
   // what that page shows for an address ('/samsung'): the Phone brand, its words (content/pages.json)
-  // and the Department to light in the menus
+  // and the address of the menu link to light (its Department's)
   function phoneBrandPage(path, ts) {
     var at = String(path || '').toLowerCase().replace(/\/$/, '');
     var b = at && ts.phoneBrands.find(function (x) { return x.page === at; });
     if (!b) return null;
     var words = ts.pages[b.slug] || {};
     return {
-      slug: b.slug, name: b.name, department: b.slug === 'apple' ? '/iphone' : '/android',
+      slug: b.slug, name: b.name, menuHref: b.slug === 'apple' ? '/iphone' : '/android',
       eyebrow: words.eyebrow || b.name + ' at TeleStore', lineupTitle: words.lineupTitle || 'Meet the ' + b.name + ' family.'
     };
   }

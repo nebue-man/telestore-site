@@ -279,9 +279,9 @@ const PHONE_BRANDS = {
 
 test('the Phone brand page finds its Phone brand and words from the address', () => {
   assert.deepEqual(lib.phoneBrandPage('/iphone', PHONE_BRANDS),
-    { slug: 'apple', name: 'Apple', department: '/iphone', eyebrow: 'Apple at TeleStore', lineupTitle: 'Meet the iPhone family.' });
+    { slug: 'apple', name: 'Apple', menuHref: '/iphone', eyebrow: 'Apple at TeleStore', lineupTitle: 'Meet the iPhone family.' });
   assert.deepEqual(lib.phoneBrandPage('/honor', PHONE_BRANDS),
-    { slug: 'honor', name: 'Honor', department: '/android', eyebrow: 'Honor at TeleStore', lineupTitle: 'Meet the HONOR family.' });
+    { slug: 'honor', name: 'Honor', menuHref: '/android', eyebrow: 'Honor at TeleStore', lineupTitle: 'Meet the HONOR family.' });
 });
 
 test('a Phone brand address works with a trailing slash or capitals, and any other address has no Phone brand', () => {
@@ -292,5 +292,5 @@ test('a Phone brand address works with a trailing slash or capitals, and any oth
 
 test('a Phone brand with no page text yet gets plain words with its name', () => {
   assert.deepEqual(lib.phoneBrandPage('/nokia', PHONE_BRANDS),
-    { slug: 'nokia', name: 'Nokia', department: '/android', eyebrow: 'Nokia at TeleStore', lineupTitle: 'Meet the Nokia family.' });
+    { slug: 'nokia', name: 'Nokia', menuHref: '/android', eyebrow: 'Nokia at TeleStore', lineupTitle: 'Meet the Nokia family.' });
 });
