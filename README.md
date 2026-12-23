@@ -16,13 +16,13 @@ Short URLs are mapped to the page files in `vercel.json`.
 | `/accessories` | Accessories.dc.html | Accessories |
 | `/accessories/chargers-cables`, `/accessories/earbuds-audio`, `/accessories/cases-protection`, `/accessories/power-banks`, `/accessories/smart-watches` | Category.dc.html | One page for the five Accessory categories (reads the category from the address) |
 | `/brands` | Brands.dc.html | Accessories by brand; `/brands#anker` opens with Anker picked |
-| `/products` | Products.dc.html | All products |
+| `/products` | Products.dc.html | All phones: every phone, by brand and price |
 | `/product` | ProductDetail.dc.html | Old sample product page (nothing links to it any more) |
 | `/product/<slug>`, e.g. `/product/iphone-17` | product/<slug>.html, built from ProductPage.dc.html | One page per Product |
 | `/about` | About.dc.html | About / Contact |
 
 Category.dc.html is served one folder deep (`/accessories/<slug>`), so it links every file from the
-site root (`/assets/...`, `/support.js`); Brands.dc.html and PhoneBrand.dc.html do the same so they stay alike.
+site root (`/assets/...`, `/support.js`); Brands.dc.html, PhoneBrand.dc.html and Products.dc.html do the same so they stay alike.
 
 Giving another Phone brand its own page: set its `page` in `content/phone-brands.json` (e.g. `"/huawei"`)
 and add that address to the rewrites in `vercel.json` and `serve.json`, pointing to `/PhoneBrand.dc.html`.
