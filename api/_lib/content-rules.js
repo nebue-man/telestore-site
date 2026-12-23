@@ -96,6 +96,15 @@ function checkContent(c) {
       if (s[k] && !/^\d{4}-\d{2}-\d{2}$/.test(s[k])) problems.push(name + ': ' + k + ' must look like 2026-12-31, or be empty');
     }
   }
+  // Store contact details go into links and the footer cards on every page: numbers only, and the
+  // KOKO logo only a picture on the site, so none of them can carry script
+  const st = c.store || {}, ph = st.phone || {};
+  if (ph.display && !/^\+?[0-9][0-9 ()-]{5,20}$/.test(ph.display)) problems.push('Store details: the phone number shown must be digits and spaces, e.g. 074 135 4166');
+  if (ph.tel && !/^\+?[0-9]{6,15}$/.test(ph.tel)) problems.push('Store details: the phone number to call must be digits only, with the country code, e.g. +94741354166');
+  if (st.whatsapp && !/^[0-9]{6,15}$/.test(st.whatsapp)) problems.push('Store details: the WhatsApp number must be digits only, with the country code and no +, e.g. 94741354166');
+  if (st.kokoLogo && !(/^\/assets\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.(png|jpe?g|webp|gif|svg)$/i.test(st.kokoLogo) && !/\.\./.test(st.kokoLogo))) {
+    problems.push('Store details: the KOKO logo must be a picture on the site, e.g. /assets/brands/koko.png, or empty');
+  }
   for (const [k, v] of Object.entries((c.store && c.store.social) || {})) {
     if (v && !/^https?:\/\//.test(v)) problems.push('Store details: the ' + k + ' link must be a web address (https://...), or empty');
   }

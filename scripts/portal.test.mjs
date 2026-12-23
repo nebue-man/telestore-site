@@ -262,3 +262,16 @@ test('Discard and delete are refused when other Drafts still need the item', asy
   assert.match(r.body.problems[0], /jbl/);
   assert.equal((await read(store, 'dev', 'content/accessory-brands.json')).length, 2);
 });
+
+test('Publish copies only pictures and videos, never the site\'s own code from the draft branch', async () => {
+  const { store, call } = await setup();
+  await store.commit('main', [{ path: 'assets/cart.js', buffer: 'live code' }, { path: 'assets/cart.css', buffer: 'live css' }], 'x');
+  await store.commit('dev', [{ path: 'assets/cart.js', buffer: 'unfinished code' }, { path: 'assets/cart.css', buffer: 'unfinished css' },
+    { path: 'assets/products/iphone-17/a.webp', buffer: 'webp' }], 'x');
+  await call('save', { as: 'ed', body: { path: 'content/products/iphone-17.json', content: Object.assign({}, iphone,
+    { photos: ['/assets/products/iphone-17/a.webp'], tagline: '/assets/cart.js', highlights: [{ label: 'x', value: 'assets/cart.css' }] }) } });
+  assert.equal((await call('publish', { as: 'pub', body: { path: 'content/products/iphone-17.json' } })).status, 200);
+  assert.equal((await store.read('main', 'assets/cart.js')).buffer.toString(), 'live code');
+  assert.equal((await store.read('main', 'assets/cart.css')).buffer.toString(), 'live css');
+  assert.equal((await store.read('main', 'assets/products/iphone-17/a.webp')).buffer.toString(), 'webp');
+});

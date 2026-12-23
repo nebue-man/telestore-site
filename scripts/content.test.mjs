@@ -138,3 +138,22 @@ test('links in slide buttons and social links must be a page, a web address or w
     'Store details: the tiktok link must be a web address (https://...), or empty'
   ]);
 });
+
+test('Store contact details must be plain numbers and the KOKO logo an uploaded picture, so they can never carry script', () => {
+  const good = base();
+  good.store = { name: 'TeleStore', phone: { display: '074 135 4166', tel: '+94741354166' }, whatsapp: '94741354166', kokoLogo: '/assets/brands/koko.png' };
+  assert.deepEqual(checkContent(good), []);
+  const bad = base();
+  bad.store = { name: 'TeleStore',
+    phone: { display: '<img src=x onerror=alert(1)>', tel: '1" onclick="alert(1)' },
+    whatsapp: '947?text=hi', kokoLogo: 'x" onerror="alert(1)' };
+  const problems = checkContent(bad).join('\n');
+  assert.match(problems, /phone number shown/);
+  assert.match(problems, /phone number to call/);
+  assert.match(problems, /WhatsApp number/);
+  assert.match(problems, /KOKO logo/);
+  // an SVG shown with <img> runs no script, so a logo in assets/brands/ may be one
+  const svg = base();
+  svg.store = { name: 'TeleStore', kokoLogo: '/assets/brands/koko.svg' };
+  assert.deepEqual(checkContent(svg), []);
+});

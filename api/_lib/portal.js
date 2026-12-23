@@ -11,6 +11,10 @@ const LOGIN_WAIT_MS = 1500;          // every sign-in attempt takes at least thi
 const MAX_UPLOAD = 3 * 1024 * 1024;  // after the browser has shrunk it; sent as base64 (x1.37) under Vercel's 4.5 MB limit
 // no SVG: an SVG can carry script, which would run on the same site as the portal
 const UPLOAD_TYPES = { jpg: 1, jpeg: 1, png: 1, webp: 1, gif: 1, mp4: 1 };
+// what Publish may copy from the draft branch to the live one: pictures and videos, never code
+// (.js, .css, .html, .json). SVG is allowed here only for the brand logos added in the repo, since
+// uploads refuse it; the pages show those with <img>, where an SVG runs no script.
+const PUBLISH_TYPES = Object.assign({ svg: 1 }, UPLOAD_TYPES);
 
 class HttpError extends Error {
   constructor(status, message, extra) { super(message); this.status = status; this.extra = extra; }
@@ -37,11 +41,13 @@ const idOf = (p) => p.replace(/^.*\//, '').replace(/\.json$/, '');
 const text = (v) => JSON.stringify(v, null, 2) + '\n';
 const parse = (f) => (f ? JSON.parse(f.buffer.toString('utf8')) : null);
 
-// every picture or video path a piece of content uses ('/assets/...')
+// every picture or video path a piece of content uses ('/assets/...'); other files are left out
 function assetsIn(value, out = new Set()) {
   if (typeof value === 'string') {
     // folders of letters, digits and dashes only, so a path can never climb out of assets/ with ..
-    if (/^\/?assets\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.[a-z0-9]+$/i.test(value) && !/\.\./.test(value)) out.add(value.replace(/^\//, ''));
+    const ext = (value.match(/\.([a-z0-9]+)$/i) || [])[1];
+    if (/^\/?assets\/(?:[A-Za-z0-9_-]+\/)*[A-Za-z0-9_-][A-Za-z0-9_.-]*\.[a-z0-9]+$/i.test(value) && !/\.\./.test(value) &&
+      ext && PUBLISH_TYPES[ext.toLowerCase()]) out.add(value.replace(/^\//, ''));
   } else if (Array.isArray(value)) value.forEach((v) => assetsIn(v, out));
   else if (value && typeof value === 'object') Object.values(value).forEach((v) => assetsIn(v, out));
   return out;
@@ -259,7 +265,7 @@ function createPortal({ store, env, sleep, now }) {
       const folder = String(b.folder || '');
       if (!/^[a-z0-9-]+(\/[a-z0-9-]+)?$/.test(folder)) fail(400, 'Unknown folder.');
       const m = String(b.name || '').toLowerCase().match(/^(.*?)\.([a-z0-9]+)$/);
-      if (!m || !UPLOAD_TYPES[m[2]]) fail(400, 'Only JPG, PNG, WebP, GIF, SVG pictures and MP4 videos can be uploaded.');
+      if (!m || !UPLOAD_TYPES[m[2]]) fail(400, 'Only JPG, PNG, WebP and GIF pictures and MP4 videos can be uploaded.');
       const data = Buffer.from(String(b.data || ''), 'base64');
       if (!data.length) fail(400, 'The file is empty.');
       if (data.length > MAX_UPLOAD) fail(413, 'The file is over 3 MB, even after shrinking.');

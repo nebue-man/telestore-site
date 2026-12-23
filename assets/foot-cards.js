@@ -15,7 +15,9 @@
   // the words: page text (content/pages.json footCards)
   var T = window.TS.pages.footCards;
   var WHOLESALE_MSG = T.wholesaleMessage;
-  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+  // every value from content is escaped, in text and in attributes alike (the content rules also
+  // keep the Store details to plain numbers and a picture path: api/_lib/content-rules.js)
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;'); }
 
   var ICON_WA = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"></path></svg>';
   var ICON_PHONE = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>';
@@ -23,7 +25,7 @@
 
   function html() {
     var koko = KOKO_LOGO
-      ? '<img src="' + KOKO_LOGO + '" alt="KOKO" height="28">'
+      ? '<img src="' + esc(KOKO_LOGO) + '" alt="KOKO" height="28">'
       : '<span class="fc-koko-word">KOKO</span>';
     return '' +
       '<section class="fc-card" aria-labelledby="fc-wholesale">' +
@@ -32,8 +34,8 @@
           '<h2 class="fc-title" id="fc-wholesale">' + esc(T.wholesaleTitle) + '</h2>' +
           '<p class="fc-text">' + esc(T.wholesaleText) + '</p>' +
           '<div class="fc-actions">' +
-            '<a class="fc-wa" href="' + WA + '?text=' + encodeURIComponent(WHOLESALE_MSG) + '">' + ICON_WA + 'Wholesale inquiry on WhatsApp</a>' +
-            '<a class="fc-hot" href="tel:' + HOTLINE.tel + '">' + ICON_PHONE + 'Hotline ' + HOTLINE.label + '</a>' +
+            '<a class="fc-wa" href="' + esc(WA + '?text=' + encodeURIComponent(WHOLESALE_MSG)) + '">' + ICON_WA + 'Wholesale inquiry on WhatsApp</a>' +
+            '<a class="fc-hot" href="tel:' + esc(HOTLINE.tel) + '">' + ICON_PHONE + 'Hotline ' + esc(HOTLINE.label) + '</a>' +
           '</div>' +
         '</div>' +
       '</section>' +
