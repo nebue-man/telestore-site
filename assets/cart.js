@@ -6,7 +6,8 @@
 
    Markup hooks:
      [data-cart-open]                    any button that opens the cart panel (the header bag)
-     [data-cart-add]                     an add button; reads data-id, data-name, data-detail, data-cat
+     [data-cart-add]                     an add button; reads data-id, data-name, data-detail, data-cat, data-price
+                                         (the Cart line from assets/ts-lib.js cartLine; the price in rupees, or empty)
      [data-filter-group] [data-filter]   chip buttons; cards in the group are [data-card] with data-cat; "all" shows all */
 (function () {
   'use strict';
@@ -34,8 +35,9 @@
 
   function add(d) {
     var it = items.find(function (x) { return x.id === d.id; });
-    if (it) it.qty += 1;
-    else items.push({ id: d.id, name: d.name || 'Item', detail: d.detail || '', cat: d.cat || '', qty: 1 });
+    // a repeat add brings the line up to today's price (and fills it in for lines saved without one)
+    if (it) { it.qty += 1; if (typeof d.price === 'number') it.price = d.price; }
+    else items.push({ id: d.id, name: d.name || 'Item', detail: d.detail || '', cat: d.cat || '', price: d.price, qty: 1 });
     save();
   }
   function setQty(id, q) {
@@ -95,6 +97,8 @@
       var info = el('div', { class: 'cart-info' });
       info.appendChild(el('span', { class: 'cart-name' }, it.name));
       if (it.detail) info.appendChild(el('span', { class: 'cart-detail' }, it.detail));
+      // the line's price, shown in the panel only; lines saved before prices were kept have none
+      if (typeof it.price === 'number' && window.TSLib) info.appendChild(el('span', { class: 'cart-price' }, window.TSLib.rupees(it.price)));
       var qty = el('div', { class: 'cart-qty' });
       var minus = el('button', { type: 'button', 'aria-label': 'One less ' + it.name }, '−');
       var plus = el('button', { type: 'button', 'aria-label': 'One more ' + it.name }, '+');
@@ -143,7 +147,9 @@
     var t = e.target.closest('[data-cart-add],[data-cart-open],[data-cart-close],[data-filter]');
     if (!t) return;
     if (t.hasAttribute('data-cart-add')) {
-      add({ id: t.getAttribute('data-id'), name: t.getAttribute('data-name'), detail: t.getAttribute('data-detail'), cat: t.getAttribute('data-cat') });
+      var price = parseFloat(t.getAttribute('data-price'));
+      add({ id: t.getAttribute('data-id'), name: t.getAttribute('data-name'), detail: t.getAttribute('data-detail'), cat: t.getAttribute('data-cat'),
+        price: isFinite(price) ? price : null });
       t.classList.add('is-added');
       clearTimeout(t.__added);
       t.__added = setTimeout(function () { t.classList.remove('is-added'); }, 1600);

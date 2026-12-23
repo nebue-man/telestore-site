@@ -567,8 +567,10 @@
   }
   function pricesFromGrid(p) {
     var shape = gridShape(p), out = [];
-    shape.rows.forEach(function (r) {
-      shape.cols.forEach(function (c) {
+    // column by column, so the options first appear in the rows in the Editor's order: the site
+    // reads that order for the Default choice (assets/ts-lib.js optionsOf)
+    shape.cols.forEach(function (c) {
+      shape.rows.forEach(function (r) {
         var v = gridCell(p, shape, r, c).replace(/^\s*rs\.?/i, '').replace(/[,\s]/g, '');
         if (v === '') return;
         var row = {};

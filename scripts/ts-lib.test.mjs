@@ -94,32 +94,6 @@ test('a WhatsApp button in a slide points at the store number', () => {
   assert.equal(lib.linkHref('/accessories', 'https://wa.me/1'), '/accessories');
 });
 
-test('a phone card is drawn from its look until it has a photo', () => {
-  const p = { slug: 'iphone-17', name: 'iPhone 17', tagline: 'T', isNew: true, sample: true, prices: [],
-    colours: [{ name: 'Black', hex: '#000000', photos: [] }],
-    look: { shape: 'fold', threeCameras: false, back: 'B', screen: 'blue', tile: 'T1', rank: 3 } };
-  const drawn = lib.phoneCard(p);
-  assert.equal(drawn.isFold, true);
-  assert.equal(drawn.isPhone, false);
-  assert.equal(drawn.photo, '');
-  assert.equal(drawn.href, '/product/iphone-17');
-  assert.equal(drawn.price, '[PRICE]');
-  assert.deepEqual(drawn.colors, ['#000000']);
-  assert.match(drawn.screen, /gradient/);
-
-  const shot = lib.phoneCard(Object.assign({}, p, { photos: ['/assets/products/iphone-17/front.jpg'] }));
-  assert.equal(shot.photo, '/assets/products/iphone-17/front.jpg');
-  assert.equal(shot.isFold, false);
-  assert.equal(shot.isPhone, false);
-});
-
-test('a phone without a look or price still makes a card', () => {
-  const c = lib.phoneCard({ slug: 'x', name: 'X', prices: [{ colour: 'Black', storage: '128 GB', priceLkr: 99000 }], colours: [] });
-  assert.equal(c.isPhone, true);
-  assert.equal(c.price, 'Rs 99,000');
-  assert.equal(c.priceLkr, 99000);
-});
-
 test('a price row that leaves out the colour applies to every colour', () => {
   const p = { prices: [{ storage: '256 GB', priceLkr: 389000 }, { storage: '512 GB', priceLkr: 449000 }] };
   assert.equal(lib.priceFor(p, { colour: 'Blue', storage: '256 GB' }), 389000);
@@ -140,4 +114,151 @@ test('sorting by price puts phones without a price last, ordered among themselve
   assert.deepEqual(lib.sortByPrice(list, 'low').map((x) => x.name), ['C', 'B', 'A', 'D']);
   assert.deepEqual(lib.sortByPrice(list, 'high').map((x) => x.name), ['B', 'C', 'A', 'D']);
   assert.deepEqual(lib.sortByPrice(list, 'featured').map((x) => x.name), ['A', 'B', 'C', 'D']);
+});
+
+/* ---------- Product card (the tile that shows one Product in a list; see GLOSSARY.md) ---------- */
+const TS_FIX = {
+  accessoryBrands: [{ slug: 'anker', name: 'Anker' }],
+  accessoryCategories: [{ slug: 'chargers-cables', name: 'Chargers & Cables' }],
+  phoneBrands: [{ slug: 'apple', name: 'Apple' }]
+};
+const IPHONE = {
+  slug: 'iphone-17', kind: 'phone', brand: 'apple', name: 'iPhone 17', storage: ['256 GB', '512 GB'],
+  colours: [{ name: 'Silver', hex: '#e3e4e6', photos: [] }, { name: 'Black', hex: '#000000', photos: [] }],
+  photos: ['/assets/products/iphone-17/front.webp'],
+  prices: [{ storage: '256 GB', priceLkr: 389000 }, { storage: '512 GB', priceLkr: 449000 }]
+};
+
+test('a Product card for a phone with a photo shows the photo, not a drawing', () => {
+  const c = lib.productCard(IPHONE, TS_FIX);
+  assert.equal(c.photo, '/assets/products/iphone-17/front.webp');
+  assert.equal(c.isPhone, false);
+  assert.equal(c.isFold, false);
+  assert.equal(c.isIcon, false);
+});
+
+test('a Product card for a phone without a photo draws the phone from its look', () => {
+  const plain = lib.productCard(Object.assign({}, IPHONE, { photos: [] }), TS_FIX);
+  assert.equal(plain.photo, '');
+  assert.equal(plain.isPhone, true);
+  assert.equal(plain.isIcon, false);
+  assert.match(plain.screen, /gradient/);
+  const fold = lib.productCard(Object.assign({}, IPHONE, { photos: [], look: { shape: 'fold', back: 'B', threeCameras: true } }), TS_FIX);
+  assert.equal(fold.isFold, true);
+  assert.equal(fold.isPhone, false);
+  assert.equal(fold.back, 'B');
+  assert.equal(fold.three, true);
+});
+
+const CABLE = {
+  slug: 'anker-322-usbc-cable', kind: 'accessory', brand: 'anker', category: 'chargers-cables', type: 'Cables',
+  name: 'USB-C Cable', model: 'A81F5', icon: 'cable', photos: [], prices: [{ priceLkr: 2500 }]
+};
+
+test('a Product card for an accessory without a photo shows its icon', () => {
+  const c = lib.productCard(CABLE, TS_FIX);
+  assert.equal(c.isIcon, true);
+  assert.equal(c.isPhone, false);
+  assert.equal(c.icon, lib.ICONS.cable);
+  assert.equal(lib.productCard(Object.assign({}, CABLE, { icon: 'no-such-icon' }), TS_FIX).icon, lib.ICONS.charger);
+  assert.equal(lib.productCard(Object.assign({}, CABLE, { photos: ['/a.webp'] }), TS_FIX).isIcon, false);
+});
+
+test('a Product card shows the photo its Product page opens with: the default colour first, then its own photos', () => {
+  const withColour = Object.assign({}, IPHONE, {
+    colours: [{ name: 'Silver', hex: '#e3e4e6', photos: ['/silver.webp'] }, { name: 'Black', hex: '#000', photos: ['/black.webp'] }]
+  });
+  assert.equal(lib.productCard(withColour, TS_FIX).photo, '/silver.webp');
+  // only a later colour has a photo: the page opens on the default colour, drawn, so the card is too
+  const laterOnly = Object.assign({}, IPHONE, { photos: [],
+    colours: [{ name: 'Silver', hex: '#e3e4e6', photos: [] }, { name: 'Black', hex: '#000', photos: ['/black.webp'] }] });
+  assert.equal(lib.productCard(laterOnly, TS_FIX).photo, '');
+  assert.equal(lib.productCard(laterOnly, TS_FIX).isPhone, true);
+});
+
+test('a Product card shows the price of its Default choice, not the lowest From price', () => {
+  const dearFirst = Object.assign({}, IPHONE, { storage: ['512 GB', '256 GB'] });
+  const c = lib.productCard(dearFirst, TS_FIX);
+  assert.equal(c.price, 'Rs 449,000');
+  assert.equal(c.priceLkr, 449000);
+  assert.equal(lib.productCard(IPHONE, TS_FIX).price, 'Rs 389,000');
+});
+
+test('a Product card says Ask for price when its Default choice has no price but others do', () => {
+  const p = Object.assign({}, IPHONE, { prices: [{ storage: '512 GB', priceLkr: 449000 }] });
+  const c = lib.productCard(p, TS_FIX);
+  assert.equal(c.price, 'Ask for price');
+  assert.equal(c.priceLkr, null);
+});
+
+test('a Product card with no prices keeps the usual wording', () => {
+  assert.equal(lib.productCard(Object.assign({}, IPHONE, { prices: [] }), TS_FIX).price, 'Ask for price');
+  assert.equal(lib.productCard(Object.assign({}, IPHONE, { prices: [], sample: true }), TS_FIX).price, '[PRICE]');
+  assert.equal(lib.productCard(CABLE, TS_FIX).price, 'Rs 2,500');
+});
+
+test('a phone Cart line names its choice, and a card adds the same line as an untouched Product page', () => {
+  assert.deepEqual(lib.cartLine(IPHONE, {}, TS_FIX),
+    { id: 'iphone-17|Silver / 256 GB', name: 'iPhone 17', detail: 'Silver / 256 GB', cat: 'phone', priceLkr: 389000 });
+  assert.deepEqual(lib.productCard(IPHONE, TS_FIX).cart, lib.cartLine(IPHONE, {}, TS_FIX));
+  assert.deepEqual(lib.cartLine(IPHONE, { colour: 1, storage: 1 }, TS_FIX),
+    { id: 'iphone-17|Black / 512 GB', name: 'iPhone 17', detail: 'Black / 512 GB', cat: 'phone', priceLkr: 449000 });
+});
+
+test('an accessory Cart line is brand + name, with the model as detail when there is no choice', () => {
+  assert.deepEqual(lib.productCard(CABLE, TS_FIX).cart,
+    { id: 'anker-322-usbc-cable', name: 'Anker USB-C Cable', detail: 'A81F5', cat: 'accessory', priceLkr: 2500 });
+  const kit = Object.assign({}, CABLE, { slug: 'xo-l99', brand: 'xo', prices: [{ option: 'Type-C', priceLkr: 1800 }, { option: 'Lightning', priceLkr: 1800 }] });
+  assert.deepEqual(lib.cartLine(kit, { option: 1 }, TS_FIX),
+    { id: 'xo-l99|Lightning', name: 'xo USB-C Cable', detail: 'Lightning', cat: 'accessory', priceLkr: 1800 });
+});
+
+test('a Product card carries its name, brand, Accessory category and link', () => {
+  const a = lib.productCard(CABLE, TS_FIX);
+  assert.equal(a.slug, 'anker-322-usbc-cable');
+  assert.equal(a.name, 'USB-C Cable');
+  assert.equal(a.brand, 'anker');
+  assert.equal(a.brandName, 'Anker');
+  assert.equal(a.category, 'chargers-cables');
+  assert.equal(a.catName, 'Chargers & Cables');
+  assert.equal(a.type, 'Cables');
+  assert.equal(a.model, 'A81F5');
+  assert.equal(a.href, '/product/anker-322-usbc-cable');
+  const p = lib.productCard(Object.assign({}, IPHONE, { tagline: 'T', isNew: true, look: { rank: 3 } }), TS_FIX);
+  assert.equal(p.brandName, 'Apple');
+  assert.equal(p.catName, '');
+  assert.equal(p.tagline, 'T');
+  assert.equal(p.isNew, true);
+  assert.equal(p.rank, 3);
+  assert.deepEqual(p.colors, ['#e3e4e6', '#000000']);
+  assert.equal(lib.productCard(Object.assign({}, CABLE, { model: '', sample: true }), TS_FIX).model, '[MODEL]');
+});
+
+test('sorting Product cards by price follows the price each card shows', () => {
+  // A's lowest price is the lowest, but its Default choice costs the most
+  const A = Object.assign({}, CABLE, { slug: 'a', prices: [{ option: 'Lightning', priceLkr: 3000 }, { option: 'Type-C', priceLkr: 1000 }] });
+  const B = Object.assign({}, CABLE, { slug: 'b', prices: [{ priceLkr: 2000 }] });
+  const cards = [A, B].map((p) => lib.productCard(p, TS_FIX));
+  assert.deepEqual(lib.sortByPrice(cards, 'low').map((c) => c.slug), ['b', 'a']);
+  assert.deepEqual(lib.sortByPrice(cards, 'high').map((c) => c.slug), ['a', 'b']);
+  assert.deepEqual(lib.sortByPrice(cards, 'featured').map((c) => c.slug), ['a', 'b']);
+});
+
+test('a phone without a look or prices still makes a Product card', () => {
+  const c = lib.productCard({ slug: 'x', kind: 'phone', brand: 'nokia', name: 'X', colours: [] }, TS_FIX);
+  assert.equal(c.isPhone, true);
+  assert.equal(c.brandName, 'nokia');
+  assert.equal(c.price, 'Ask for price');
+  assert.deepEqual(c.cart, { id: 'x', name: 'X', detail: '', cat: 'phone', priceLkr: null });
+});
+
+test('a colour, storage or option with only one value is not a choice, so the Cart line keeps the model', () => {
+  const oneColour = Object.assign({}, CABLE, { colours: [{ name: 'Black', hex: '#000', photos: [] }] });
+  assert.deepEqual(lib.productCard(oneColour, TS_FIX).cart,
+    { id: 'anker-322-usbc-cable', name: 'Anker USB-C Cable', detail: 'A81F5', cat: 'accessory', priceLkr: 2500 });
+  const kit = Object.assign({}, oneColour, { prices: [{ option: 'Type-C', priceLkr: 1800 }, { option: 'Lightning', priceLkr: 1800 }] });
+  assert.equal(lib.cartLine(kit, {}, TS_FIX).detail, 'Type-C');
+  // the price is still looked up with the one colour's name
+  const priced = Object.assign({}, oneColour, { prices: [{ colour: 'Black', priceLkr: 900 }] });
+  assert.equal(lib.productCard(priced, TS_FIX).price, 'Rs 900');
 });

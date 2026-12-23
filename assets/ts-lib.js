@@ -133,24 +133,102 @@
   var DEFAULT_LOOK = { shape: 'phone', threeCameras: false, back: 'linear-gradient(160deg,#d6e3f0 0%,#8fa9c6 100%)',
     screen: 'blue', tile: 'linear-gradient(180deg,#dbe9f5,#f6f9fc)', rank: null };
 
-  // the first photo of a Product: its own photos first, then the first colour that has one
-  function firstPhoto(p) {
-    if ((p.photos || []).length) return p.photos[0];
-    var c = (p.colours || []).find(function (x) { return (x.photos || []).length; });
-    return c ? c.photos[0] : '';
+  // line pictures for accessory Product cards without a photo: one path each, drawn on a 24px grid
+  var ICONS = {
+    charger: 'M7 3h10v11a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3zM10 3V1M14 3V1M12 17v6M10 8l-1 3h3l-1 3',
+    cable: 'M6 3v5a6 6 0 0 0 12 0V3M4 3h4M16 3h4M12 14v7',
+    car: 'M9 2h6v4H9zM8 6h8l-1 9H9zM12 15v7M12.5 8.5l-1.5 2.5h2l-1.5 2.5',
+    pad: 'M3 16a9 3.5 0 1 0 18 0a9 3.5 0 1 0-18 0zM8 8.5a5 5 0 0 1 8 0M10 11a2.5 2.5 0 0 1 4 0',
+    buds: 'M7 6a3 3 0 0 1 3 3v6a2 2 0 0 1-4 0V9M17 6a3 3 0 0 0-3 3v6a2 2 0 0 0 4 0V9M5 9a2 2 0 0 1 2-3M19 9a2 2 0 0 0-2-3',
+    speaker: 'M7 3h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM8 14a4 4 0 1 0 8 0a4 4 0 1 0-8 0zM12 7h.01',
+    headphones: 'M4 15v-3a8 8 0 0 1 16 0v3M4 14h3v7H5a1 1 0 0 1-1-1zM20 14h-3v7h2a1 1 0 0 0 1-1z',
+    wired: 'M4.5 5.5a2.5 2.5 0 0 1 5 0V9a2.5 2.5 0 0 1-5 0zM14.5 5.5a2.5 2.5 0 0 1 5 0V9a2.5 2.5 0 0 1-5 0zM7 11.5c0 4 5 4 5 7.5M17 11.5c0 4-5 4-5 7.5M12 19v3',
+    case: 'M8 2h8a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zM9 5h2v2H9z',
+    glass: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
+    lens: 'M6 3h12a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3zM6 8.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0zM6 15.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0zM14 8.5a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0-5 0zM16.5 15.5h.01',
+    bank: 'M4 7h13a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM22 11v2M11.5 9l-2.5 3h4l-2.5 3',
+    magnet: 'M6 3v8a6 6 0 0 0 12 0V3h-4v8a2 2 0 0 1-4 0V3zM6 7h4M14 7h4',
+    watch: 'M9 2h6l1 4H8zM8 18h8l-1 4H9zM7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM12 9v3l2 1',
+    band: 'M9.5 2h5v6h-5zM9.5 16h5v6h-5zM8.5 8h7a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-7a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM10.5 12h3',
+    strap: 'M9 2h6v20H9zM9 6h6M12 10v.01M12 13v.01M12 16v.01'
+  };
+
+  /* ---------- Product card ----------
+     Everything the tile for one Product shows, for phones and accessories alike (GLOSSARY.md:
+     Product card, Default choice). ts holds the lookups: accessoryBrands, accessoryCategories,
+     phoneBrands (window.TS in the browser). */
+  // a swatch's name, or 'Colour 2' when the Editor left it out
+  function colourLabel(c, i) { return c.name || 'Colour ' + (i + 1); }
+
+  // the options an accessory is sold in (e.g. Type-C, Lightning), from its price rows; phones have none
+  function optionsOf(p) {
+    if (p.kind === 'phone') return [];
+    var seen = [];
+    (p.prices || []).forEach(function (r) { if (r.option && seen.indexOf(r.option) < 0) seen.push(r.option); });
+    return seen;
   }
 
-  // everything a phone card or a brand page's featured slide shows
-  function phoneCard(p) {
-    var look = Object.assign({}, DEFAULT_LOOK, p.look || {});
-    var photo = firstPhoto(p);
+  // one choice of a Product: sel holds the picked index of each list ({ colour, storage, option });
+  // left out, each is 0, which is the Default choice. Clamped to the lists the Product has.
+  function choice(p, sel) {
+    sel = sel || {};
+    var at = function (list, i) { return Math.min(Math.max(0, i || 0), Math.max(0, list.length - 1)); };
+    var colours = p.colours || [];
+    var ci = at(colours, sel.colour), colour = colours[ci];
+    // the photos the Product page opens with: the chosen colour's, else the Product's own
+    var photos = colour && (colour.photos || []).length ? colour.photos : (p.photos || []);
+    var storage = p.storage || [], si = at(storage, sel.storage);
+    var options = optionsOf(p), oi = at(options, sel.option);
+    // the price lookup uses the colour's real name; the Cart and WhatsApp say which swatch was picked
+    var pick = { colour: colour && colour.name ? colour.name : '', storage: storage[si] || '', option: options[oi] || '' };
+    // what the customer chose, for the Cart and WhatsApp: only the lists with more than one value
+    // (a cable sold in one colour has no colour choice)
+    var label = [colours.length > 1 ? colourLabel(colour, ci) : '', storage.length > 1 ? pick.storage : '',
+      options.length > 1 ? pick.option : ''].filter(Boolean).join(' / ');
+    var exact = priceFor(p, pick);
+    // a choice the shop has not priced says so; with no prices at all the usual wording is kept
+    var price = exact !== null ? rupees(exact)
+      : (lowestPrice(p) !== null && (pick.colour || pick.storage || pick.option) ? 'Ask for price' : priceLabel(p));
+    return { colourIndex: ci, storageIndex: si, optionIndex: oi, colour: colour, options: options,
+      pick: pick, label: label, priceLkr: exact, price: price, photos: photos, photo: photos[0] || '' };
+  }
+
+  function find(list, slug) { return (list || []).find(function (x) { return x.slug === slug; }) || null; }
+
+  // the brand name a Product shows: its Phone brand's or Accessory brand's, else its slug
+  function brandName(p, ts) {
+    var b = find(p.kind === 'phone' ? ts.phoneBrands : ts.accessoryBrands, p.brand);
+    return b ? b.name : p.brand;
+  }
+
+  // the Cart line for one choice (sel as in choice). The id carries the choice, so a card (the
+  // Default choice) and an untouched Product page add the same line.
+  function cartLine(p, sel, ts) {
+    var c = choice(p, sel), phone = p.kind === 'phone';
     return {
-      slug: p.slug, name: p.name, tagline: p.tagline || '', isNew: !!p.isNew,
-      price: priceLabel(p), priceLkr: lowestPrice(p), rank: look.rank,
-      photo: photo, isPhone: !photo && look.shape !== 'fold', isFold: !photo && look.shape === 'fold', isAcc: false,
-      three: !!look.threeCameras, back: look.back, screen: SCREENS[look.screen] || SCREENS.blue, tile: look.tile,
+      id: p.slug + (c.label ? '|' + c.label : ''),
+      name: phone ? p.name : brandName(p, ts) + ' ' + p.name,
+      detail: c.label || p.model || '',
+      cat: phone ? 'phone' : 'accessory',
+      priceLkr: c.priceLkr
+    };
+  }
+
+  function productCard(p, ts) {
+    var d = choice(p), photo = d.photo;
+    var phone = p.kind === 'phone', look = Object.assign({}, DEFAULT_LOOK, p.look || {});
+    return {
+      slug: p.slug, name: p.name, brand: p.brand, brandName: brandName(p, ts),
+      category: phone ? '' : p.category, catName: phone ? '' : ((find(ts.accessoryCategories, p.category) || {}).name || ''),
+      type: p.type || '', model: p.model || (p.sample && !phone ? '[MODEL]' : ''),
+      tagline: p.tagline || '', isNew: !!p.isNew, rank: look.rank,
       colors: (p.colours || []).map(function (c) { return c.hex; }),
-      href: productHref(p)
+      href: productHref(p),
+      price: d.price, priceLkr: d.priceLkr, cart: cartLine(p, {}, ts),
+      photo: photo,
+      isPhone: phone && !photo && look.shape !== 'fold', isFold: phone && !photo && look.shape === 'fold', isIcon: !phone && !photo,
+      icon: phone ? '' : (ICONS[p.icon] || ICONS.charger),
+      three: !!look.threeCameras, back: look.back, screen: SCREENS[look.screen] || SCREENS.blue, tile: look.tile
     };
   }
 
@@ -172,7 +250,7 @@
   // a button address in the content: 'whatsapp' means the store's WhatsApp chat
   function linkHref(href, wa) { return href === 'whatsapp' ? wa : href; }
 
-  var lib = { sortByPrice: sortByPrice, SCREENS: SCREENS, firstPhoto: firstPhoto, phoneCard: phoneCard, slidesShowing: slidesShowing, colomboToday: colomboToday, linkHref: linkHref, rupees: rupees, lowestPrice: lowestPrice, priceLabel: priceLabel, priceFor: priceFor,
+  var lib = { sortByPrice: sortByPrice, SCREENS: SCREENS, productCard: productCard, choice: choice, cartLine: cartLine, colourLabel: colourLabel, ICONS: ICONS, slidesShowing: slidesShowing, colomboToday: colomboToday, linkHref: linkHref, rupees: rupees, lowestPrice: lowestPrice, priceLabel: priceLabel, priceFor: priceFor,
     productHref: productHref, slugify: slugify, clock: clock, hoursLines: hoursLines, hoursMinutes: hoursMinutes };
   if (typeof module === 'object' && module.exports) module.exports = lib;
   else root.TSLib = lib;

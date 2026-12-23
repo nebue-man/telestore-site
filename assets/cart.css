@@ -21,6 +21,7 @@ html:not([data-cart-has]) .cart-count{display:none}
 .cart-info{display:flex;flex-direction:column;gap:2px;min-width:0}
 .cart-name{font-size:15px;font-weight:600}
 .cart-detail{font-size:13px;color:#5b6b7d}
+.cart-price{font-size:13px;font-weight:600;color:#0f1b2d}
 .cart-qty{display:flex;align-items:center;gap:4px;border:1px solid #dde4ec;border-radius:10px;padding:2px}
 .cart-qty button{width:32px;height:32px;border:0;border-radius:8px;background:transparent;font-size:18px;line-height:1;color:#0f1b2d;cursor:pointer}
 .cart-qty button:hover{background:#f2f6fa}

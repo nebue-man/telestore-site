@@ -192,7 +192,7 @@ a{color:#1d6590}a:hover{color:#155074}
 
           <div class="pp-actions">
             <sc-if value="{{ canAdd }}" hint-placeholder-val="{{ true }}">
-              <button type="button" class="pp-add" data-cart-add data-id="{{ cartId }}" data-name="{{ cartName }}" data-detail="{{ choice }}" data-cat="{{ cartCat }}"><span class="add-idle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7zM9 7V6a3 3 0 0 1 6 0v1"></path></svg>Add to cart</span><span class="add-done"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Added</span></button>
+              <button type="button" class="pp-add" data-cart-add data-id="{{ cart.id }}" data-name="{{ cart.name }}" data-detail="{{ cart.detail }}" data-cat="{{ cart.cat }}" data-price="{{ cart.priceLkr }}"><span class="add-idle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7zM9 7V6a3 3 0 0 1 6 0v1"></path></svg>Add to cart</span><span class="add-done"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Added</span></button>
             </sc-if>
             <a class="pp-ask" href="{{ askHref }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8 18.6z"></path></svg>{{ askLabel }}</a>
           </div>
@@ -304,27 +304,20 @@ class Component extends DCLogic {
       ? [{ label: brandName, href: brandHref }]
       : [{ label: 'Accessories', href: '/accessories' }].concat(cat ? [{ label: cat.name, href: '/accessories/' + cat.slug }] : []);
 
-    // the customer's choice
+    // the customer's choice (assets/ts-lib.js choice): it opens on the Default choice
+    const ch = lib.choice(p, st);
     const colours = p.colours || [];
     const storage = p.storage || [];
-    const options = isPhone ? [] : Array.from(new Set((p.prices || []).map((r) => r.option).filter(Boolean)));
-    const ci = Math.min(st.colour, Math.max(0, colours.length - 1));
-    const si = Math.min(st.storage, Math.max(0, storage.length - 1));
-    const oi = Math.min(st.option, Math.max(0, options.length - 1));
-    const colour = colours[ci], size = storage[si], option = options[oi];
-    const colourLabel = (c, i) => c.name || 'Colour ' + (i + 1);
-    // the price lookup uses the colour's real name; the cart and WhatsApp say which swatch was picked
-    const pick = { colour: colour && colour.name ? colour.name : '', storage: size || '', option: option || '' };
-    const exact = lib.priceFor(p, pick);
-    const anyPrice = lib.lowestPrice(p) !== null;
-    // the price of this choice; a choice the shop has not priced says so, and with no prices at all
-    // the card wording is used ([PRICE] for samples, Ask for price otherwise)
-    const price = exact !== null ? lib.rupees(exact) : (anyPrice && (pick.colour || pick.storage || pick.option) ? 'Ask for price' : lib.priceLabel(p));
-    const choice = [colour ? colourLabel(colour, ci) : '', pick.storage, pick.option].filter(Boolean).join(' / ');
+    const options = ch.options;
+    const ci = ch.colourIndex, si = ch.storageIndex, oi = ch.optionIndex;
+    const colour = ch.colour, pick = ch.pick, price = ch.price, choice = ch.label;
+    const colourLabel = lib.colourLabel;
+    const line = lib.cartLine(p, st, TS);
+    const card = lib.productCard(p, TS);
 
     // the top photos (3 at most): the chosen colour's main photo (or the Product's photos), then the
     // Hero photos, which are square shots that fill the frame
-    const own = (colour && colour.photos && colour.photos.length) ? colour.photos : (p.photos || []);
+    const own = ch.photos;
     const top = (colour && colour.photos && colour.photos.length ? own.slice(0, 1) : own).map((src) => ({ src, fill: false }))
       .concat((p.heroPhotos || []).map((src) => ({ src, fill: true }))).slice(0, 3);
     const photos = top.map((x) => x.src);
@@ -333,7 +326,7 @@ class Component extends DCLogic {
     const facts = (p.highlights || []).filter((h) => h && h.value).slice(0, 4);
     const aboutPhotos = ((colour && colour.photos) || []).slice(1).concat(p.detailPhotos || []).slice(0, 3);
     // the drawn phone takes the chosen colour, with a soft sheen so light colours keep their edge
-    const look = lib.phoneCard(p);
+    const look = Object.assign({}, card);
     if (colour && colour.hex) look.back = 'linear-gradient(160deg,rgba(255,255,255,.28) 0%,rgba(255,255,255,0) 45%,rgba(0,0,0,.18) 100%),' + colour.hex;
 
     // specs: the standard ones that are filled in, then the Editor's Extra specs
@@ -349,8 +342,7 @@ class Component extends DCLogic {
     specs.push({ label: 'Warranty', value: isPhone ? (TS.store.phoneWarranty || 'Company warranty') : A.warrantyTag() });
 
     const STOCK = { 'in-stock': 'In stock', 'out-of-stock': 'Out of stock', 'pre-order': 'Pre-order' };
-    const cartName = isPhone ? p.name : brandName + ' ' + p.name;
-    const ask = 'Hi TeleStore, I\'m interested in the ' + cartName + (choice ? ' (' + choice + ')' : '') + '.';
+    const ask = 'Hi TeleStore, I\'m interested in the ' + line.name + (choice ? ' (' + choice + ')' : '') + '.';
     const more = TS.products.filter((x) => x.kind === p.kind && x.brand === p.brand && x.slug !== p.slug).slice(0, 4);
 
     return {
@@ -365,7 +357,7 @@ class Component extends DCLogic {
       drawPhone: !photos.length && isPhone && (p.look || {}).shape !== 'fold',
       drawFold: !photos.length && isPhone && (p.look || {}).shape === 'fold',
       drawIcon: !photos.length && !isPhone,
-      look, icon: isPhone ? '' : (A.icons[p.icon] || A.icons.charger),
+      look, icon: card.icon,
       hasThumbs: photos.length > 1,
       thumbs: top.map(({ src, fill }, i) => ({ src, fit: fill ? 'pp-thumb--fill' : '', n: i + 1, pressed: i === pi ? 'true' : 'false', pick: () => this.setState({ photo: i }) })),
       forSale: !p.retired,
@@ -378,7 +370,7 @@ class Component extends DCLogic {
       hasOptions: options.length > 0,
       options: options.map((o, i) => ({ label: o, pressed: i === oi ? 'true' : 'false', pick: () => this.setState({ option: i }) })),
       canAdd: p.stock !== 'out-of-stock',
-      cartId: p.slug + (choice ? '|' + choice : ''), cartName, choice, cartCat: isPhone ? 'phone' : 'accessory',
+      cart: line,
       askHref: TS.view.wa + '?text=' + encodeURIComponent(ask),
       askLabel: p.stock === 'out-of-stock' ? 'Ask when it’s back' : 'Ask on WhatsApp',
       specs,
@@ -387,11 +379,8 @@ class Component extends DCLogic {
       aboutPhotos: aboutPhotos.map((src, i) => ({ src, alt: p.name + (i === 0 && pick.colour ? ' in ' + pick.colour : '') + ', detail ' + (i + 1) })),
       aboutClass: aboutPhotos.length ? 'pp-about--n' + aboutPhotos.length : 'pp-about--text',
       hasMore: more.length > 0,
-      // each card shows the Product's main photo: its first colour's photo, else its own first photo
-      more: more.map((x) => {
-        const c = (x.colours || []).find((k) => k.photos && k.photos.length);
-        return { name: x.name, price: lib.priceLabel(x), href: lib.productHref(x), photo: c ? c.photos[0] : (x.photos || [])[0] || '' };
-      })
+      // the same Product cards as everywhere else (assets/ts-lib.js productCard)
+      more: more.map((x) => lib.productCard(x, TS))
     };
   }
 }

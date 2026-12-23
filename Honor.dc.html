@@ -553,8 +553,8 @@ class Component extends DCLogic {
     const lib = window.TSLib;
     const PHONES = window.TS.products.filter((p) => p.kind === 'phone' && p.brand === 'honor');
     const SLIDES = PHONES.filter((p) => p.brandHero).sort((a, b) => a.brandHero.order - b.brandHero.order)
-      .map((p) => Object.assign(lib.phoneCard(p), { tagline: p.brandHero.tagline }));
-    const LINEUP = PHONES.map(lib.phoneCard);
+      .map((p) => Object.assign(lib.productCard(p, window.TS), { tagline: p.brandHero.tagline }));
+    const LINEUP = PHONES.map((p) => lib.productCard(p, window.TS));
     this.slideCount = SLIDES.length;
     // "Why buy at TeleStore": the words are page text (content/pages.json phones.perks); icons and tints stay here
     const PERK_LOOK = [

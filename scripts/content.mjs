@@ -33,7 +33,8 @@ export function productMeta(p, store, base) {
   const price = lib.priceLabel(p);
   const sentence = (s) => (/[.!?]$/.test(s) ? s : s + '.');
   const lead = p.tagline ? sentence(p.tagline) : p.name + ' at ' + store.name + '.';
-  const photo = (p.photos || [])[0] || ((p.colours || []).find((x) => (x.photos || []).length) || { photos: [] }).photos[0] || '';
+  // the photo the Product page opens with, as its Product card shows (assets/ts-lib.js choice)
+  const photo = lib.choice(p).photo;
   return {
     title: p.name + ' | ' + store.name,
     description: lead + ' ' + sentence(price),

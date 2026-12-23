@@ -80,6 +80,14 @@ _Avoid_: unpublished, pending
 The page for one phone or accessory, at its own address, showing its photos, description, specs, prices and Stock status.
 _Avoid_: detail page, PDP
 
+**Product card**:
+The small tile that shows one Product in a list: its main photo (or, without one, the drawn phone or the accessory's icon), name, the Default choice's price, a link to its Product page and Add to cart. Every page that lists Products shows the same Product card.
+_Avoid_: tile, listing, item card
+
+**Default choice**:
+The colour, storage and option a Product page opens with: the first of each, in the order the Editor set in the Content portal. A Product card shows its photo and price and adds it to the Cart, so a card and an untouched Product page add the same Cart line.
+_Avoid_: default configuration, preset
+
 **Stock status**:
 Whether a product can be bought now: In stock, Out of stock or Pre-order. Set by hand, with no quantities.
 _Avoid_: availability, inventory
