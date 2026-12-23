@@ -163,7 +163,9 @@ test('every Phone brand address opens the Phone brand page, on Vercel and in the
   const read = (f) => JSON.parse(fs.readFileSync(path.join(ROOT, f), 'utf8'));
   const addresses = read('content/phone-brands.json').map((b) => b.page).filter(Boolean);
   for (const old of ['/iphone', '/samsung', '/honor']) assert.ok(addresses.includes(old), old + ' keeps working');
-  for (const file of ['vercel.json', 'serve.json']) {
+  // serve.json is only for the local preview: .vercelignore keeps it off Vercel, where this test also runs
+  const files = ['vercel.json', 'serve.json'].filter((f) => f === 'vercel.json' || fs.existsSync(path.join(ROOT, f)));
+  for (const file of files) {
     const { rewrites } = read(file);
     for (const page of addresses) {
       assert.equal((rewrites.find((r) => r.source === page) || {}).destination, '/PhoneBrand.dc.html', page + ' in ' + file);
