@@ -1,12 +1,12 @@
 # Products to fix
 
-Checked against the product files on 2026-12-24. 96 products in all: 53 of the 94 on show are incomplete, and the ones in section 5 only need a detail confirmed.
+Checked against the product files on 2026-12-24. 96 products in all: 20 of the 61 on show are incomplete, and the ones in section 5 only need a detail confirmed.
 When a product is fixed, change its `[ ]` to `[x]` or delete the row.
 
 | Section | Problem | Products |
 |---|---|---|
 | 1 | Real product with no photo or details | 1 |
-| 2 | Sample accessories: no photo, price, model or details | 33 |
+| 2 | Sample accessories, now hidden: no photo, price, model or details | 35 |
 | 3 | Samsung and HONOR phones: no photo, price or description | 13 |
 | 4 | iPhones: no price | 6 |
 | 5 | Complete, but something is a guess or a photo is weak | see list |
@@ -15,11 +15,9 @@ When a product is fixed, change its `[ ]` to `[x]` or delete the row.
 
 - [ ] **AIBIMY MY739BT Bluetooth Speaker** (Rs 5,900), `/product/aibimy-my739bt-speaker`. The model was not found anywhere online; MY239BT exists, so the number may be a typo. Needed: the model number from the box, or a clear photo.
 
-## 2. Sample accessories
+## 2. Sample accessories (hidden)
 
-Made-up entries from the original design. The site shows an icon, `[MODEL]` and `[PRICE]`. For each: give the real model and price, or hide it.
-
-Hidden on 2026-12-24: the JBL Portable Bluetooth speaker and the JBL Party speaker.
+Made-up entries from the original design, all hidden on 2026-12-24. To bring one back: give it a real model, price and photo, then switch off Retired in the portal. Cases & Protection, Power Banks, Earbuds & Audio and Smart Watches have no products until then.
 
 ### Chargers & Cables (6)
 
@@ -48,6 +46,13 @@ Hidden on 2026-12-24: the JBL Portable Bluetooth speaker and the JBL Party speak
 | [ ] | oraimo | Wireless earbuds | `/product/oraimo-wireless-earbuds` |
 | [ ] | JBL | Over-ear headphones | `/product/jbl-over-ear-headphones` |
 | [ ] | oraimo | Wired earphones | `/product/oraimo-wired-earphones` |
+
+### BT Speakers (2)
+
+| Done | Brand | Product | Address |
+|---|---|---|---|
+| [ ] | JBL | Portable Bluetooth speaker | `/product/jbl-portable-speaker` |
+| [ ] | JBL | Party speaker | `/product/jbl-party-speaker` |
 
 ### Cases & Protection (7)
 

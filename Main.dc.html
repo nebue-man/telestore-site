@@ -350,7 +350,7 @@ class Component extends DCLogic {
       ].map((c, i) => { const t = window.TS.pages.home.departments[i] || {}; return Object.assign(c, { eyebrow: t.eyebrow, title: t.title, desc: t.text }); }),
       // shop sections: placeholders until TeleStore sends real stock, models and prices
       // accessories: the accessories marked showOnHome in content/products/, filtered by Accessory category
-      accChips: chips([["all", "All"]].concat(ACC.categories.map(c => [c.slug, c.name]))),
+      accChips: chips([["all", "All"]].concat(ACC.categoriesIn(ACC.products.filter(p => p.home)).map(c => [c.slug, c.name]))),
       shopAcc: ACC.products.filter(c => c.home).map(c => Object.assign({}, c, { chip: c.category, chipLabel: c.catName, title: c.cart.name, detail: c.model || '[BRAND / MODEL]' })),
       // phones: the phones marked showOnHome in content/products/, filtered by Phone brand
       phoneChips: chips([['all', 'All']].concat(PHONE_CHIPS.filter(([key]) => shopPhones.some(p => p.chip === key)))),

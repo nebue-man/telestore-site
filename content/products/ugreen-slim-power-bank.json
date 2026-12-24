@@ -20,6 +20,6 @@
   "stock": "in-stock",
   "isNew": false,
   "showOnHome": false,
-  "retired": false,
+  "retired": true,
   "order": 1025
 }
