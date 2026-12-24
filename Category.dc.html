@@ -167,7 +167,7 @@ a{color:#1d6590}a:hover{color:#155074}
 
     <section class="ax-panel" aria-labelledby="more-h">
       <h2 class="ax-h2" id="more-h">{{ site.pages.category.moreTitle }}</h2>
-      <ul class="ax-cats ax-cats--more">
+      <ul class="ax-cats">
         <sc-for list="{{ more }}" as="c" hint-placeholder-count="6">
           <li><a class="ax-cat" href="{{ c.href }}"><img class="ax-cat-art" src="{{ c.art }}" alt="" width="104" height="104"><span class="ax-cat-name">{{ c.name }}</span></a></li>
         </sc-for>
@@ -263,7 +263,7 @@ class Component extends DCLogic {
       hasItems: shown.length > 0,
       noItems: shown.length === 0,
       wa: A.whatsapp,
-      more: A.categories.filter(c => c.slug !== cat.slug).map(c => ({ name: c.name, art: c.art, href: '/accessories/' + c.slug }))
+      more: A.categoriesIn(A.products).filter(c => c.slug !== cat.slug).map(c => ({ name: c.name, art: c.art, href: '/accessories/' + c.slug }))
     };
   }
 }

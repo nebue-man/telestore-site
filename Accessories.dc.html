@@ -342,8 +342,8 @@ class Component extends DCLogic {
     ];
     const TOGETHER = window.TS.pages.shared.together.map((t, i) => Object.assign({ icon: TOGETHER_ICONS[i % TOGETHER_ICONS.length] }, t));
     return {
-      cats: A.categories.map(c => ({ name: c.name, art: c.art, href: "/accessories/" + c.slug })),
-      brands: A.brands.map(b => ({ name: b.name, logo: b.logo || false, noLogo: !b.logo, href: "/brands#" + b.slug })),
+      cats: A.categoriesIn(A.products).map(c => ({ name: c.name, art: c.art, href: "/accessories/" + c.slug })),
+      brands: A.brandsIn(A.products).map(b => ({ name: b.name, logo: b.logo || false, noLogo: !b.logo, href: "/brands#" + b.slug })),
       slidesData0: blueScreen,
       together: TOGETHER.map((t, i) => ({
         title: t.title, text: t.text, open: st.open === i,

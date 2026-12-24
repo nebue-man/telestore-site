@@ -5,8 +5,7 @@
 .vh{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- Accessory category cards ("Choose your extras.", "More accessories") ---------- */
-.ax-cats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
-.ax-cats--more{grid-template-columns:repeat(6,minmax(0,1fr))}
+.ax-cats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:14px;margin:0;padding:0;list-style:none}
 .ax-cat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:200px;padding:20px 12px;border-radius:22px;background:#f5f8fb;border:2px solid #e3e9f0;color:#0f1b2d;text-align:center;text-decoration:none;transition:transform .25s ease,background-color .25s ease,border-color .25s ease,box-shadow .25s ease}
 .ax-cat:hover,.ax-cat:focus-visible{transform:translateY(-3px);background:#ffffff;border-color:#0f1b2d;box-shadow:0 16px 30px rgba(15,40,80,.12);color:#0f1b2d;text-decoration:none}
 .ax-cat:focus-visible{outline:3px solid #1d6590;outline-offset:2px}
@@ -128,7 +127,7 @@
 
 /* ---------- tablet: card rows become swipe rows ---------- */
 @media (max-width:1100px){
-  .ax-cats,.ax-cats--more,.ax-brands{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px;margin:-4px -2px -10px}
+  .ax-cats,.ax-brands{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px;margin:-4px -2px -10px}
   .ax-cats::-webkit-scrollbar,.ax-brands::-webkit-scrollbar{display:none}
   .ax-cats > li,.ax-brands > li{flex:none;scroll-snap-align:start}
   .ax-cats > li{width:168px}

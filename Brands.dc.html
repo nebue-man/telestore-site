@@ -292,8 +292,8 @@ class Component extends DCLogic {
       heroAll: !b,
       heroBrand: !!b,
       // 5 rows of 8 tiles; each row starts 5 brands on, so any two neighbouring rows hold every brand
-      wall: (logos => Array.from({ length: 40 }, (_, i) => logos[(i % 8 + Math.floor(i / 8) * 5) % logos.length]))(A.brands.filter(x => x.logo)),
-      picker: [{ slug: 'all', name: 'All brands', logo: '' }].concat(A.brands).map(x => ({
+      wall: (logos => Array.from({ length: 40 }, (_, i) => logos[(i % 8 + Math.floor(i / 8) * 5) % logos.length]))(A.brandsIn(A.products).filter(x => x.logo)),
+      picker: [{ slug: 'all', name: 'All brands', logo: '' }].concat(A.brandsIn(A.products)).map(x => ({
         name: x.name, logo: x.logo || false, noLogo: !x.logo,
         pressed: st.brand === x.slug ? 'true' : 'false',
         pick: () => this.pickBrand(x.slug)
@@ -311,7 +311,7 @@ class Component extends DCLogic {
       hasItems: shown.length > 0,
       noItems: shown.length === 0,
       wa: A.whatsapp,
-      more: A.categories.map(c => ({ name: c.name, art: c.art, href: '/accessories/' + c.slug }))
+      more: A.categoriesIn(A.products).map(c => ({ name: c.name, art: c.art, href: '/accessories/' + c.slug }))
     };
   }
 }
