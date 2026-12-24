@@ -1,0 +1,88 @@
+{
+  "slug": "soundcore-select-4-go",
+  "kind": "accessory",
+  "sample": false,
+  "name": "Select 4 Go Bluetooth Speaker",
+  "brand": "soundcore",
+  "category": "bt-speakers",
+  "type": "Portable",
+  "model": "Select 4 Go",
+  "icon": "speaker",
+  "tagline": "A pocket-size waterproof speaker that floats and plays for up to 20 hours.",
+  "description": "A small 5 W Bluetooth speaker from soundcore by Anker, with a strap to clip it to a bag, bike or shower rail.\n\nIt is rated IP67, so it keeps out dust, can go 1 m under water for 30 minutes, and floats. Two Select 4 Go speakers can be paired for stereo sound; both need to be the same version.",
+  "highlights": [
+    {
+      "value": "20 h",
+      "label": "playtime"
+    },
+    {
+      "value": "IP67",
+      "label": "waterproof, dustproof"
+    },
+    {
+      "value": "5 W",
+      "label": "output"
+    },
+    {
+      "value": "Floats",
+      "label": "on water"
+    }
+  ],
+  "worksWith": "iPhone, Android phones, tablets, laptops and other Bluetooth devices",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/soundcore-select-4-go/hero-1.webp",
+    "/assets/products/soundcore-select-4-go/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/soundcore-select-4-go/detail-1.webp",
+    "/assets/products/soundcore-select-4-go/detail-2.webp"
+  ],
+  "colours": [
+    {
+      "name": "Blue",
+      "hex": "#1f5fa8",
+      "photos": [
+        "/assets/products/soundcore-select-4-go/blue.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 9000
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Output",
+      "value": "5 W"
+    },
+    {
+      "label": "Playtime",
+      "value": "Up to 20 hours"
+    },
+    {
+      "label": "Charging time",
+      "value": "4.5 hours"
+    },
+    {
+      "label": "Water and dust",
+      "value": "IP67, 1 m for 30 minutes"
+    },
+    {
+      "label": "Stereo pairing",
+      "value": "Yes, with another Select 4 Go of the same version"
+    },
+    {
+      "label": "Weight",
+      "value": "264 g"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 932
+}

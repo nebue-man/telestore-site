@@ -1,0 +1,99 @@
+{
+  "slug": "aibimy-my244bt-speaker",
+  "kind": "accessory",
+  "sample": false,
+  "name": "MY244BT Bluetooth Speaker",
+  "brand": "aibimy",
+  "category": "bt-speakers",
+  "type": "Portable",
+  "model": "MY244BT",
+  "icon": "speaker",
+  "tagline": "A 20 W water-resistant speaker with 6 to 8 hours of music.",
+  "description": "A portable 20 W Bluetooth speaker from AIBIMY, rated IPX6 against splashes and water jets.\n\nIt plays for 6 to 8 hours on a charge. Music can come over Bluetooth, from a USB drive or memory card, or through the AUX cable in the box. Two of these speakers can be paired to play together.",
+  "highlights": [
+    {
+      "value": "20 W",
+      "label": "output"
+    },
+    {
+      "value": "6–8 h",
+      "label": "playtime"
+    },
+    {
+      "value": "IPX6",
+      "label": "water resistant"
+    },
+    {
+      "value": "TWS",
+      "label": "pairs two speakers"
+    }
+  ],
+  "worksWith": "iPhone, Android phones, tablets, laptops and other Bluetooth devices",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/aibimy-my244bt-speaker/hero-1.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/aibimy-my244bt-speaker/detail-1.webp",
+    "/assets/products/aibimy-my244bt-speaker/detail-2.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/aibimy-my244bt-speaker/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 8900
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Output",
+      "value": "20 W"
+    },
+    {
+      "label": "Playtime",
+      "value": "6 to 8 hours"
+    },
+    {
+      "label": "Battery",
+      "value": "2 × 1500 mAh"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.3, range 10 to 15 m"
+    },
+    {
+      "label": "Water resistance",
+      "value": "IPX6"
+    },
+    {
+      "label": "Inputs",
+      "value": "Bluetooth, USB, memory card (TF), AUX"
+    },
+    {
+      "label": "Size",
+      "value": "110 × 110 × 148 mm"
+    },
+    {
+      "label": "Weight",
+      "value": "580 g"
+    },
+    {
+      "label": "In the box",
+      "value": "Speaker, charging cable, AUX cable, manual"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 930
+}

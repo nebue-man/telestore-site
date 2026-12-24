@@ -1,0 +1,32 @@
+{
+  "slug": "aibimy-my739bt-speaker",
+  "kind": "accessory",
+  "sample": false,
+  "name": "MY739BT Bluetooth Speaker",
+  "brand": "aibimy",
+  "category": "bt-speakers",
+  "type": "Portable",
+  "model": "MY739BT",
+  "icon": "speaker",
+  "tagline": "A Bluetooth speaker from AIBIMY.",
+  "description": "",
+  "highlights": [],
+  "worksWith": "iPhone, Android phones, tablets, laptops and other Bluetooth devices",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 5900
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 931
+}

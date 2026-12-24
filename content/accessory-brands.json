@@ -141,5 +141,24 @@
     ],
     "text": "white",
     "logo": "/assets/brands/joyroom.png"
+  },
+  {
+    "slug": "aibimy",
+    "name": "AIBIMY",
+    "colours": [
+      "#e95306",
+      "#000000"
+    ],
+    "text": "dark",
+    "logo": "/assets/brands/aibimy.png"
+  },
+  {
+    "slug": "soundcore",
+    "name": "soundcore",
+    "colours": [
+      "#17bbef"
+    ],
+    "text": "dark",
+    "logo": "/assets/brands/soundcore.svg"
   }
 ]

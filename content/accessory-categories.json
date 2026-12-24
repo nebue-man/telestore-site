@@ -18,12 +18,22 @@
     "name": "Earbuds & Audio",
     "art": "/assets/icons/categories/earbuds-audio.svg",
     "gradient": "linear-gradient(120deg,#fff4e6 0%,#ffe8cc 50%,#ffdeeb 100%)",
-    "description": "Wireless earbuds, Bluetooth speakers, headphones and wired earphones.",
+    "description": "Wireless earbuds, headphones and wired earphones.",
     "types": [
       "Earbuds",
-      "Speakers",
       "Headphones",
       "Wired"
+    ]
+  },
+  {
+    "slug": "bt-speakers",
+    "name": "BT Speakers",
+    "art": "/assets/icons/categories/bt-speakers.svg",
+    "gradient": "linear-gradient(120deg,#fff0e6 0%,#ffe3d3 45%,#d0ebff 100%)",
+    "description": "Bluetooth speakers for home, travel and parties.",
+    "types": [
+      "Portable",
+      "Party"
     ]
   },
   {

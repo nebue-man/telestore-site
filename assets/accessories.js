@@ -2,7 +2,7 @@
    The accessories themselves, the Accessory categories and the Accessory brands are content:
    content/products/*.json (kind "accessory"), content/accessory-categories.json and
    content/accessory-brands.json. The build turns them into window.TS (assets/content.js), which
-   must load before this file. Read by the Accessories page, the five category pages
+   must load before this file. Read by the Accessories page, the six category pages
    (Category.dc.html), the Brands page (Brands.dc.html) and the Home "Everything your phone needs" grid. */
 (function () {
   'use strict';
