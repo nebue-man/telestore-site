@@ -1,0 +1,91 @@
+{
+  "slug": "xo-ce05-usbc-charger-kit",
+  "kind": "accessory",
+  "sample": false,
+  "name": "CE05 30W Charger Kit with Type-C Cable",
+  "brand": "xo",
+  "category": "chargers-cables",
+  "type": "Charger kits",
+  "model": "CE05",
+  "icon": "charger",
+  "tagline": "A see-through 30 W GaN charger with two ports and a Type-C cable.",
+  "description": "A small GaN fast charger from XO with a see-through body, sold with a USB-C to USB-C cable. The USB-C port gives up to 30 W and the USB-A port up to 18 W.\n\nWith both ports in use, they share 20 W.",
+  "highlights": [
+    {
+      "value": "30 W",
+      "label": "USB-C"
+    },
+    {
+      "value": "18 W",
+      "label": "USB-A"
+    },
+    {
+      "value": "GaN",
+      "label": "technology"
+    },
+    {
+      "value": "Cable",
+      "label": "included"
+    }
+  ],
+  "worksWith": "Android phones, iPhone 15 and later, iPads and other USB-C devices",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/xo-ce05-usbc-charger-kit/hero-1.webp",
+    "/assets/products/xo-ce05-usbc-charger-kit/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/xo-ce05-usbc-charger-kit/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "Brown",
+      "hex": "#5a4a3f",
+      "photos": [
+        "/assets/products/xo-ce05-usbc-charger-kit/brown.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 1500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Ports",
+      "value": "1 × USB-C, 1 × USB-A"
+    },
+    {
+      "label": "USB-C",
+      "value": "Up to 30 W (PD)"
+    },
+    {
+      "label": "USB-A",
+      "value": "Up to 18 W (QC)"
+    },
+    {
+      "label": "Both ports",
+      "value": "20 W in total"
+    },
+    {
+      "label": "In the box",
+      "value": "Charger and USB-C to USB-C cable"
+    },
+    {
+      "label": "Size",
+      "value": "68 × 30 × 30 mm"
+    },
+    {
+      "label": "Weight",
+      "value": "42 g"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 948
+}

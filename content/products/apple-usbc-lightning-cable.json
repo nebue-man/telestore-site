@@ -1,25 +1,69 @@
 {
   "slug": "apple-usbc-lightning-cable",
   "kind": "accessory",
-  "sample": true,
-  "name": "USB-C to Lightning cable",
+  "sample": false,
+  "name": "USB-C to Lightning Cable (Original)",
   "brand": "apple",
   "category": "chargers-cables",
   "type": "Cables",
-  "model": "",
+  "model": "USB-C to Lightning Cable (1 m)",
   "icon": "cable",
-  "tagline": "",
-  "description": "",
-  "worksWith": "",
+  "tagline": "Apple's own cable for Lightning iPhones.",
+  "description": "The Apple USB-C to Lightning cable, 1 m long. It charges and syncs an iPhone, iPad or AirPods with a Lightning port, and fast charges iPhone 8 to iPhone 14 with a 20 W or stronger USB-C charger.\n\nThe charger is sold separately.",
+  "highlights": [
+    {
+      "value": "1 m",
+      "label": "cable length"
+    },
+    {
+      "value": "USB-C",
+      "label": "to Lightning"
+    },
+    {
+      "value": "Original",
+      "label": "Apple"
+    }
+  ],
+  "worksWith": "iPhone 14 and earlier, AirPods and iPads with a Lightning port. Plugs into a USB-C charger or computer",
   "photos": [],
-  "colours": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/apple-usbc-lightning-cable/detail-1.webp",
+    "/assets/products/apple-usbc-lightning-cable/detail-2.webp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/apple-usbc-lightning-cable/white.webp"
+      ]
+    }
+  ],
   "storage": [],
-  "prices": [],
+  "prices": [
+    {
+      "priceLkr": 3000
+    }
+  ],
   "specs": {},
-  "extraSpecs": [],
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-C to Lightning"
+    },
+    {
+      "label": "Length",
+      "value": "1 m"
+    },
+    {
+      "label": "Function",
+      "value": "Charging and data"
+    }
+  ],
   "stock": "in-stock",
   "isNew": false,
   "showOnHome": true,
-  "retired": true,
-  "order": 1004
+  "retired": false,
+  "order": 958
 }

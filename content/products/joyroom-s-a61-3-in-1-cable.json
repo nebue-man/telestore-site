@@ -1,0 +1,88 @@
+{
+  "slug": "joyroom-s-a61-3-in-1-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "S-A61 3-in-1 Type-C Charging Cable",
+  "brand": "joyroom",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "S-A61",
+  "icon": "cable",
+  "tagline": "One cable for Type-C, Lightning and Micro-USB.",
+  "description": "A 1.2 m charging cable from JOYROOM's OmniGo series. It plugs into a USB-C charger and splits into three plugs: Type-C, Lightning and Micro-USB.\n\nIt can charge three devices at the same time, with up to 3.5 A in total.",
+  "highlights": [
+    {
+      "value": "3-in-1",
+      "label": "plugs"
+    },
+    {
+      "value": "3.5 A",
+      "label": "in total"
+    },
+    {
+      "value": "1.2 m",
+      "label": "cable length"
+    }
+  ],
+  "worksWith": "iPhones, Android phones, earbuds, power banks and other devices with Type-C, Lightning or Micro-USB. Plugs into a USB-C charger",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/joyroom-s-a61-3-in-1-cable/detail-1.webp",
+    "/assets/products/joyroom-s-a61-3-in-1-cable/detail-2.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/joyroom-s-a61-3-in-1-cable/black.webp"
+      ]
+    },
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/joyroom-s-a61-3-in-1-cable/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 3200
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-C to Type-C, Lightning and Micro-USB"
+    },
+    {
+      "label": "Length",
+      "value": "1.2 m (0.9 m + 0.3 m)"
+    },
+    {
+      "label": "Type-C",
+      "value": "Up to 3 A"
+    },
+    {
+      "label": "Lightning",
+      "value": "Up to 2.4 A"
+    },
+    {
+      "label": "Micro-USB",
+      "value": "Up to 2 A"
+    },
+    {
+      "label": "Jacket",
+      "value": "PVC"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 957
+}

@@ -1,0 +1,81 @@
+{
+  "slug": "joyroom-s-a56-usbc-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "S-A56 60W Type-C to Type-C Cable",
+  "brand": "joyroom",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "S-A56",
+  "icon": "cable",
+  "tagline": "A 60 W cable with a 90° plug, made for gaming.",
+  "description": "A 1.2 m cable from JOYROOM's EnjoyX series. The phone plug is turned 90°, so the cable stays out of your hand when you play games or watch videos. It has a zinc alloy plug and a braided nylon jacket. It has a USB-C plug on both ends and carries up to 60 W.",
+  "highlights": [
+    {
+      "value": "60 W",
+      "label": "fast charging"
+    },
+    {
+      "value": "90°",
+      "label": "phone plug"
+    },
+    {
+      "value": "1.2 m",
+      "label": "cable length"
+    },
+    {
+      "value": "Braided",
+      "label": "nylon"
+    }
+  ],
+  "worksWith": "Android phones, iPhone 15 and later, iPads and laptops with a USB-C port. Plugs into a USB-C charger or computer",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/joyroom-s-a56-usbc-cable/detail-1.webp",
+    "/assets/products/joyroom-s-a56-usbc-cable/detail-2.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/joyroom-s-a56-usbc-cable/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 3500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-C to USB-C, one plug at 90°"
+    },
+    {
+      "label": "Length",
+      "value": "1.2 m"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 60 W (PD)"
+    },
+    {
+      "label": "Data transfer",
+      "value": "Up to 480 Mbps"
+    },
+    {
+      "label": "Material",
+      "value": "Zinc alloy and braided nylon"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 955
+}

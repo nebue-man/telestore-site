@@ -1,0 +1,78 @@
+{
+  "slug": "denmen-d01l-lightning-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "D01L USB to Lightning Cable",
+  "brand": "denmen",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "D01L",
+  "icon": "cable",
+  "tagline": "An everyday 1 m charging cable for Lightning iPhones.",
+  "description": "A 1 m USB-A to Lightning cable from DENMEN for charging and syncing iPhones, iPads and AirPods with a Lightning port. It carries up to 2.4 A, with gold-plated pins and a soft PVC jacket.",
+  "highlights": [
+    {
+      "value": "2.4 A",
+      "label": "charging"
+    },
+    {
+      "value": "1 m",
+      "label": "cable length"
+    }
+  ],
+  "worksWith": "iPhone 14 and earlier, AirPods and iPads with a Lightning port. Plugs into a USB-A charger or computer",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/denmen-d01l-lightning-cable/hero-1.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/denmen-d01l-lightning-cable/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/denmen-d01l-lightning-cable/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 650
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-A to Lightning"
+    },
+    {
+      "label": "Length",
+      "value": "1 m"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 2.4 A"
+    },
+    {
+      "label": "Cable",
+      "value": "PVC, 3.5 mm thick, 100 copper strands"
+    },
+    {
+      "label": "Plugs",
+      "value": "Gold-plated pins"
+    },
+    {
+      "label": "Function",
+      "value": "Charging and data"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 963
+}

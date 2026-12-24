@@ -1,0 +1,79 @@
+{
+  "slug": "joyroom-s-a9-usbc-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "S-A9 USB to Type-C Cable",
+  "brand": "joyroom",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "S-A9",
+  "icon": "cable",
+  "tagline": "A soft, strong 3 A cable for everyday charging.",
+  "description": "A 1 m cable from JOYROOM's Long-Lasting series, with a soft, flexible PVC jacket and stronger joints at the plugs. It connects USB-A to Type-C, charges at up to 3 A and moves files at up to 480 Mbps.",
+  "highlights": [
+    {
+      "value": "3 A",
+      "label": "charging"
+    },
+    {
+      "value": "1 m",
+      "label": "cable length"
+    }
+  ],
+  "worksWith": "Android phones, iPhone 15 and later and other USB-C devices. Plugs into a USB-A charger or computer",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/joyroom-s-a9-usbc-cable/hero-1.webp"
+  ],
+  "detailPhotos": [],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/joyroom-s-a9-usbc-cable/black.webp"
+      ]
+    },
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/joyroom-s-a9-usbc-cable/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 1500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-A to Type-C"
+    },
+    {
+      "label": "Length",
+      "value": "1 m"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 3 A"
+    },
+    {
+      "label": "Data transfer",
+      "value": "Up to 480 Mbps"
+    },
+    {
+      "label": "Jacket",
+      "value": "PVC"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 950
+}

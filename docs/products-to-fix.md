@@ -1,12 +1,12 @@
 # Products to fix
 
-Checked against the product files on 2026-12-24. 128 products in all: 20 of the 93 on show are incomplete, and the ones in section 5 only need a detail confirmed.
+Checked against the product files on 2026-12-24. 140 products in all: 21 of the 106 on show are incomplete, and the ones in section 5 only need a detail confirmed.
 When a product is fixed, change its `[ ]` to `[x]` or delete the row.
 
 | Section | Problem | Products |
 |---|---|---|
 | 1 | Real product with no photo or details | 1 |
-| 2 | Sample accessories, now hidden: no photo, price, model or details | 35 |
+| 2 | Sample accessories, now hidden: no photo, price, model or details | 34 |
 | 3 | Samsung and HONOR phones: no photo, price or description | 13 |
 | 4 | iPhones: no price | 6 |
 | 5 | Complete, but something is a guess or a photo is weak | see list |
@@ -19,12 +19,11 @@ When a product is fixed, change its `[ ]` to `[x]` or delete the row.
 
 Made-up entries from the original design, all hidden on 2026-12-24. To bring one back: give it a real model, price and photo, then switch off Retired in the portal. Cases & Protection has no products until then.
 
-### Chargers & Cables (5)
+### Chargers & Cables (4)
 
 | Done | Brand | Product | Address |
 |---|---|---|---|
 | [ ] | UGREEN | USB-C to USB-C cable | `/product/ugreen-usbc-cable` |
-| [ ] | Apple | USB-C to Lightning cable | `/product/apple-usbc-lightning-cable` |
 | [ ] | Baseus | Braided USB-C cable | `/product/baseus-braided-usbc-cable` |
 | [ ] | Belkin | Wireless charging pad | `/product/belkin-wireless-pad` |
 | [ ] | Anker | Magnetic wireless charger | `/product/anker-magnetic-wireless` |
@@ -142,7 +141,7 @@ Photos, description and specs are done. Needed: price, and confirmation that the
 - [ ] **XO cables** (NB280, NB251, Q282A, Q282B, Q273): do the listed colours match the stock?
 - [ ] **Anker 322 cables**: 1.8 m versions are listed. Is that the length in stock?
 - [ ] **LDNIO LC341i cable**: only beige is listed. Is that the colour in stock?
-- [ ] **DENMEN D01 cables**: which colours are in stock? The D01L (USB to Lightning, Rs 650) is held back and not on the site; the order wrote it as D01T, so confirm the model.
+- [ ] **DENMEN D01 cables**: which colours are in stock? The USB to Lightning cable (Rs 650) is listed as D01L, though both orders wrote D01T. Check the box.
 - [ ] **JOYROOM JR-W050 power bank** (Rs 13,500): the order gave no model. The JR-W050 was chosen on 2026-12-24 as the first JOYROOM 20 W magnetic model not already on the list. Check the box.
 - [ ] **WiWU Snap Cube power bank** (Rs 10,500): the order gave no model. The Snap Cube was chosen on 2026-12-24 because a local shop sells it at Rs 10,490; other shops ask about Rs 7,400. Check the box. Its photos come from shops, as WiWU's site no longer shows it.
 - [ ] **XO PB309 power bank**: the maker has only one photo, in white, and no spec sheet.
@@ -153,3 +152,8 @@ Photos, description and specs are done. Needed: price, and confirmation that the
 - [ ] **XO G32, G27, J10, CC48 and CC60**: do the listed colours match the stock? The J10 also comes in White, with no clean photo.
 - [ ] **XO J10 smart watch**: the box says 2.01" AMOLED, the maker's sheet says 2.04" IPS. The box was followed.
 - [ ] **XO CC60 car charger**: does it come with a USB-C cable? The page does not promise one.
+- [ ] **XO L137 charger kit**: the order gave no price, so the page shows none. Needed: the price.
+- [ ] **XO CE05 charger kit** (Rs 1,500): the order said "XO ACE USB Charger with Type C Cable (C5)"; CE05 is a guess, and Rs 1,500 is low for a 30 W charger. The photos show a European two-pin plug. Check the box.
+- [ ] **Apple cables** (Rs 3,000 and Rs 3,500): the order said "ORG", so they are listed as original Apple cables. Confirm they are genuine; if not, the name, brand and photos must change.
+- [ ] **JOYROOM S-A9 and S-A61 cables**: listed in Black and White. Which colours are in stock?
+- [ ] **XO NB280 cable**: the page also offers a Micro USB version at Rs 850, which is not in the newest list. Is it still sold?

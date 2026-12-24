@@ -1,0 +1,76 @@
+{
+  "slug": "apple-60w-usbc-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "60W USB-C to USB-C Cable (Original)",
+  "brand": "apple",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "60W USB-C Charge Cable (1 m)",
+  "icon": "cable",
+  "tagline": "Apple's own woven USB-C cable for iPhone 15 and later.",
+  "description": "The Apple 60 W USB-C charge cable, 1 m long, with a woven jacket and a USB-C plug on both ends. It charges and syncs iPhone 15 and later, iPads, AirPods and MacBooks.\n\nThe charger is sold separately.",
+  "highlights": [
+    {
+      "value": "60 W",
+      "label": "charging"
+    },
+    {
+      "value": "1 m",
+      "label": "cable length"
+    },
+    {
+      "value": "Original",
+      "label": "Apple"
+    }
+  ],
+  "worksWith": "iPhone 15 and later, iPads, AirPods and MacBooks with a USB-C port. Plugs into a USB-C charger or computer",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/apple-60w-usbc-cable/detail-1.webp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/apple-60w-usbc-cable/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 3500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-C to USB-C"
+    },
+    {
+      "label": "Length",
+      "value": "1 m"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 60 W"
+    },
+    {
+      "label": "Data transfer",
+      "value": "USB 2.0, up to 480 Mbps"
+    },
+    {
+      "label": "Jacket",
+      "value": "Woven"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 959
+}

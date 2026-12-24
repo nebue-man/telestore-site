@@ -1,0 +1,79 @@
+{
+  "slug": "joyroom-s-a45-usbc-lightning-cable",
+  "kind": "accessory",
+  "sample": false,
+  "name": "S-A45 30W Type-C to Lightning Cable",
+  "brand": "joyroom",
+  "category": "chargers-cables",
+  "type": "Cables",
+  "model": "S-A45",
+  "icon": "cable",
+  "tagline": "A braided fast-charging cable for Lightning iPhones.",
+  "description": "A 1 m cable from JOYROOM's Ben series, with a braided nylon jacket made to last more than 10,000 bends. It connects USB-C to Lightning and carries up to 30 W.",
+  "highlights": [
+    {
+      "value": "30 W",
+      "label": "fast charging"
+    },
+    {
+      "value": "1 m",
+      "label": "cable length"
+    },
+    {
+      "value": "Braided",
+      "label": "nylon"
+    }
+  ],
+  "worksWith": "iPhone 14 and earlier, AirPods and iPads with a Lightning port. Plugs into a USB-C charger or computer",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/joyroom-s-a45-usbc-lightning-cable/hero-1.webp",
+    "/assets/products/joyroom-s-a45-usbc-lightning-cable/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/joyroom-s-a45-usbc-lightning-cable/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/joyroom-s-a45-usbc-lightning-cable/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 2800
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Connectors",
+      "value": "USB-C to Lightning"
+    },
+    {
+      "label": "Length",
+      "value": "1 m"
+    },
+    {
+      "label": "Charging",
+      "value": "Up to 30 W (PD)"
+    },
+    {
+      "label": "Data transfer",
+      "value": "Up to 480 Mbps"
+    },
+    {
+      "label": "Jacket",
+      "value": "Braided nylon"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 954
+}
