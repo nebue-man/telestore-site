@@ -247,7 +247,7 @@ class Component extends DCLogic {
     return {
       cat,
       tags: ['Genuine products', A.warrantyTag(), 'Island-wide delivery in 48 hours'],
-      chips: ['all'].concat(cat.types).map(t => ({
+      chips: ['all'].concat(cat.types.filter(t => A.filterProducts(inCat, { type: t }).length)).map(t => ({
         label: t === 'all' ? 'All' : t,
         pressed: st.type === t ? 'true' : 'false',
         pick: () => this.setState({ type: t })

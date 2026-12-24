@@ -1,12 +1,12 @@
 # Products to fix
 
-Checked against the product files on 2026-12-24. 96 products in all: 55 are incomplete, and the ones in section 5 only need a detail confirmed.
+Checked against the product files on 2026-12-24. 96 products in all: 53 of the 94 on show are incomplete, and the ones in section 5 only need a detail confirmed.
 When a product is fixed, change its `[ ]` to `[x]` or delete the row.
 
 | Section | Problem | Products |
 |---|---|---|
 | 1 | Real product with no photo or details | 1 |
-| 2 | Sample accessories: no photo, price, model or details | 35 |
+| 2 | Sample accessories: no photo, price, model or details | 33 |
 | 3 | Samsung and HONOR phones: no photo, price or description | 13 |
 | 4 | iPhones: no price | 6 |
 | 5 | Complete, but something is a guess or a photo is weak | see list |
@@ -18,6 +18,8 @@ When a product is fixed, change its `[ ]` to `[x]` or delete the row.
 ## 2. Sample accessories
 
 Made-up entries from the original design. The site shows an icon, `[MODEL]` and `[PRICE]`. For each: give the real model and price, or hide it.
+
+Hidden on 2026-12-24: the JBL Portable Bluetooth speaker and the JBL Party speaker.
 
 ### Chargers & Cables (6)
 
@@ -46,13 +48,6 @@ Made-up entries from the original design. The site shows an icon, `[MODEL]` and 
 | [ ] | oraimo | Wireless earbuds | `/product/oraimo-wireless-earbuds` |
 | [ ] | JBL | Over-ear headphones | `/product/jbl-over-ear-headphones` |
 | [ ] | oraimo | Wired earphones | `/product/oraimo-wired-earphones` |
-
-### BT Speakers (2)
-
-| Done | Brand | Product | Address |
-|---|---|---|---|
-| [ ] | JBL | Portable Bluetooth speaker | `/product/jbl-portable-speaker` |
-| [ ] | JBL | Party speaker | `/product/jbl-party-speaker` |
 
 ### Cases & Protection (7)
 
