@@ -1,6 +1,6 @@
 # Products to fix
 
-Checked against the product files on 2026-12-24. 113 products in all: 20 of the 78 on show are incomplete, and the ones in section 5 only need a detail confirmed.
+Checked against the product files on 2026-12-24. 128 products in all: 20 of the 93 on show are incomplete, and the ones in section 5 only need a detail confirmed.
 When a product is fixed, change its `[ ]` to `[x]` or delete the row.
 
 | Section | Problem | Products |
@@ -17,16 +17,15 @@ When a product is fixed, change its `[ ]` to `[x]` or delete the row.
 
 ## 2. Sample accessories (hidden)
 
-Made-up entries from the original design, all hidden on 2026-12-24. To bring one back: give it a real model, price and photo, then switch off Retired in the portal. Cases & Protection, Earbuds & Audio and Smart Watches have no products until then.
+Made-up entries from the original design, all hidden on 2026-12-24. To bring one back: give it a real model, price and photo, then switch off Retired in the portal. Cases & Protection has no products until then.
 
-### Chargers & Cables (6)
+### Chargers & Cables (5)
 
 | Done | Brand | Product | Address |
 |---|---|---|---|
 | [ ] | UGREEN | USB-C to USB-C cable | `/product/ugreen-usbc-cable` |
 | [ ] | Apple | USB-C to Lightning cable | `/product/apple-usbc-lightning-cable` |
 | [ ] | Baseus | Braided USB-C cable | `/product/baseus-braided-usbc-cable` |
-| [ ] | Baseus | Dual-port car charger | `/product/baseus-car-charger` |
 | [ ] | Belkin | Wireless charging pad | `/product/belkin-wireless-pad` |
 | [ ] | Anker | Magnetic wireless charger | `/product/anker-magnetic-wireless` |
 
@@ -35,6 +34,12 @@ Made-up entries from the original design, all hidden on 2026-12-24. To bring one
 | Done | Brand | Product | Address |
 |---|---|---|---|
 | [ ] | Anker | GaN multi-port charger | `/product/anker-gan-charger` |
+
+### Car Chargers (1)
+
+| Done | Brand | Product | Address |
+|---|---|---|---|
+| [ ] | Baseus | Dual-port car charger | `/product/baseus-car-charger` |
 
 ### Earbuds & Audio (6)
 
@@ -142,3 +147,9 @@ Photos, description and specs are done. Needed: price, and confirmation that the
 - [ ] **WiWU Snap Cube power bank** (Rs 10,500): the order gave no model. The Snap Cube was chosen on 2026-12-24 because a local shop sells it at Rs 10,490; other shops ask about Rs 7,400. Check the box. Its photos come from shops, as WiWU's site no longer shows it.
 - [ ] **XO PB309 power bank**: the maker has only one photo, in white, and no spec sheet.
 - [ ] **DENMEN DP09 and DP10 power banks**: the maker's photos are small (800 px), so these are the softest in the category. The DP09's white photo was too small to use. Shop photos would help.
+- [ ] **Green Lion 42mm smart watch** (Rs 13,500): the order gave no model. The Communicate Lite 42mm was chosen on 2026-12-24 because a local shop sells it at Rs 13,599. Check the box, and which of Black, Silver and Gold are in stock.
+- [ ] **soundcore P20i, R50i, R50i NC and R60i NC earbuds**: which colours are in stock? The R50i is listed in Black only; the others show the maker's colours. The P20i's four lighter and blue colours have small photos (679 px).
+- [ ] **XO G28 earbuds**: only Beige and Orange are listed, as the photos of Blue and Purple are too small. The two photos used are 720 px. Shop photos would help.
+- [ ] **XO G32, G27, J10, CC48 and CC60**: do the listed colours match the stock? The J10 also comes in White, with no clean photo.
+- [ ] **XO J10 smart watch**: the box says 2.01" AMOLED, the maker's sheet says 2.04" IPS. The box was followed.
+- [ ] **XO CC60 car charger**: does it come with a USB-C cable? The page does not promise one.

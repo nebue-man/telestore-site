@@ -4,11 +4,10 @@
     "name": "Chargers & Cables",
     "art": "/assets/icons/categories/chargers-cables.svg",
     "gradient": "linear-gradient(120deg,#e7f5ff 0%,#d0ebff 55%,#e5dbff 100%)",
-    "description": "Charger kits, tough cables, car chargers and wireless pads for iPhone and Android.",
+    "description": "Charger kits, tough cables and wireless pads for iPhone and Android.",
     "types": [
       "Charger kits",
       "Cables",
-      "Car chargers",
       "Wireless chargers"
     ]
   },
@@ -22,6 +21,17 @@
       "Single port",
       "Dual port",
       "Multi-port"
+    ]
+  },
+  {
+    "slug": "car-chargers",
+    "name": "Car Chargers",
+    "art": "/assets/icons/categories/car-chargers.svg",
+    "gradient": "linear-gradient(120deg,#e7f5ff 0%,#dee2e6 50%,#ffe8cc 100%)",
+    "description": "Small chargers for the car socket, with one or two ports.",
+    "types": [
+      "Single port",
+      "Dual port"
     ]
   },
   {

@@ -1,0 +1,103 @@
+{
+  "slug": "xo-j10-smart-watch",
+  "kind": "accessory",
+  "sample": false,
+  "name": "J10 Smart Sport Watch",
+  "brand": "xo",
+  "category": "smart-watches",
+  "type": "Smart watches",
+  "model": "J10",
+  "icon": "watch",
+  "tagline": "A 2.01\" AMOLED sport watch that takes calls.",
+  "description": "A smart watch from XO with a 2.01\" AMOLED screen and a metal case. You can answer calls on your wrist, see messages from your phone and track steps, sport and sleep.\n\nIt runs for about 5 to 7 days on one charge and charges with a magnetic cable. It connects through the CO-FIT app.",
+  "highlights": [
+    {
+      "value": "2.01\"",
+      "label": "AMOLED screen"
+    },
+    {
+      "value": "5–7 days",
+      "label": "battery"
+    },
+    {
+      "value": "IP67",
+      "label": "water resistant"
+    },
+    {
+      "value": "Calls",
+      "label": "on your wrist"
+    }
+  ],
+  "worksWith": "Android 4.4 or newer, iPhone with iOS 9 or newer",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/xo-j10-smart-watch/hero-1.webp",
+    "/assets/products/xo-j10-smart-watch/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/xo-j10-smart-watch/detail-1.webp",
+    "/assets/products/xo-j10-smart-watch/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/xo-j10-smart-watch/black.webp"
+      ]
+    },
+    {
+      "name": "Pink",
+      "hex": "#f0a3ae",
+      "photos": [
+        "/assets/products/xo-j10-smart-watch/pink.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 10500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Screen",
+      "value": "2.01\" AMOLED"
+    },
+    {
+      "label": "Size",
+      "value": "48 × 40 × 11 mm"
+    },
+    {
+      "label": "Case",
+      "value": "Zinc alloy and tempered glass"
+    },
+    {
+      "label": "Strap",
+      "value": "Silicone, fits 145–190 mm wrists"
+    },
+    {
+      "label": "Battery",
+      "value": "260 mAh, about 5–7 days"
+    },
+    {
+      "label": "Charging",
+      "value": "Magnetic cable, 2–3 hours"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.3, with calling"
+    },
+    {
+      "label": "Water resistance",
+      "value": "IP67"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 889
+}

@@ -19,5 +19,7 @@ The logos are the brands' trademarks, shown here only to say which brands TeleSt
 | aibimy.png | aibimy.pk, AIBIMY's Pakistan store (its logo, trimmed) |
 | soundcore.svg | soundcore.com (the wordmark on its Select 4 Go page, traced to SVG) |
 | wiwu.png | wiwu.com, WiWU's official site (the wordmark from its logo, recoloured from white to the logo's navy so it shows on white) |
+| ven-dens.png | ven-dens.com, Ven-Dens' official site (its logo, trimmed) |
+| green-lion.png | greenlion.net, Green Lion's official site (the logo on its About page, trimmed, white made transparent) |
 
 To swap one for a file from the client, keep the same name, or change `logo` for that brand in assets/accessories.js.

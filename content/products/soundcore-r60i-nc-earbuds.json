@@ -1,0 +1,113 @@
+{
+  "slug": "soundcore-r60i-nc-earbuds",
+  "kind": "accessory",
+  "sample": false,
+  "name": "R60i NC Noise Cancelling Earbuds",
+  "brand": "soundcore",
+  "category": "earbuds-audio",
+  "type": "Earbuds",
+  "model": "R60i NC",
+  "icon": "buds",
+  "tagline": "Stronger noise cancelling, Hi-Res sound and up to 50 hours of battery.",
+  "description": "Noise cancelling earbuds from soundcore by Anker. They cut outside noise by up to 52 dB and adjust to your surroundings. LDAC and Hi-Res Audio keep more of the detail in the music.\n\nThey play for up to 10 hours on one charge and 50 hours with the case, or 8 and 40 hours with noise cancelling on. The app can also translate speech. In some countries this model is sold as the P31i.",
+  "highlights": [
+    {
+      "value": "52 dB",
+      "label": "noise cancelling"
+    },
+    {
+      "value": "50 h",
+      "label": "with the case"
+    },
+    {
+      "value": "Hi-Res",
+      "label": "audio with LDAC"
+    },
+    {
+      "value": "6",
+      "label": "microphones"
+    }
+  ],
+  "worksWith": "iPhone, Android phones, tablets, laptops and other Bluetooth devices",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/soundcore-r60i-nc-earbuds/hero-1.webp",
+    "/assets/products/soundcore-r60i-nc-earbuds/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/soundcore-r60i-nc-earbuds/detail-1.webp",
+    "/assets/products/soundcore-r60i-nc-earbuds/detail-2.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/soundcore-r60i-nc-earbuds/black.webp"
+      ]
+    },
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/soundcore-r60i-nc-earbuds/white.webp"
+      ]
+    },
+    {
+      "name": "Blue",
+      "hex": "#b9d8f5",
+      "photos": [
+        "/assets/products/soundcore-r60i-nc-earbuds/blue.webp"
+      ]
+    },
+    {
+      "name": "Pink",
+      "hex": "#f3c1c0",
+      "photos": [
+        "/assets/products/soundcore-r60i-nc-earbuds/pink.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 10200
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Noise cancelling",
+      "value": "Adaptive, up to 52 dB"
+    },
+    {
+      "label": "Playtime",
+      "value": "Up to 10 hours, 50 hours with the case"
+    },
+    {
+      "label": "Playtime with noise cancelling",
+      "value": "Up to 8 hours, 40 hours with the case"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "6.1"
+    },
+    {
+      "label": "Drivers",
+      "value": "11 mm"
+    },
+    {
+      "label": "Microphones",
+      "value": "6, with AI for calls"
+    },
+    {
+      "label": "Water and dust",
+      "value": "IP55"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 883
+}

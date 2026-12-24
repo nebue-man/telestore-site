@@ -1,0 +1,97 @@
+{
+  "slug": "xo-g28-earbuds",
+  "kind": "accessory",
+  "sample": false,
+  "name": "G28 Mirror Wireless Earbuds",
+  "brand": "xo",
+  "category": "earbuds-audio",
+  "type": "Earbuds",
+  "model": "G28",
+  "icon": "buds",
+  "tagline": "Colourful mini earbuds in a case with a mirror on the lid.",
+  "description": "Small wireless earbuds from XO in a two-colour case with a round mirror on the lid. They have 13 mm drivers and touch controls.\n\nThey play for about 4.5 hours on one charge, and the case recharges by USB-C.",
+  "highlights": [
+    {
+      "value": "13 mm",
+      "label": "drivers"
+    },
+    {
+      "value": "4.5 h",
+      "label": "music"
+    },
+    {
+      "value": "5.4",
+      "label": "Bluetooth"
+    },
+    {
+      "value": "Mirror",
+      "label": "on the case"
+    }
+  ],
+  "worksWith": "iPhone, Android phones, tablets, laptops and other Bluetooth devices",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/xo-g28-earbuds/hero-1.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/xo-g28-earbuds/detail-1.webp"
+  ],
+  "colours": [
+    {
+      "name": "Beige",
+      "hex": "#e8d9c6",
+      "photos": [
+        "/assets/products/xo-g28-earbuds/beige.webp"
+      ]
+    },
+    {
+      "name": "Orange",
+      "hex": "#f79a35",
+      "photos": [
+        "/assets/products/xo-g28-earbuds/orange.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 7500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Playtime",
+      "value": "About 4.5 hours"
+    },
+    {
+      "label": "Call time",
+      "value": "About 3.5 hours"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.4"
+    },
+    {
+      "label": "Drivers",
+      "value": "13 mm"
+    },
+    {
+      "label": "Battery",
+      "value": "30 mAh each, 230 mAh case"
+    },
+    {
+      "label": "Charging",
+      "value": "USB-C, about 1.7 hours"
+    },
+    {
+      "label": "Controls",
+      "value": "Touch"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 887
+}

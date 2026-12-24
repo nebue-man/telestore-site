@@ -1,0 +1,83 @@
+{
+  "slug": "joyroom-ccn16-car-charger",
+  "kind": "accessory",
+  "sample": false,
+  "name": "JR-CCN16 Mini 15W Car Charger",
+  "brand": "joyroom",
+  "category": "car-chargers",
+  "type": "Dual port",
+  "model": "JR-CCN16",
+  "icon": "car",
+  "tagline": "A tiny two-port car charger that sits almost flush in the socket.",
+  "description": "A very small car charger from JOYROOM, about half the size of a normal one. It has a USB-C and a USB-A port, so it can charge two devices at the same time, with up to 15 W in total.\n\nThe body is made of fire-resistant plastic and it weighs only 11 g.",
+  "highlights": [
+    {
+      "value": "15 W",
+      "label": "in total"
+    },
+    {
+      "value": "USB-C + USB-A",
+      "label": "ports"
+    },
+    {
+      "value": "44.5 mm",
+      "label": "long"
+    },
+    {
+      "value": "11 g",
+      "label": "weight"
+    }
+  ],
+  "worksWith": "Cars, vans and lorries with a 12 V or 24 V socket; phones, tablets and other USB devices",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/joyroom-ccn16-car-charger/hero-1.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/joyroom-ccn16-car-charger/detail-1.webp",
+    "/assets/products/joyroom-ccn16-car-charger/detail-2.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/joyroom-ccn16-car-charger/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 2800
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Output",
+      "value": "Up to 15 W in total"
+    },
+    {
+      "label": "Ports",
+      "value": "1 × USB-C, 1 × USB-A"
+    },
+    {
+      "label": "Input",
+      "value": "12–24 V"
+    },
+    {
+      "label": "Size",
+      "value": "25 × 24 × 44.5 mm"
+    },
+    {
+      "label": "Weight",
+      "value": "11 g"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 891
+}

@@ -1,0 +1,102 @@
+{
+  "slug": "green-lion-communicate-lite-42mm",
+  "kind": "accessory",
+  "sample": false,
+  "name": "Communicate Lite 42mm Smart Watch",
+  "brand": "green-lion",
+  "category": "smart-watches",
+  "type": "Smart watches",
+  "model": "Communicate Lite 42mm",
+  "icon": "watch",
+  "tagline": "A 42 mm smart watch with calls, messages and wireless charging.",
+  "description": "A 42 mm smart watch from Green Lion with a 1.85\" touch screen that can stay on all the time. Take calls on your wrist, see your WhatsApp messages and choose from more than 500 watch faces.\n\nIt runs for 2 to 3 days on one charge and charges wirelessly.",
+  "highlights": [
+    {
+      "value": "42 mm",
+      "label": "case"
+    },
+    {
+      "value": "1.85\"",
+      "label": "IPS screen"
+    },
+    {
+      "value": "2–3 days",
+      "label": "battery"
+    },
+    {
+      "value": "IP68",
+      "label": "water and dust"
+    }
+  ],
+  "worksWith": "Android phones and iPhone, with the MActive Pro app",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/green-lion-communicate-lite-42mm/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/green-lion-communicate-lite-42mm/black.webp"
+      ]
+    },
+    {
+      "name": "Silver",
+      "hex": "#e6e6e8",
+      "photos": [
+        "/assets/products/green-lion-communicate-lite-42mm/silver.webp"
+      ]
+    },
+    {
+      "name": "Gold",
+      "hex": "#e9c7bd",
+      "photos": [
+        "/assets/products/green-lion-communicate-lite-42mm/gold.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 13500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Screen",
+      "value": "1.85\" IPS, 320 × 380"
+    },
+    {
+      "label": "Case size",
+      "value": "42 mm"
+    },
+    {
+      "label": "Battery",
+      "value": "230 mAh, 2–3 days"
+    },
+    {
+      "label": "Standby",
+      "value": "Up to 10 days"
+    },
+    {
+      "label": "Charging",
+      "value": "Wireless"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "3.0 + 5.4, with calling"
+    },
+    {
+      "label": "Water and dust",
+      "value": "IP68; keep it away from hot water"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 890
+}

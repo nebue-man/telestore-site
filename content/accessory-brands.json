@@ -170,5 +170,24 @@
     ],
     "text": "white",
     "logo": "/assets/brands/wiwu.png"
+  },
+  {
+    "slug": "ven-dens",
+    "name": "Ven-Dens",
+    "colours": [
+      "#f84858"
+    ],
+    "text": "dark",
+    "logo": "/assets/brands/ven-dens.png"
+  },
+  {
+    "slug": "green-lion",
+    "name": "Green Lion",
+    "colours": [
+      "#0f5132",
+      "#000000"
+    ],
+    "text": "white",
+    "logo": "/assets/brands/green-lion.png"
   }
 ]

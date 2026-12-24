@@ -1,0 +1,68 @@
+{
+  "slug": "xo-cc70-car-charger",
+  "kind": "accessory",
+  "sample": false,
+  "name": "CC70 Mini Metal 30W Car Charger",
+  "brand": "xo",
+  "category": "car-chargers",
+  "type": "Single port",
+  "model": "CC70",
+  "icon": "car",
+  "tagline": "A small metal car charger with one 30 W USB-C port.",
+  "description": "A small metal car charger from XO with one USB-C port. It fast charges phones and small tablets with up to 30 W Power Delivery.",
+  "highlights": [
+    {
+      "value": "30 W",
+      "label": "USB-C"
+    },
+    {
+      "value": "PD",
+      "label": "fast charging"
+    },
+    {
+      "value": "Metal",
+      "label": "body"
+    }
+  ],
+  "worksWith": "Cars, vans and lorries with a 12 V or 24 V socket; phones, tablets and other USB devices",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/xo-cc70-car-charger/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "Gunmetal",
+      "hex": "#7a6f66",
+      "photos": [
+        "/assets/products/xo-cc70-car-charger/gunmetal.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 1800
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Output",
+      "value": "Up to 30 W (PD)"
+    },
+    {
+      "label": "Ports",
+      "value": "1 × USB-C"
+    },
+    {
+      "label": "Material",
+      "value": "Metal"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 894
+}

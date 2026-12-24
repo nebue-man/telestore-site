@@ -1,0 +1,120 @@
+{
+  "slug": "soundcore-r50i-nc-earbuds",
+  "kind": "accessory",
+  "sample": false,
+  "name": "R50i NC Noise Cancelling Earbuds",
+  "brand": "soundcore",
+  "category": "earbuds-audio",
+  "type": "Earbuds",
+  "model": "R50i NC",
+  "icon": "buds",
+  "tagline": "Noise cancelling earbuds with a case that holds up your phone.",
+  "description": "Noise cancelling earbuds from soundcore by Anker. They cut outside noise by up to 42 dB and adjust to the place you are in; transparency mode lets the sound back in when you need it.\n\nThey play for up to 10 hours on one charge and up to 45 hours with the case. The back of the case opens into a stand for your phone. In some countries this model is sold as the P30i.",
+  "highlights": [
+    {
+      "value": "42 dB",
+      "label": "noise cancelling"
+    },
+    {
+      "value": "45 h",
+      "label": "with the case"
+    },
+    {
+      "value": "10 mm",
+      "label": "drivers"
+    },
+    {
+      "value": "2-in-1",
+      "label": "case and phone stand"
+    }
+  ],
+  "worksWith": "iPhone, Android phones, tablets, laptops and other Bluetooth devices",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/soundcore-r50i-nc-earbuds/hero-1.webp",
+    "/assets/products/soundcore-r50i-nc-earbuds/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/soundcore-r50i-nc-earbuds/detail-1.webp",
+    "/assets/products/soundcore-r50i-nc-earbuds/detail-2.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/soundcore-r50i-nc-earbuds/black.webp"
+      ]
+    },
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/soundcore-r50i-nc-earbuds/white.webp"
+      ]
+    },
+    {
+      "name": "Sky Blue",
+      "hex": "#b5dbeb",
+      "photos": [
+        "/assets/products/soundcore-r50i-nc-earbuds/sky-blue.webp"
+      ]
+    },
+    {
+      "name": "Green",
+      "hex": "#3f5238",
+      "photos": [
+        "/assets/products/soundcore-r50i-nc-earbuds/green.webp"
+      ]
+    },
+    {
+      "name": "Pink",
+      "hex": "#f3c1c0",
+      "photos": [
+        "/assets/products/soundcore-r50i-nc-earbuds/pink.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 8000
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Noise cancelling",
+      "value": "Adaptive, up to 42 dB"
+    },
+    {
+      "label": "Playtime",
+      "value": "Up to 10 hours, 45 hours with the case"
+    },
+    {
+      "label": "Fast charging",
+      "value": "10 minutes for about 2 hours"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.4"
+    },
+    {
+      "label": "Drivers",
+      "value": "10 mm"
+    },
+    {
+      "label": "Microphones",
+      "value": "4, with AI for calls"
+    },
+    {
+      "label": "Water and dust",
+      "value": "IP54"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 882
+}

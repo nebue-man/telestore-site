@@ -1,0 +1,79 @@
+{
+  "slug": "xo-cc60-car-charger",
+  "kind": "accessory",
+  "sample": false,
+  "name": "CC60 Transparent 60W Car Charger",
+  "brand": "xo",
+  "category": "car-chargers",
+  "type": "Dual port",
+  "model": "CC60",
+  "icon": "car",
+  "tagline": "A see-through car charger with two 30 W ports.",
+  "description": "A car charger from XO with a see-through body. The USB-C and the USB-A port give up to 30 W each at the same time, so two phones fast charge together.",
+  "highlights": [
+    {
+      "value": "60 W",
+      "label": "in total"
+    },
+    {
+      "value": "30 W",
+      "label": "USB-C"
+    },
+    {
+      "value": "30 W",
+      "label": "USB-A"
+    }
+  ],
+  "worksWith": "Cars, vans and lorries with a 12 V or 24 V socket; phones, tablets and other USB devices",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/xo-cc60-car-charger/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "Amber",
+      "hex": "#b79a63",
+      "photos": [
+        "/assets/products/xo-cc60-car-charger/amber.webp"
+      ]
+    },
+    {
+      "name": "Blue",
+      "hex": "#8fb9c6",
+      "photos": [
+        "/assets/products/xo-cc60-car-charger/blue.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 2500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Output",
+      "value": "Up to 60 W in total"
+    },
+    {
+      "label": "USB-C",
+      "value": "Up to 30 W (PD)"
+    },
+    {
+      "label": "USB-A",
+      "value": "Up to 30 W (QC)"
+    },
+    {
+      "label": "Input",
+      "value": "12–24 V"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 893
+}

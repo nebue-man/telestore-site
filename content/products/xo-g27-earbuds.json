@@ -1,0 +1,94 @@
+{
+  "slug": "xo-g27-earbuds",
+  "kind": "accessory",
+  "sample": false,
+  "name": "G27 Ear Hook Wireless Earbuds",
+  "brand": "xo",
+  "category": "earbuds-audio",
+  "type": "Earbuds",
+  "model": "G27",
+  "icon": "buds",
+  "tagline": "Open earbuds that clip onto the ear and leave it free.",
+  "description": "Wireless earbuds from XO that clip onto the edge of the ear instead of going inside, so you can still hear what is around you.\n\nThey have 10 mm drivers and play for up to 8 hours on one charge. The 400 mAh case charges by USB-C.",
+  "highlights": [
+    {
+      "value": "8 h",
+      "label": "music"
+    },
+    {
+      "value": "10 mm",
+      "label": "drivers"
+    },
+    {
+      "value": "5.3",
+      "label": "Bluetooth"
+    },
+    {
+      "value": "400 mAh",
+      "label": "case"
+    }
+  ],
+  "worksWith": "iPhone, Android phones, tablets, laptops and other Bluetooth devices",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/xo-g27-earbuds/hero-1.webp",
+    "/assets/products/xo-g27-earbuds/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/xo-g27-earbuds/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/xo-g27-earbuds/black.webp"
+      ]
+    },
+    {
+      "name": "Purple",
+      "hex": "#d6cbe3",
+      "photos": [
+        "/assets/products/xo-g27-earbuds/purple.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 7200
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Playtime",
+      "value": "Up to 8 hours"
+    },
+    {
+      "label": "Call time",
+      "value": "Up to 7 hours"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.3"
+    },
+    {
+      "label": "Drivers",
+      "value": "10 mm"
+    },
+    {
+      "label": "Battery",
+      "value": "50 mAh each, 400 mAh case"
+    },
+    {
+      "label": "Charging",
+      "value": "USB-C, 1.5 hours for the case"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 886
+}

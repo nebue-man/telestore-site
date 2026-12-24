@@ -1,0 +1,81 @@
+{
+  "slug": "xo-cc48-car-charger",
+  "kind": "accessory",
+  "sample": false,
+  "name": "CC48 Dual USB Metal Car Charger",
+  "brand": "xo",
+  "category": "car-chargers",
+  "type": "Dual port",
+  "model": "CC48",
+  "icon": "car",
+  "tagline": "A metal car charger with two USB ports.",
+  "description": "A car charger from XO with an aluminium body and two USB-A ports, so you can charge two phones at the same time. The output is 2.4 A.",
+  "highlights": [
+    {
+      "value": "2.4 A",
+      "label": "output"
+    },
+    {
+      "value": "2",
+      "label": "USB-A ports"
+    },
+    {
+      "value": "Metal",
+      "label": "body"
+    }
+  ],
+  "worksWith": "Cars, vans and lorries with a 12 V or 24 V socket; phones, tablets and other USB devices",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/xo-cc48-car-charger/hero-1.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/xo-cc48-car-charger/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/xo-cc48-car-charger/black.webp"
+      ]
+    },
+    {
+      "name": "Grey",
+      "hex": "#8b847d",
+      "photos": [
+        "/assets/products/xo-cc48-car-charger/grey.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 1200
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Output",
+      "value": "5 V, 2.4 A"
+    },
+    {
+      "label": "Ports",
+      "value": "2 × USB-A"
+    },
+    {
+      "label": "Input",
+      "value": "12–24 V"
+    },
+    {
+      "label": "Material",
+      "value": "Aluminium alloy"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 892
+}

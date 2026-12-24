@@ -1,0 +1,87 @@
+{
+  "slug": "xo-q5-pods",
+  "kind": "accessory",
+  "sample": false,
+  "name": "Q5 Pods Wireless Earbuds",
+  "brand": "xo",
+  "category": "earbuds-audio",
+  "type": "Earbuds",
+  "model": "Q5 Pods",
+  "icon": "buds",
+  "tagline": "White in-ear pods with a wireless charging case.",
+  "description": "Wireless in-ear earbuds from XO with touch and slide controls.\n\nThey play for about 5 hours on one charge. The case can charge on a wireless pad, and it comes with a lanyard.",
+  "highlights": [
+    {
+      "value": "5 h",
+      "label": "music"
+    },
+    {
+      "value": "5.3",
+      "label": "Bluetooth"
+    },
+    {
+      "value": "280 mAh",
+      "label": "case"
+    },
+    {
+      "value": "Wireless",
+      "label": "charging case"
+    }
+  ],
+  "worksWith": "iPhone, Android phones, tablets, laptops and other Bluetooth devices",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/xo-q5-pods/hero-1.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/xo-q5-pods/detail-1.webp",
+    "/assets/products/xo-q5-pods/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/xo-q5-pods/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 4800
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Playtime",
+      "value": "About 5 hours"
+    },
+    {
+      "label": "Call time",
+      "value": "About 4 hours"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.3"
+    },
+    {
+      "label": "Battery",
+      "value": "35 mAh each, 280 mAh case"
+    },
+    {
+      "label": "Charging time",
+      "value": "About 1.5 hours"
+    },
+    {
+      "label": "Weight",
+      "value": "53.4 g with the case"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 885
+}

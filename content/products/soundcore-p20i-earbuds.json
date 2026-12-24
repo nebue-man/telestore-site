@@ -1,0 +1,112 @@
+{
+  "slug": "soundcore-p20i-earbuds",
+  "kind": "accessory",
+  "sample": false,
+  "name": "P20i True Wireless Earbuds",
+  "brand": "soundcore",
+  "category": "earbuds-audio",
+  "type": "Earbuds",
+  "model": "P20i",
+  "icon": "buds",
+  "tagline": "Small earbuds with big bass and up to 30 hours of battery.",
+  "description": "Wireless earbuds from soundcore by Anker with 10 mm drivers and boosted bass. They play for up to 10 hours on one charge and up to 30 hours with the case, and 10 minutes of charging gives about 2 hours of music.\n\nThe soundcore app has 22 sound presets, and it can make a lost earbud ring so you can find it. A lanyard is attached to the case.",
+  "highlights": [
+    {
+      "value": "30 h",
+      "label": "with the case"
+    },
+    {
+      "value": "10 mm",
+      "label": "drivers"
+    },
+    {
+      "value": "IPX5",
+      "label": "water resistant"
+    },
+    {
+      "value": "22",
+      "label": "sound presets"
+    }
+  ],
+  "worksWith": "iPhone, Android phones, tablets, laptops and other Bluetooth devices",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/soundcore-p20i-earbuds/detail-1.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/soundcore-p20i-earbuds/black.webp"
+      ]
+    },
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/soundcore-p20i-earbuds/white.webp"
+      ]
+    },
+    {
+      "name": "Navy Blue",
+      "hex": "#26315c",
+      "photos": [
+        "/assets/products/soundcore-p20i-earbuds/navy-blue.webp"
+      ]
+    },
+    {
+      "name": "Pink",
+      "hex": "#f3c1c0",
+      "photos": [
+        "/assets/products/soundcore-p20i-earbuds/pink.webp"
+      ]
+    },
+    {
+      "name": "Light Blue",
+      "hex": "#a5d3ee",
+      "photos": [
+        "/assets/products/soundcore-p20i-earbuds/light-blue.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 5500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Playtime",
+      "value": "Up to 10 hours, 30 hours with the case"
+    },
+    {
+      "label": "Fast charging",
+      "value": "10 minutes for about 2 hours"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.3"
+    },
+    {
+      "label": "Drivers",
+      "value": "10 mm"
+    },
+    {
+      "label": "Microphones",
+      "value": "2, with AI for calls"
+    },
+    {
+      "label": "Water resistance",
+      "value": "IPX5"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 880
+}

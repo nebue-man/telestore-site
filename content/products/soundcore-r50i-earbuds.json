@@ -1,0 +1,80 @@
+{
+  "slug": "soundcore-r50i-earbuds",
+  "kind": "accessory",
+  "sample": false,
+  "name": "R50i True Wireless Earbuds",
+  "brand": "soundcore",
+  "category": "earbuds-audio",
+  "type": "Earbuds",
+  "model": "R50i",
+  "icon": "buds",
+  "tagline": "Everyday earbuds with deep bass, 30 hours of battery and a lanyard.",
+  "description": "Wireless earbuds from soundcore by Anker with 10 mm drivers and boosted bass. They play for up to 10 hours on one charge and up to 30 hours with the case.\n\nTwo microphones keep calls clear, and the soundcore app has 22 sound presets. A lanyard is attached to the case.",
+  "highlights": [
+    {
+      "value": "30 h",
+      "label": "with the case"
+    },
+    {
+      "value": "10 mm",
+      "label": "drivers"
+    },
+    {
+      "value": "IPX5",
+      "label": "water resistant"
+    },
+    {
+      "value": "22",
+      "label": "sound presets"
+    }
+  ],
+  "worksWith": "iPhone, Android phones, tablets, laptops and other Bluetooth devices",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/soundcore-r50i-earbuds/detail-1.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/soundcore-r50i-earbuds/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 6000
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Playtime",
+      "value": "Up to 10 hours, 30 hours with the case"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.3"
+    },
+    {
+      "label": "Drivers",
+      "value": "10 mm"
+    },
+    {
+      "label": "Microphones",
+      "value": "2, with AI for calls"
+    },
+    {
+      "label": "Water resistance",
+      "value": "IPX5"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 881
+}

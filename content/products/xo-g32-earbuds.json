@@ -1,0 +1,92 @@
+{
+  "slug": "xo-g32-earbuds",
+  "kind": "accessory",
+  "sample": false,
+  "name": "G32 Bean Mini Sleeping Earbuds",
+  "brand": "xo",
+  "category": "earbuds-audio",
+  "type": "Earbuds",
+  "model": "G32",
+  "icon": "buds",
+  "tagline": "Tiny earbuds that sit flat in the ear, made for sleeping.",
+  "description": "Very small wireless earbuds from XO that sit low in the ear, so they stay comfortable when you lie down. The lid of the case slides open.\n\nThey play for about 5 hours on one charge, and the case recharges them.",
+  "highlights": [
+    {
+      "value": "5 h",
+      "label": "music"
+    },
+    {
+      "value": "5.4",
+      "label": "Bluetooth"
+    },
+    {
+      "value": "400 mAh",
+      "label": "case"
+    },
+    {
+      "value": "Mini",
+      "label": "for sleeping"
+    }
+  ],
+  "worksWith": "iPhone, Android phones, tablets, laptops and other Bluetooth devices",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/xo-g32-earbuds/detail-1.webp",
+    "/assets/products/xo-g32-earbuds/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/xo-g32-earbuds/black.webp"
+      ]
+    },
+    {
+      "name": "Green",
+      "hex": "#b9d8d1",
+      "photos": [
+        "/assets/products/xo-g32-earbuds/green.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 7500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Playtime",
+      "value": "About 5 hours"
+    },
+    {
+      "label": "Call time",
+      "value": "About 4.5 hours"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.4"
+    },
+    {
+      "label": "Battery",
+      "value": "25 mAh each, 400 mAh case"
+    },
+    {
+      "label": "Charging time",
+      "value": "About 1.5 hours"
+    },
+    {
+      "label": "Controls",
+      "value": "Touch"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 884
+}

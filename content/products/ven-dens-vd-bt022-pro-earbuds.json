@@ -1,0 +1,87 @@
+{
+  "slug": "ven-dens-vd-bt022-pro-earbuds",
+  "kind": "accessory",
+  "sample": false,
+  "name": "Stereo Pods VD-BT022 Pro",
+  "brand": "ven-dens",
+  "category": "earbuds-audio",
+  "type": "Earbuds",
+  "model": "VD-BT022 Pro",
+  "icon": "buds",
+  "tagline": "Low-price white pods with a charging case and a lanyard.",
+  "description": "Wireless in-ear earbuds from Ven-Dens with 13 mm speakers and a built-in microphone.\n\nThey play for up to 4 hours on one charge, and a lanyard for the case is included.",
+  "highlights": [
+    {
+      "value": "4 h",
+      "label": "music"
+    },
+    {
+      "value": "13 mm",
+      "label": "speakers"
+    },
+    {
+      "value": "5.4",
+      "label": "Bluetooth"
+    },
+    {
+      "value": "Lanyard",
+      "label": "included"
+    }
+  ],
+  "worksWith": "iPhone, Android phones, tablets, laptops and other Bluetooth devices",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/ven-dens-vd-bt022-pro-earbuds/hero-1.webp",
+    "/assets/products/ven-dens-vd-bt022-pro-earbuds/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/ven-dens-vd-bt022-pro-earbuds/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/ven-dens-vd-bt022-pro-earbuds/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 2800
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Playtime",
+      "value": "Up to 4 hours"
+    },
+    {
+      "label": "Call time",
+      "value": "Up to 3.2 hours"
+    },
+    {
+      "label": "Bluetooth",
+      "value": "5.4"
+    },
+    {
+      "label": "Speakers",
+      "value": "13 mm"
+    },
+    {
+      "label": "Battery",
+      "value": "30 mAh each, 300 mAh case"
+    },
+    {
+      "label": "Charging time",
+      "value": "About 1 hour"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 888
+}
