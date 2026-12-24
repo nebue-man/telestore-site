@@ -1,0 +1,80 @@
+{
+  "slug": "anker-30w-usbc-charger",
+  "kind": "accessory",
+  "sample": false,
+  "name": "30W USB-C Dock",
+  "brand": "anker",
+  "category": "docks",
+  "type": "Single port",
+  "model": "Zolo A2698",
+  "icon": "charger",
+  "tagline": "A pocket-size 30 W charger for phones, tablets and small laptops.",
+  "description": "A compact 30 W wall charger from Anker with one USB-C port. It has enough power for a phone or tablet at full speed, and can charge a MacBook Air.\n\nIt weighs 49 g and controls its own temperature to stay cool while charging.",
+  "highlights": [
+    {
+      "value": "30 W",
+      "label": "fast charging"
+    },
+    {
+      "value": "49 g",
+      "label": "weight"
+    },
+    {
+      "value": "GaN",
+      "label": "compact size"
+    }
+  ],
+  "worksWith": "iPhone 8 and later, iPad, MacBook Air, Samsung Galaxy and other USB-C devices, with a USB-C cable (not included)",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/anker-30w-usbc-charger/hero-1.webp",
+    "/assets/products/anker-30w-usbc-charger/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/anker-30w-usbc-charger/detail-1.webp",
+    "/assets/products/anker-30w-usbc-charger/detail-2.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/anker-30w-usbc-charger/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 5000
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Ports",
+      "value": "1 × USB-C"
+    },
+    {
+      "label": "Output",
+      "value": "Up to 30 W (PD 3.0, PPS)"
+    },
+    {
+      "label": "Size",
+      "value": "31 × 32 × 36 mm"
+    },
+    {
+      "label": "Weight",
+      "value": "49 g"
+    },
+    {
+      "label": "In the box",
+      "value": "Charger"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 921
+}

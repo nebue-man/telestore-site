@@ -1,0 +1,68 @@
+{
+  "slug": "vidvie-plb172-dual-usb-charger",
+  "kind": "accessory",
+  "sample": false,
+  "name": "PLB172 2.4A Fast Charger",
+  "brand": "vidvie",
+  "category": "docks",
+  "type": "Dual port",
+  "model": "PLB172",
+  "icon": "charger",
+  "tagline": "A 2.4 A charger with two USB-A ports.",
+  "description": "A wall charger from VIDVIE with two USB-A ports, for phones, earbuds and other devices that charge from a standard USB cable. It weighs only 40 g.",
+  "highlights": [
+    {
+      "value": "2.4 A",
+      "label": "output"
+    },
+    {
+      "value": "2",
+      "label": "USB-A ports"
+    },
+    {
+      "value": "40 g",
+      "label": "weight"
+    }
+  ],
+  "worksWith": "Phones, earbuds, power banks and other devices, with a USB-A cable",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/vidvie-plb172-dual-usb-charger/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/vidvie-plb172-dual-usb-charger/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 2800
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Ports",
+      "value": "2 × USB-A"
+    },
+    {
+      "label": "Output",
+      "value": "5 V, 2.4 A"
+    },
+    {
+      "label": "Weight",
+      "value": "40 g"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 929
+}

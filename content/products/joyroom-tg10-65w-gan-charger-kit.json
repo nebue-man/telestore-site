@@ -1,0 +1,87 @@
+{
+  "slug": "joyroom-tg10-65w-gan-charger-kit",
+  "kind": "accessory",
+  "sample": false,
+  "name": "JR-TG10 65W Three-Port GaN Charger Kit",
+  "brand": "joyroom",
+  "category": "docks",
+  "type": "Multi-port",
+  "model": "JR-TG10",
+  "icon": "charger",
+  "tagline": "One 65 W charger for your laptop, tablet and phone, with a USB-C cable.",
+  "description": "A 65 W GaN charger from JOYROOM with two USB-C ports and one USB-A port, so it can charge three devices at once. On its own, one USB-C port can give the full 65 W, enough for many laptops.\n\nThe kit comes with a 1.2 m USB-C to USB-C cable rated for 100 W.",
+  "highlights": [
+    {
+      "value": "65 W",
+      "label": "total output"
+    },
+    {
+      "value": "3",
+      "label": "devices at once"
+    },
+    {
+      "value": "GaN",
+      "label": "compact size"
+    },
+    {
+      "value": "1.2 m",
+      "label": "100 W cable included"
+    }
+  ],
+  "worksWith": "USB-C laptops, iPad, iPhone, Samsung Galaxy and other phones",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/joyroom-tg10-65w-gan-charger-kit/hero-1.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/joyroom-tg10-65w-gan-charger-kit/detail-1.webp",
+    "/assets/products/joyroom-tg10-65w-gan-charger-kit/detail-2.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/joyroom-tg10-65w-gan-charger-kit/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 14000
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Ports",
+      "value": "2 × USB-C, 1 × USB-A"
+    },
+    {
+      "label": "USB-C output",
+      "value": "Up to 65 W"
+    },
+    {
+      "label": "USB-A output",
+      "value": "Up to 60 W"
+    },
+    {
+      "label": "Total output",
+      "value": "65 W"
+    },
+    {
+      "label": "Weight",
+      "value": "118 g"
+    },
+    {
+      "label": "In the kit",
+      "value": "Charger and 1.2 m USB-C to USB-C cable"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 923
+}

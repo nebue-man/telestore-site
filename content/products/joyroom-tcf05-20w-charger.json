@@ -1,0 +1,72 @@
+{
+  "slug": "joyroom-tcf05-20w-charger",
+  "kind": "accessory",
+  "sample": false,
+  "name": "JR-TCF05 20W Dual Port Dock",
+  "brand": "joyroom",
+  "category": "docks",
+  "type": "Dual port",
+  "model": "JR-TCF05",
+  "icon": "charger",
+  "tagline": "A 20 W charger with a USB-C and a USB-A port.",
+  "description": "A 20 W wall charger from JOYROOM with one USB-C port and one USB-A port. The USB-C port fast charges iPhones with Power Delivery, and the USB-A port supports Quick Charge 3.0.\n\nWith both ports in use, the charger shares 15 W between them.",
+  "highlights": [
+    {
+      "value": "20 W",
+      "label": "USB-C fast charging"
+    },
+    {
+      "value": "2",
+      "label": "ports, USB-C and USB-A"
+    },
+    {
+      "value": "PD + QC 3.0",
+      "label": "fast charge support"
+    }
+  ],
+  "worksWith": "iPhone, Samsung Galaxy and other phones, with a USB-C or USB-A cable",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/joyroom-tcf05-20w-charger/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/joyroom-tcf05-20w-charger/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 5500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Ports",
+      "value": "1 × USB-C, 1 × USB-A"
+    },
+    {
+      "label": "USB-C output",
+      "value": "Up to 20 W (PD)"
+    },
+    {
+      "label": "USB-A output",
+      "value": "Up to 18 W (QC 3.0)"
+    },
+    {
+      "label": "Both ports",
+      "value": "15 W shared"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 922
+}

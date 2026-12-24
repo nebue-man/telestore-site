@@ -1,12 +1,12 @@
-/* Accessories area: the Accessories page's category and brand cards, the six category pages
+/* Accessories area: the Accessories page's category and brand cards, the seven category pages
    (Category.dc.html) and the Brands page (Brands.dc.html). Data: assets/accessories.js.
    Breakpoints: 1100px (tablet: card rows become swipe rows) and 760px (phone). */
 
 .vh{position:absolute !important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ---------- Accessory category cards ("Choose your extras.", "More accessories") ---------- */
-.ax-cats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
-.ax-cats--more{grid-template-columns:repeat(5,minmax(0,1fr))}
+.ax-cats{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px;margin:0;padding:0;list-style:none}
+.ax-cats--more{grid-template-columns:repeat(6,minmax(0,1fr))}
 .ax-cat{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;min-height:200px;padding:20px 12px;border-radius:22px;background:#f5f8fb;border:2px solid #e3e9f0;color:#0f1b2d;text-align:center;text-decoration:none;transition:transform .25s ease,background-color .25s ease,border-color .25s ease,box-shadow .25s ease}
 .ax-cat:hover,.ax-cat:focus-visible{transform:translateY(-3px);background:#ffffff;border-color:#0f1b2d;box-shadow:0 16px 30px rgba(15,40,80,.12);color:#0f1b2d;text-decoration:none}
 .ax-cat:focus-visible{outline:3px solid #1d6590;outline-offset:2px}

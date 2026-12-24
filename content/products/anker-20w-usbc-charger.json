@@ -1,0 +1,70 @@
+{
+  "slug": "anker-20w-usbc-charger",
+  "kind": "accessory",
+  "sample": false,
+  "name": "20W USB-C Dock",
+  "brand": "anker",
+  "category": "docks",
+  "type": "Single port",
+  "model": "Zolo A2699",
+  "icon": "charger",
+  "tagline": "A very small 20 W wall charger with one USB-C port.",
+  "description": "A compact 20 W wall charger from Anker with one USB-C port. It uses GaN, which keeps the charger small, and temperature control to keep it cool while charging.",
+  "highlights": [
+    {
+      "value": "20 W",
+      "label": "fast charging"
+    },
+    {
+      "value": "USB-C",
+      "label": "port"
+    },
+    {
+      "value": "GaN",
+      "label": "compact size"
+    }
+  ],
+  "worksWith": "iPhone 8 and later, Samsung Galaxy and other USB-C phones, with a USB-C cable (not included)",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/anker-20w-usbc-charger/hero-1.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/anker-20w-usbc-charger/detail-1.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/anker-20w-usbc-charger/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 4500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Ports",
+      "value": "1 × USB-C"
+    },
+    {
+      "label": "Output",
+      "value": "Up to 20 W (PD 3.0)"
+    },
+    {
+      "label": "In the box",
+      "value": "Charger"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 920
+}

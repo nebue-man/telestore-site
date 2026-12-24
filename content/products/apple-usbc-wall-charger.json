@@ -1,25 +1,68 @@
 {
   "slug": "apple-usbc-wall-charger",
   "kind": "accessory",
-  "sample": true,
-  "name": "USB-C fast wall charger",
+  "sample": false,
+  "name": "20W USB-C Dock (Original)",
   "brand": "apple",
-  "category": "chargers-cables",
-  "type": "Wall chargers",
-  "model": "",
+  "category": "docks",
+  "type": "Single port",
+  "model": "20W USB-C Power Adapter",
   "icon": "charger",
-  "tagline": "",
-  "description": "",
-  "worksWith": "",
+  "tagline": "Apple's own 20 W charger for iPhone and iPad.",
+  "description": "The genuine Apple 20 W USB-C power adapter. It fast charges iPhone 8 and later, and also charges iPad, AirPods and Apple Watch.\n\nThe charging cable is sold separately.",
+  "highlights": [
+    {
+      "value": "20 W",
+      "label": "fast charging"
+    },
+    {
+      "value": "USB-C",
+      "label": "port"
+    },
+    {
+      "value": "Genuine",
+      "label": "Apple"
+    }
+  ],
+  "worksWith": "iPhone, iPad, AirPods and Apple Watch, with a USB-C charging cable (sold separately)",
   "photos": [],
-  "colours": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/apple-usbc-wall-charger/detail-1.webp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/apple-usbc-wall-charger/white.webp"
+      ]
+    }
+  ],
   "storage": [],
-  "prices": [],
+  "prices": [
+    {
+      "priceLkr": 8000
+    }
+  ],
   "specs": {},
-  "extraSpecs": [],
+  "extraSpecs": [
+    {
+      "label": "Ports",
+      "value": "1 × USB-C"
+    },
+    {
+      "label": "Output",
+      "value": "Up to 20 W"
+    },
+    {
+      "label": "In the box",
+      "value": "Charger"
+    }
+  ],
   "stock": "in-stock",
   "isNew": false,
-  "showOnHome": false,
+  "showOnHome": true,
   "retired": false,
-  "order": 1000
+  "order": 926
 }

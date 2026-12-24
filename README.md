@@ -14,7 +14,7 @@ Short URLs are mapped to the page files in `vercel.json`.
 | `/iphone`, `/samsung`, `/honor` | PhoneBrand.dc.html | One page for every Phone brand with its own address (reads the brand from the address) |
 | `/android` | Android.dc.html | Android (brand picker + price sort) |
 | `/accessories` | Accessories.dc.html | Accessories |
-| `/accessories/chargers-cables`, `/accessories/earbuds-audio`, `/accessories/bt-speakers`, `/accessories/cases-protection`, `/accessories/power-banks`, `/accessories/smart-watches` | Category.dc.html | One page for the six Accessory categories (reads the category from the address) |
+| `/accessories/chargers-cables`, `/accessories/docks`, `/accessories/earbuds-audio`, `/accessories/bt-speakers`, `/accessories/cases-protection`, `/accessories/power-banks`, `/accessories/smart-watches` | Category.dc.html | One page for the seven Accessory categories (reads the category from the address) |
 | `/brands` | Brands.dc.html | Accessories by brand; `/brands#anker` opens with Anker picked |
 | `/products` | Products.dc.html | All phones: every phone, by brand and price |
 | `/product` | ProductDetail.dc.html | Old sample product page (nothing links to it any more) |

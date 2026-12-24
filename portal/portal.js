@@ -858,7 +858,7 @@
           { key: 'colours', type: 'list', label: 'Brand colours', placeholder: '#1d1d1f', help: 'One or two colours, like #1d1d1f.' },
           { key: 'text', type: 'select', label: 'Text on the brand colour', options: [['white', 'White'], ['dark', 'Dark']] }] }] },
     accessoryCategories: { path: 'content/accessory-categories.json', title: 'Accessory categories', nav: 'brands', list: true,
-      intro: 'The six categories are part of the site\'s menus, so they can be changed but not added or removed.',
+      intro: 'The seven categories are part of the site\'s menus, so they can be changed but not added or removed.',
       fields: [{ key: 'items', type: 'repeat', fixed: true, title: function (c) { return c.name; },
         fields: [
           { key: 'name', type: 'text', label: 'Name' },

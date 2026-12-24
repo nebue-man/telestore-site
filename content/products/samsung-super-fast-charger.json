@@ -1,25 +1,68 @@
 {
   "slug": "samsung-super-fast-charger",
   "kind": "accessory",
-  "sample": true,
-  "name": "Super-fast wall charger",
+  "sample": false,
+  "name": "25W USB-C Adaptor",
   "brand": "samsung",
-  "category": "chargers-cables",
-  "type": "Wall chargers",
-  "model": "",
+  "category": "docks",
+  "type": "Single port",
+  "model": "EP-T2510",
   "icon": "charger",
-  "tagline": "",
-  "description": "",
-  "worksWith": "",
+  "tagline": "Samsung's 25 W Super Fast Charging adaptor.",
+  "description": "Samsung's 25 W wall charger with one USB-C port. It gives Super Fast Charging on Galaxy phones that support it, and fast charges other USB-C phones with Power Delivery.",
+  "highlights": [
+    {
+      "value": "25 W",
+      "label": "Super Fast Charging"
+    },
+    {
+      "value": "USB-C",
+      "label": "port"
+    },
+    {
+      "value": "PD 3.0 PPS",
+      "label": "fast charge support"
+    }
+  ],
+  "worksWith": "Samsung Galaxy phones with Super Fast Charging, iPhone and other USB-C phones, with a USB-C cable (not included)",
   "photos": [],
-  "colours": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/samsung-super-fast-charger/detail-1.webp"
+  ],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/samsung-super-fast-charger/white.webp"
+      ]
+    }
+  ],
   "storage": [],
-  "prices": [],
+  "prices": [
+    {
+      "priceLkr": 3000
+    }
+  ],
   "specs": {},
-  "extraSpecs": [],
+  "extraSpecs": [
+    {
+      "label": "Ports",
+      "value": "1 × USB-C"
+    },
+    {
+      "label": "Output",
+      "value": "Up to 25 W (PD 3.0, PPS)"
+    },
+    {
+      "label": "In the box",
+      "value": "Charger"
+    }
+  ],
   "stock": "in-stock",
   "isNew": false,
-  "showOnHome": false,
+  "showOnHome": true,
   "retired": false,
-  "order": 1001
+  "order": 927
 }

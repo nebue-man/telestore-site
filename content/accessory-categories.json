@@ -4,13 +4,24 @@
     "name": "Chargers & Cables",
     "art": "/assets/icons/categories/chargers-cables.svg",
     "gradient": "linear-gradient(120deg,#e7f5ff 0%,#d0ebff 55%,#e5dbff 100%)",
-    "description": "Fast wall chargers, tough cables, car chargers and wireless pads for iPhone and Android.",
+    "description": "Charger kits, tough cables, car chargers and wireless pads for iPhone and Android.",
     "types": [
-      "Wall chargers",
       "Charger kits",
       "Cables",
       "Car chargers",
       "Wireless chargers"
+    ]
+  },
+  {
+    "slug": "docks",
+    "name": "Docks",
+    "art": "/assets/icons/categories/docks.svg",
+    "gradient": "linear-gradient(120deg,#e3fafc 0%,#c5f6fa 50%,#fff3bf 100%)",
+    "description": "Wall chargers for iPhone and Android, from 20 W docks to 65 W GaN chargers.",
+    "types": [
+      "Single port",
+      "Dual port",
+      "Multi-port"
     ]
   },
   {

@@ -37,7 +37,7 @@ One of the three top-level areas of the shop that the Home page opens with: Acce
 _Avoid_: category (that word means an Accessory category)
 
 **Accessory category**:
-One of the six kinds of accessory the store sells: Chargers & Cables, Earbuds & Audio, BT Speakers, Cases & Protection, Power Banks and Smart Watches. Each has its own page, and every accessory belongs to exactly one.
+One of the seven kinds of accessory the store sells: Chargers & Cables, Docks (wall chargers), Earbuds & Audio, BT Speakers, Cases & Protection, Power Banks and Smart Watches. Each has its own page, and every accessory belongs to exactly one.
 _Avoid_: category on its own when a Department could be meant; collection
 
 **Accessory brand**:

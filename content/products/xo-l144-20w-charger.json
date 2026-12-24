@@ -1,0 +1,73 @@
+{
+  "slug": "xo-l144-20w-charger",
+  "kind": "accessory",
+  "sample": false,
+  "name": "L144 20W Fast Charger Adaptor",
+  "brand": "xo",
+  "category": "docks",
+  "type": "Dual port",
+  "model": "L144",
+  "icon": "charger",
+  "tagline": "A small, rounded 20 W charger with two ports.",
+  "description": "A 20 W wall charger from XO with one USB-C port and one USB-A port. The USB-C port gives up to 20 W for fast charging, and the USB-A port up to 18 W.\n\nWith both ports in use, the charger shares 15 W between them.",
+  "highlights": [
+    {
+      "value": "20 W",
+      "label": "USB-C fast charging"
+    },
+    {
+      "value": "18 W",
+      "label": "USB-A"
+    },
+    {
+      "value": "2",
+      "label": "ports"
+    }
+  ],
+  "worksWith": "iPhone, Samsung Galaxy and other phones, with a USB-C or USB-A cable",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/xo-l144-20w-charger/hero-1.webp",
+    "/assets/products/xo-l144-20w-charger/hero-2.webp"
+  ],
+  "detailPhotos": [],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/xo-l144-20w-charger/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 2300
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Ports",
+      "value": "1 × USB-C, 1 × USB-A"
+    },
+    {
+      "label": "USB-C output",
+      "value": "Up to 20 W (PD)"
+    },
+    {
+      "label": "USB-A output",
+      "value": "Up to 18 W"
+    },
+    {
+      "label": "Both ports",
+      "value": "15 W shared"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 924
+}
