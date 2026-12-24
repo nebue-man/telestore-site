@@ -1,0 +1,66 @@
+{
+  "slug": "xo-pb309-power-bank",
+  "kind": "accessory",
+  "sample": false,
+  "name": "PB309 22.5W Digital Power Bank 20000mAh",
+  "brand": "xo",
+  "category": "power-banks",
+  "type": "High capacity",
+  "model": "PB309",
+  "icon": "bank",
+  "tagline": "A 20000 mAh, 22.5 W power bank with a digital display.",
+  "description": "A 20000 mAh power bank from XO with fast charging up to 22.5 W. The digital display shows how much power is left.",
+  "highlights": [
+    {
+      "value": "20000 mAh",
+      "label": "capacity"
+    },
+    {
+      "value": "22.5 W",
+      "label": "fast charging"
+    },
+    {
+      "value": "Digital",
+      "label": "battery display"
+    }
+  ],
+  "worksWith": "iPhone, Samsung Galaxy and other phones, earbuds and small USB devices, with a USB cable",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [],
+  "colours": [
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/xo-pb309-power-bank/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 8500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Capacity",
+      "value": "20000 mAh"
+    },
+    {
+      "label": "Output",
+      "value": "Up to 22.5 W"
+    },
+    {
+      "label": "Display",
+      "value": "Digital battery level"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 913
+}

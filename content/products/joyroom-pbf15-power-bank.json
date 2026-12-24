@@ -1,0 +1,69 @@
+{
+  "slug": "joyroom-pbf15-power-bank",
+  "kind": "accessory",
+  "sample": false,
+  "name": "JR-PBF15 22.5W Power Bank 10000mAh",
+  "brand": "joyroom",
+  "category": "power-banks",
+  "type": "Pocket size",
+  "model": "JR-PBF15",
+  "icon": "bank",
+  "tagline": "A slim 22.5 W power bank with a digital battery display.",
+  "description": "A 10000 mAh power bank from JOYROOM with fast charging up to 22.5 W. The digital display shows exactly how much power is left.\n\nIt can charge up to three devices at the same time.",
+  "highlights": [
+    {
+      "value": "10000 mAh",
+      "label": "capacity"
+    },
+    {
+      "value": "22.5 W",
+      "label": "fast charging"
+    },
+    {
+      "value": "3",
+      "label": "devices at once"
+    }
+  ],
+  "worksWith": "iPhone, Samsung Galaxy and other phones, earbuds and small USB devices, with a USB cable",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/joyroom-pbf15-power-bank/hero-1.webp",
+    "/assets/products/joyroom-pbf15-power-bank/hero-2.webp"
+  ],
+  "detailPhotos": [],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/joyroom-pbf15-power-bank/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 9500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Capacity",
+      "value": "10000 mAh"
+    },
+    {
+      "label": "Output",
+      "value": "Up to 22.5 W"
+    },
+    {
+      "label": "Display",
+      "value": "Digital battery level"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 902
+}

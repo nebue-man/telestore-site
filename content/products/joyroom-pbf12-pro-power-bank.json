@@ -1,0 +1,77 @@
+{
+  "slug": "joyroom-pbf12-pro-power-bank",
+  "kind": "accessory",
+  "sample": false,
+  "name": "JR-PBF12 Pro 22.5W Power Bank 10000mAh",
+  "brand": "joyroom",
+  "category": "power-banks",
+  "type": "Pocket size",
+  "model": "JR-PBF12 Pro",
+  "icon": "bank",
+  "tagline": "A light 22.5 W power bank with three ports.",
+  "description": "A 10000 mAh power bank from JOYROOM with fast charging up to 22.5 W, or 20 W with Power Delivery for iPhones. The USB-C port fast charges in both directions.\n\nIt has three output ports and LED lights for the battery level, and it weighs 238 g.",
+  "highlights": [
+    {
+      "value": "10000 mAh",
+      "label": "capacity"
+    },
+    {
+      "value": "22.5 W",
+      "label": "fast charging"
+    },
+    {
+      "value": "3",
+      "label": "devices at once"
+    },
+    {
+      "value": "238 g",
+      "label": "weight"
+    }
+  ],
+  "worksWith": "iPhone, Samsung Galaxy and other phones, earbuds and small USB devices, with a USB cable",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/joyroom-pbf12-pro-power-bank/detail-1.webp",
+    "/assets/products/joyroom-pbf12-pro-power-bank/detail-2.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/joyroom-pbf12-pro-power-bank/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 11000
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Capacity",
+      "value": "10000 mAh"
+    },
+    {
+      "label": "Output",
+      "value": "Up to 22.5 W (PD 20 W, QC 3.0)"
+    },
+    {
+      "label": "Ports",
+      "value": "1 × USB-C (in and out), 2 × USB-A"
+    },
+    {
+      "label": "Weight",
+      "value": "238 g"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 904
+}

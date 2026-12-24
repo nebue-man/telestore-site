@@ -1,0 +1,85 @@
+{
+  "slug": "xo-pb312-power-bank",
+  "kind": "accessory",
+  "sample": false,
+  "name": "PB312 Light Display Power Bank 10000mAh",
+  "brand": "xo",
+  "category": "power-banks",
+  "type": "Pocket size",
+  "model": "PB312",
+  "icon": "bank",
+  "tagline": "A slim 10000 mAh power bank with battery level lights.",
+  "description": "A slim 10000 mAh power bank from XO with two USB-A ports for charging and a USB-C port for recharging it. It is 16 mm thick and weighs 217 g, and lights show how much power is left.",
+  "highlights": [
+    {
+      "value": "10000 mAh",
+      "label": "capacity"
+    },
+    {
+      "value": "2",
+      "label": "USB-A ports"
+    },
+    {
+      "value": "217 g",
+      "label": "weight"
+    }
+  ],
+  "worksWith": "iPhone, Samsung Galaxy and other phones, earbuds and small USB devices, with a USB cable",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/xo-pb312-power-bank/black.webp"
+      ]
+    },
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/xo-pb312-power-bank/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 4000
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Capacity",
+      "value": "10000 mAh"
+    },
+    {
+      "label": "Output",
+      "value": "2 × USB-A, 10 W in total"
+    },
+    {
+      "label": "Input",
+      "value": "USB-C, 10 W"
+    },
+    {
+      "label": "Battery level",
+      "value": "Lights"
+    },
+    {
+      "label": "Size",
+      "value": "143 × 68 × 16 mm"
+    },
+    {
+      "label": "Weight",
+      "value": "217 g"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 911
+}

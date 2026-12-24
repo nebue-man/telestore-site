@@ -160,5 +160,15 @@
     ],
     "text": "dark",
     "logo": "/assets/brands/soundcore.svg"
+  },
+  {
+    "slug": "wiwu",
+    "name": "WiWU",
+    "colours": [
+      "#0f2949",
+      "#e60012"
+    ],
+    "text": "white",
+    "logo": "/assets/brands/wiwu.png"
   }
 ]

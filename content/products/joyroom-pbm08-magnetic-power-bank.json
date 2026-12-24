@@ -1,0 +1,80 @@
+{
+  "slug": "joyroom-pbm08-magnetic-power-bank",
+  "kind": "accessory",
+  "sample": false,
+  "name": "JR-PBM08 20W Ultra Slim Magnetic Power Bank 5000mAh",
+  "brand": "joyroom",
+  "category": "power-banks",
+  "type": "Magnetic",
+  "model": "JR-PBM08",
+  "icon": "bank",
+  "tagline": "A 9.2 mm thin magnetic power bank that fits in a pocket.",
+  "description": "A very thin 5000 mAh magnetic power bank from JOYROOM. It snaps onto the phone and charges it wirelessly at up to 15 W, or at up to 20 W with a USB-C cable.\n\nIt is 9.2 mm thick and weighs 120 g.",
+  "highlights": [
+    {
+      "value": "5000 mAh",
+      "label": "capacity"
+    },
+    {
+      "value": "9.2 mm",
+      "label": "thin"
+    },
+    {
+      "value": "20 W",
+      "label": "with a cable"
+    },
+    {
+      "value": "15 W",
+      "label": "wireless charging"
+    }
+  ],
+  "worksWith": "iPhone 12 and later with magnetic charging; other phones with a USB cable",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/joyroom-pbm08-magnetic-power-bank/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "Grey",
+      "hex": "#5d6069",
+      "photos": [
+        "/assets/products/joyroom-pbm08-magnetic-power-bank/grey.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 14500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Capacity",
+      "value": "5000 mAh"
+    },
+    {
+      "label": "USB-C output",
+      "value": "Up to 20 W (PD)"
+    },
+    {
+      "label": "Wireless output",
+      "value": "Up to 15 W"
+    },
+    {
+      "label": "Size",
+      "value": "102 × 67 × 9.2 mm"
+    },
+    {
+      "label": "Weight",
+      "value": "120 g"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 905
+}

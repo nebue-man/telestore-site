@@ -1,0 +1,87 @@
+{
+  "slug": "xo-pb313-power-bank",
+  "kind": "accessory",
+  "sample": false,
+  "name": "PB313 Light Display Power Bank 20000mAh",
+  "brand": "xo",
+  "category": "power-banks",
+  "type": "High capacity",
+  "model": "PB313",
+  "icon": "bank",
+  "tagline": "A 20000 mAh power bank with battery level lights.",
+  "description": "A 20000 mAh power bank from XO with two USB-A ports for charging and a USB-C port for recharging it. Lights show how much power is left.",
+  "highlights": [
+    {
+      "value": "20000 mAh",
+      "label": "capacity"
+    },
+    {
+      "value": "2",
+      "label": "USB-A ports"
+    },
+    {
+      "value": "390 g",
+      "label": "weight"
+    }
+  ],
+  "worksWith": "iPhone, Samsung Galaxy and other phones, earbuds and small USB devices, with a USB cable",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/xo-pb313-power-bank/hero-1.webp",
+    "/assets/products/xo-pb313-power-bank/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/xo-pb313-power-bank/detail-1.webp",
+    "/assets/products/xo-pb313-power-bank/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/xo-pb313-power-bank/black.webp"
+      ]
+    },
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/xo-pb313-power-bank/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 7500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Capacity",
+      "value": "20000 mAh"
+    },
+    {
+      "label": "Output",
+      "value": "2 × USB-A, 10 W in total"
+    },
+    {
+      "label": "Input",
+      "value": "USB-C, 10 W"
+    },
+    {
+      "label": "Battery level",
+      "value": "Lights"
+    },
+    {
+      "label": "Weight",
+      "value": "390 g"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 910
+}

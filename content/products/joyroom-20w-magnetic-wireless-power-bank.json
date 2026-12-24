@@ -1,0 +1,32 @@
+{
+  "slug": "joyroom-20w-magnetic-wireless-power-bank",
+  "kind": "accessory",
+  "sample": false,
+  "name": "20W Magnetic Wireless Power Bank 10000mAh",
+  "brand": "joyroom",
+  "category": "power-banks",
+  "type": "Magnetic",
+  "model": "20W, 10000mAh",
+  "icon": "bank",
+  "tagline": "A 10000 mAh JOYROOM power bank with magnetic wireless charging.",
+  "description": "",
+  "highlights": [],
+  "worksWith": "iPhone 12 and later with magnetic charging; other phones with a USB cable",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 13500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 901
+}

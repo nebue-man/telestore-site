@@ -1,0 +1,80 @@
+{
+  "slug": "denmen-dp09-power-bank",
+  "kind": "accessory",
+  "sample": false,
+  "name": "DP09 Power Bank 10000mAh",
+  "brand": "denmen",
+  "category": "power-banks",
+  "type": "Pocket size",
+  "model": "DP09",
+  "icon": "bank",
+  "tagline": "A light 10000 mAh power bank with two USB ports.",
+  "description": "A 10000 mAh power bank from DENMEN with two USB-A ports, so it can charge two devices at the same time. It recharges through USB-C, is 16 mm thick and weighs 220 g.",
+  "highlights": [
+    {
+      "value": "10000 mAh",
+      "label": "capacity"
+    },
+    {
+      "value": "2.1 A",
+      "label": "output"
+    },
+    {
+      "value": "2",
+      "label": "USB-A ports"
+    },
+    {
+      "value": "220 g",
+      "label": "weight"
+    }
+  ],
+  "worksWith": "iPhone, Samsung Galaxy and other phones, earbuds and small USB devices, with a USB cable",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/denmen-dp09-power-bank/detail-1.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/denmen-dp09-power-bank/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 3500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Capacity",
+      "value": "10000 mAh"
+    },
+    {
+      "label": "Output",
+      "value": "2 × USB-A, 5 V, 2.1 A"
+    },
+    {
+      "label": "Input",
+      "value": "USB-C, 5 V, 2.1 A"
+    },
+    {
+      "label": "Size",
+      "value": "137 × 69 × 16 mm"
+    },
+    {
+      "label": "Weight",
+      "value": "220 g"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 914
+}

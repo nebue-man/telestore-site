@@ -1,0 +1,74 @@
+{
+  "slug": "joyroom-pbf14-power-bank",
+  "kind": "accessory",
+  "sample": false,
+  "name": "JR-PBF14 2.4A Power Bank 20000mAh",
+  "brand": "joyroom",
+  "category": "power-banks",
+  "type": "High capacity",
+  "model": "JR-PBF14",
+  "icon": "bank",
+  "tagline": "A big 20000 mAh battery for days away from a socket.",
+  "description": "A 20000 mAh power bank from JOYROOM with three output ports, so it can charge three devices at the same time. The USB-C port also recharges the power bank.\n\nLED lights show how much power is left.",
+  "highlights": [
+    {
+      "value": "20000 mAh",
+      "label": "capacity"
+    },
+    {
+      "value": "2.4 A",
+      "label": "output"
+    },
+    {
+      "value": "3",
+      "label": "devices at once"
+    }
+  ],
+  "worksWith": "iPhone, Samsung Galaxy and other phones, earbuds and small USB devices, with a USB cable",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/joyroom-pbf14-power-bank/detail-1.webp",
+    "/assets/products/joyroom-pbf14-power-bank/detail-2.webp",
+    "/assets/products/joyroom-pbf14-power-bank/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/joyroom-pbf14-power-bank/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 14000
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Capacity",
+      "value": "20000 mAh"
+    },
+    {
+      "label": "Output",
+      "value": "2.4 A"
+    },
+    {
+      "label": "Ports",
+      "value": "1 × USB-C (in and out), 2 × USB-A"
+    },
+    {
+      "label": "Battery level",
+      "value": "LED lights"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 909
+}

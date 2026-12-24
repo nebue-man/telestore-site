@@ -1,0 +1,32 @@
+{
+  "slug": "wiwu-magnetic-power-bank",
+  "kind": "accessory",
+  "sample": false,
+  "name": "Magnetic Power Bank 10000mAh",
+  "brand": "wiwu",
+  "category": "power-banks",
+  "type": "Magnetic",
+  "model": "10000mAh",
+  "icon": "bank",
+  "tagline": "A 10000 mAh WiWU power bank that attaches with magnets.",
+  "description": "",
+  "highlights": [],
+  "worksWith": "iPhone 12 and later with magnetic charging; other phones with a USB cable",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [],
+  "colours": [],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 10500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 916
+}

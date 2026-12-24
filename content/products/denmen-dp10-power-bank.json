@@ -1,0 +1,85 @@
+{
+  "slug": "denmen-dp10-power-bank",
+  "kind": "accessory",
+  "sample": false,
+  "name": "DP10 Power Bank 20000mAh",
+  "brand": "denmen",
+  "category": "power-banks",
+  "type": "High capacity",
+  "model": "DP10",
+  "icon": "bank",
+  "tagline": "A 20000 mAh power bank with two USB ports.",
+  "description": "A 20000 mAh power bank from DENMEN with two USB-A ports, so it can charge two devices at the same time. It recharges through USB-C and weighs 392 g.",
+  "highlights": [
+    {
+      "value": "20000 mAh",
+      "label": "capacity"
+    },
+    {
+      "value": "2.1 A",
+      "label": "output"
+    },
+    {
+      "value": "2",
+      "label": "USB-A ports"
+    },
+    {
+      "value": "392 g",
+      "label": "weight"
+    }
+  ],
+  "worksWith": "iPhone, Samsung Galaxy and other phones, earbuds and small USB devices, with a USB cable",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/denmen-dp10-power-bank/black.webp"
+      ]
+    },
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/denmen-dp10-power-bank/white.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 4500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Capacity",
+      "value": "20000 mAh"
+    },
+    {
+      "label": "Output",
+      "value": "2 × USB-A, 5 V, 2.1 A"
+    },
+    {
+      "label": "Input",
+      "value": "USB-C, 5 V, 2.1 A"
+    },
+    {
+      "label": "Size",
+      "value": "137 × 69 × 28 mm"
+    },
+    {
+      "label": "Weight",
+      "value": "392 g"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 915
+}

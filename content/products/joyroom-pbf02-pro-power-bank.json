@@ -1,0 +1,87 @@
+{
+  "slug": "joyroom-pbf02-pro-power-bank",
+  "kind": "accessory",
+  "sample": false,
+  "name": "JR-PBF02 Pro 45W Power Bank 20000mAh",
+  "brand": "joyroom",
+  "category": "power-banks",
+  "type": "High capacity",
+  "model": "JR-PBF02 Pro",
+  "icon": "bank",
+  "tagline": "Enough power for a tablet or laptop, with a digital display.",
+  "description": "A 20000 mAh power bank from JOYROOM with up to 45 W, enough to fast charge phones, tablets and many USB-C laptops. Two USB-C and two USB-A ports can charge four devices at the same time.\n\nThe digital display shows the battery level. With a 30 W charger, the power bank fills in about 3 hours.",
+  "highlights": [
+    {
+      "value": "20000 mAh",
+      "label": "capacity"
+    },
+    {
+      "value": "45 W",
+      "label": "fast charging"
+    },
+    {
+      "value": "4",
+      "label": "devices at once"
+    },
+    {
+      "value": "3 hours",
+      "label": "to recharge"
+    }
+  ],
+  "worksWith": "Phones, tablets, USB-C laptops, earbuds and watches, with a USB cable",
+  "photos": [],
+  "heroPhotos": [
+    "/assets/products/joyroom-pbf02-pro-power-bank/hero-1.webp",
+    "/assets/products/joyroom-pbf02-pro-power-bank/hero-2.webp"
+  ],
+  "detailPhotos": [
+    "/assets/products/joyroom-pbf02-pro-power-bank/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/joyroom-pbf02-pro-power-bank/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 20500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Capacity",
+      "value": "20000 mAh"
+    },
+    {
+      "label": "USB-C output",
+      "value": "Up to 45 W"
+    },
+    {
+      "label": "USB-A output",
+      "value": "Up to 22.5 W"
+    },
+    {
+      "label": "Ports",
+      "value": "2 × USB-C, 2 × USB-A"
+    },
+    {
+      "label": "Input",
+      "value": "Up to 30 W"
+    },
+    {
+      "label": "Display",
+      "value": "Digital battery level"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 907
+}

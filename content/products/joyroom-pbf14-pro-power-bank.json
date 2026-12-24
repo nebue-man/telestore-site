@@ -1,0 +1,73 @@
+{
+  "slug": "joyroom-pbf14-pro-power-bank",
+  "kind": "accessory",
+  "sample": false,
+  "name": "JR-PBF14 Pro 22.5W Power Bank 20000mAh",
+  "brand": "joyroom",
+  "category": "power-banks",
+  "type": "High capacity",
+  "model": "JR-PBF14 Pro",
+  "icon": "bank",
+  "tagline": "A 20000 mAh power bank with 22.5 W fast charging.",
+  "description": "A 20000 mAh power bank from JOYROOM with fast charging up to 22.5 W, or 20 W with Power Delivery for iPhones.\n\nIt has one USB-C port and two USB-A ports, so it can charge three devices at the same time. LED lights show the battery level.",
+  "highlights": [
+    {
+      "value": "20000 mAh",
+      "label": "capacity"
+    },
+    {
+      "value": "22.5 W",
+      "label": "fast charging"
+    },
+    {
+      "value": "3",
+      "label": "devices at once"
+    }
+  ],
+  "worksWith": "iPhone, Samsung Galaxy and other phones, earbuds and small USB devices, with a USB cable",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/joyroom-pbf14-pro-power-bank/detail-1.webp",
+    "/assets/products/joyroom-pbf14-pro-power-bank/detail-2.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/joyroom-pbf14-pro-power-bank/black.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 14500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Capacity",
+      "value": "20000 mAh"
+    },
+    {
+      "label": "Output",
+      "value": "Up to 22.5 W (PD 20 W, QC 3.0)"
+    },
+    {
+      "label": "Ports",
+      "value": "1 × USB-C (in and out), 2 × USB-A"
+    },
+    {
+      "label": "Battery level",
+      "value": "LED lights"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 906
+}

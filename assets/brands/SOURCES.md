@@ -18,5 +18,6 @@ The logos are the brands' trademarks, shown here only to say which brands TeleSt
 | joyroom.png | joyroom.com, JOYROOM's official store (its logo, trimmed) |
 | aibimy.png | aibimy.pk, AIBIMY's Pakistan store (its logo, trimmed) |
 | soundcore.svg | soundcore.com (the wordmark on its Select 4 Go page, traced to SVG) |
+| wiwu.png | wiwu.com, WiWU's official site (the wordmark from its logo, recoloured from white to the logo's navy so it shows on white) |
 
 To swap one for a file from the client, keep the same name, or change `logo` for that brand in assets/accessories.js.
