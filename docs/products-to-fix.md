@@ -1,21 +1,19 @@
 # Products to fix
 
-Checked against the product files on 2026-12-24. 113 products in all: 22 of the 78 on show are incomplete, and the ones in section 5 only need a detail confirmed.
+Checked against the product files on 2026-12-24. 113 products in all: 20 of the 78 on show are incomplete, and the ones in section 5 only need a detail confirmed.
 When a product is fixed, change its `[ ]` to `[x]` or delete the row.
 
 | Section | Problem | Products |
 |---|---|---|
-| 1 | Real products with no photo or details | 3 |
+| 1 | Real product with no photo or details | 1 |
 | 2 | Sample accessories, now hidden: no photo, price, model or details | 35 |
 | 3 | Samsung and HONOR phones: no photo, price or description | 13 |
 | 4 | iPhones: no price | 6 |
 | 5 | Complete, but something is a guess or a photo is weak | see list |
 
-## 1. Real products with no photo or details
+## 1. Real product with no photo or details
 
 - [ ] **AIBIMY MY739BT Bluetooth Speaker** (Rs 5,900), `/product/aibimy-my739bt-speaker`. The model was not found anywhere online; MY239BT exists, so the number may be a typo. Needed: the model number from the box, or a clear photo.
-- [ ] **JOYROOM 20W Magnetic Wireless Power Bank 10000mAh** (Rs 13,500), `/product/joyroom-20w-magnetic-wireless-power-bank`. The order gave no model, and two JOYROOM models fit (JR-W020 and JR-W050, which has a ring holder). Needed: the model number from the box.
-- [ ] **WiWU Magnetic Power Bank 10000mAh** (Rs 10,500), `/product/wiwu-magnetic-power-bank`. The order gave no model, and WiWU has several near this price (Wi-P043, SA23, P15-1, Snap Cube). Needed: the model number from the box.
 
 ## 2. Sample accessories (hidden)
 
@@ -140,9 +138,7 @@ Photos, description and specs are done. Needed: price, and confirmation that the
 - [ ] **Anker 322 cables**: 1.8 m versions are listed. Is that the length in stock?
 - [ ] **LDNIO LC341i cable**: only beige is listed. Is that the colour in stock?
 - [ ] **DENMEN D01 cables**: which colours are in stock? The D01L (USB to Lightning, Rs 650) is held back and not on the site; the order wrote it as D01T, so confirm the model.
-- [ ] **JOYROOM JR-W020 power bank**: the order says 22.5 W, but JOYROOM gives 20 W for this model, so the wattage is left off the page. Check the box.
-- [ ] **JOYROOM JR-PBF12 and JR-PBF14 power banks**: listed as 2.4 A, as JOYROOM gives it (the order wrote "2.4w" for the PBF12).
-- [ ] **JOYROOM JR-PBM08 Pro power bank**: some JOYROOM pictures say 20 W and others 22.5 W; the page follows the order, 22.5 W. Check the box.
-- [ ] **Power bank colours**: black and white are listed for JR-W020, JR-PBF12, PB308, PB312, PB313 and DP10; grey and gold for JR-PBM08 Pro; one colour for the rest. Which are in stock?
+- [ ] **JOYROOM JR-W050 power bank** (Rs 13,500): the order gave no model. The JR-W050 was chosen on 2026-12-24 as the first JOYROOM 20 W magnetic model not already on the list. Check the box.
+- [ ] **WiWU Snap Cube power bank** (Rs 10,500): the order gave no model. The Snap Cube was chosen on 2026-12-24 because a local shop sells it at Rs 10,490; other shops ask about Rs 7,400. Check the box. Its photos come from shops, as WiWU's site no longer shows it.
 - [ ] **XO PB309 power bank**: the maker has only one photo, in white, and no spec sheet.
 - [ ] **DENMEN DP09 and DP10 power banks**: the maker's photos are small (800 px), so these are the softest in the category. The DP09's white photo was too small to use. Shop photos would help.

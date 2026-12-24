@@ -1,0 +1,90 @@
+{
+  "slug": "joyroom-w050-magnetic-power-bank",
+  "kind": "accessory",
+  "sample": false,
+  "name": "JR-W050 20W Magnetic Wireless Power Bank 10000mAh",
+  "brand": "joyroom",
+  "category": "power-banks",
+  "type": "Magnetic",
+  "model": "JR-W050",
+  "icon": "bank",
+  "tagline": "A magnetic power bank with a ring that holds and stands your phone.",
+  "description": "A 10000 mAh magnetic power bank from JOYROOM. It snaps onto the phone and charges it wirelessly at up to 15 W, or at up to 20 W with a USB-C cable.\n\nThe built-in ring is a finger grip, and it folds out into a stand for watching videos while the phone charges.",
+  "highlights": [
+    {
+      "value": "10000 mAh",
+      "label": "capacity"
+    },
+    {
+      "value": "20 W",
+      "label": "with a cable"
+    },
+    {
+      "value": "15 W",
+      "label": "wireless charging"
+    },
+    {
+      "value": "Ring",
+      "label": "grip and stand"
+    }
+  ],
+  "worksWith": "iPhone 12 and later with magnetic charging; other phones with a USB cable",
+  "photos": [],
+  "heroPhotos": [],
+  "detailPhotos": [
+    "/assets/products/joyroom-w050-magnetic-power-bank/box.webp"
+  ],
+  "colours": [
+    {
+      "name": "Black",
+      "hex": "#1c1c1e",
+      "photos": [
+        "/assets/products/joyroom-w050-magnetic-power-bank/black.webp"
+      ]
+    },
+    {
+      "name": "White",
+      "hex": "#f4f4f2",
+      "photos": [
+        "/assets/products/joyroom-w050-magnetic-power-bank/white.webp"
+      ]
+    },
+    {
+      "name": "Blue",
+      "hex": "#a9dde3",
+      "photos": [
+        "/assets/products/joyroom-w050-magnetic-power-bank/blue.webp"
+      ]
+    }
+  ],
+  "storage": [],
+  "prices": [
+    {
+      "priceLkr": 13500
+    }
+  ],
+  "specs": {},
+  "extraSpecs": [
+    {
+      "label": "Capacity",
+      "value": "10000 mAh"
+    },
+    {
+      "label": "USB-C output",
+      "value": "Up to 20 W (PD)"
+    },
+    {
+      "label": "Wireless output",
+      "value": "Up to 15 W"
+    },
+    {
+      "label": "Battery level",
+      "value": "LED lights"
+    }
+  ],
+  "stock": "in-stock",
+  "isNew": false,
+  "showOnHome": true,
+  "retired": false,
+  "order": 901
+}

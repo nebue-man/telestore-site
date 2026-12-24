@@ -2,18 +2,22 @@
   "slug": "joyroom-w020-magnetic-power-bank",
   "kind": "accessory",
   "sample": false,
-  "name": "JR-W020 10000mAh Magnetic Power Bank",
+  "name": "JR-W020 20W Magnetic Power Bank 10000mAh",
   "brand": "joyroom",
   "category": "power-banks",
   "type": "Magnetic",
   "model": "JR-W020",
   "icon": "bank",
   "tagline": "Snaps onto your iPhone and charges it without a cable.",
-  "description": "A 10000 mAh magnetic power bank from JOYROOM. It snaps onto the back of the phone and charges it wirelessly at up to 15 W, and it is small enough not to block the camera.\n\nIt also has a USB-C and a USB-A port for charging with a cable.",
+  "description": "A 10000 mAh magnetic power bank from JOYROOM. It snaps onto the back of the phone and charges it wirelessly at up to 15 W, or at up to 20 W with a USB-C cable. It is small enough not to block the camera.\n\nIt also has a USB-A port for a second cable.",
   "highlights": [
     {
       "value": "10000 mAh",
       "label": "capacity"
+    },
+    {
+      "value": "20 W",
+      "label": "with a cable"
     },
     {
       "value": "15 W",
@@ -57,6 +61,10 @@
     {
       "label": "Capacity",
       "value": "10000 mAh"
+    },
+    {
+      "label": "USB-C output",
+      "value": "Up to 20 W (PD)"
     },
     {
       "label": "Wireless output",
