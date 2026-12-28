@@ -110,6 +110,12 @@ function checkContent(c) {
     if (slideIds.has(s.id)) problems.push(name + ': two slides have this id');
     slideIds.add(s.id);
     if (s.__file && s.__file !== s.id + '.json') problems.push(name + ': the file must be named ' + s.id + '.json');
+    // an ad's picture is read into a canvas, so it must be on the site; its colour is one plain colour
+    if (s.ad && s.ad.image) {
+      if (!/^\/assets\/[A-Za-z0-9_./-]+\.(png|jpe?g|webp)$/i.test(s.ad.image) || /\.\./.test(s.ad.image)) problems.push(name + ': the ad picture must be a picture on the site, e.g. /assets/slides/ad-earbuds.webp');
+      if (!/^#[0-9a-f]{6}$/i.test(s.ad.color || '')) problems.push(name + ': the ad colour must look like #bcdcf3');
+      if (s.ad.scale != null && !(typeof s.ad.scale === 'number' && s.ad.scale >= 0.5 && s.ad.scale <= 1.5)) problems.push(name + ': the ad picture size must be from 0.5 to 1.5');
+    }
     // only links that can't run script: a page on the site, a web address, or the WhatsApp chat
     (s.ctas || []).forEach((c, i) => {
       if (!/^(whatsapp$|\/(?!\/)|https?:\/\/)/.test(String(c.href || ''))) problems.push(name + ': button ' + (i + 1) + ' must link to a page (/...), a web address (https://...) or whatsapp');

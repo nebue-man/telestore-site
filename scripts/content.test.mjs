@@ -211,3 +211,18 @@ test('a link preview says the Special sale price, its last day and the old price
   assert.equal(about({ saleEndDate: '2027-01-05' }, '2026-12-28'), 'Fits a pocket. Rs 2,500. Special sale until 5 January 2027: Rs 2,200.');
   assert.equal(about({ saleEndDate: '2027-01-05' }, '2027-01-06'), 'Fits a pocket. Rs 2,500.');
 });
+
+test('an ad slide needs a picture on the site, a plain colour and a sensible size', () => {
+  const c = base();
+  const slide = (id, ad) => ({ id, title: 'T', ctas: [], ad });
+  c.slides = [
+    slide('good', { image: '/assets/slides/ad-earbuds.webp', color: '#cfe6da', scale: 1.1 }),
+    slide('ordinary', { image: '', color: '' }),
+    slide('bad', { image: 'https://example.com/x.png', color: 'red', scale: 9 })
+  ];
+  assert.deepEqual(checkContent(c), [
+    'slide bad: the ad picture must be a picture on the site, e.g. /assets/slides/ad-earbuds.webp',
+    'slide bad: the ad colour must look like #bcdcf3',
+    'slide bad: the ad picture size must be from 0.5 to 1.5'
+  ]);
+});

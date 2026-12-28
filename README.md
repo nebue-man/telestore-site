@@ -208,6 +208,11 @@ page's main heading.
 - `side`: the right-hand box (hidden on phones and tablets, so don't put anything there that only it
   says): `illustration` (`name`: charger, phone, buds, battery, case, watch, cable), `image`, `video`,
   `placeholder` or `floating`.
+- `ad`: makes the slide a product ad, `{ "image", "color", "scale" }`: a cut-out product picture on a transparent
+  background (about 800 px), one plain background colour (`#bcdcf3`) and the picture's size (0.5 to 1.5, usually 1).
+  The `title` is set large behind the product, so keep it to one to three words. Ads slide into each other with the
+  liquid effect (`assets/liquid-drag.js`) and can be dragged; other slides crossfade. An ad ignores `titleCycle`,
+  `background`, `media`, `side` and `badge`, and hides `text` on phones and tablets.
 - `badge`: an optional round badge `{ "big", "small" }`.
 - `ctas`: buttons `{ "label", "href", "style" }`, style `light`, `outline`, `whatsapp` or `navy`. An
   `href` of `whatsapp` opens the store's WhatsApp chat.

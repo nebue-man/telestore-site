@@ -2,31 +2,16 @@
   "id": "welcome",
   "tag": "Island-wide delivery within 48 hours",
   "tagIcon": "dot",
-  "title": "Accessories, made",
-  "titleCycle": [
-    "simple",
-    "genuine",
-    "yours"
-  ],
-  "text": "Genuine chargers, cables, earbuds, cases and power banks, plus the latest iPhones and Android phones. Add everything you need to your cart and get one bill on WhatsApp.",
-  "background": "radial-gradient(ellipse 40% 22% at 72% 12%,rgba(255,255,255,.75) 0%,rgba(255,255,255,0) 70%), linear-gradient(180deg,#5d9fdc 0%,#7eb6e8 55%,#c4e0f7 100%)",
+  "title": "Accessories",
+  "text": "Genuine chargers, cables, earbuds, power banks and smart watches. One cart, one bill on WhatsApp.",
+  "background": "#bcdcf3",
   "ink": "dark",
-  "media": null,
-  "side": {
-    "type": "floating",
-    "icons": [
-      "buds",
-      "charger",
-      "battery",
-      "case",
-      "watch"
-    ],
-    "chips": [
-      "[WARRANTY PERIOD] warranty",
-      "Delivered in 48 hours",
-      "Island-wide delivery"
-    ]
+  "ad": {
+    "image": "/assets/slides/ad-accessories.webp",
+    "color": "#bcdcf3",
+    "scale": 1.1
   },
+  "media": null,
   "ctas": [
     {
       "label": "Shop accessories",

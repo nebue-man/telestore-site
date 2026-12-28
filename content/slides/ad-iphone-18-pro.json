@@ -1,0 +1,29 @@
+{
+  "id": "ad-iphone-18-pro",
+  "tag": "Apple",
+  "title": "iPhone 18 Pro",
+  "text": "Brand new, with company warranty.",
+  "background": "#ecd5d2",
+  "ink": "dark",
+  "ad": {
+    "image": "/assets/slides/ad-iphone-18-pro.webp",
+    "color": "#ecd5d2",
+    "scale": 1.12
+  },
+  "media": null,
+  "ctas": [
+    {
+      "label": "See iPhone 18 Pro",
+      "href": "/product/iphone-18-pro",
+      "style": "navy"
+    },
+    {
+      "label": "Order on WhatsApp",
+      "href": "whatsapp",
+      "style": "whatsapp"
+    }
+  ],
+  "order": 1,
+  "startDate": "",
+  "endDate": ""
+}

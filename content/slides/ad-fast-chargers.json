@@ -1,0 +1,29 @@
+{
+  "id": "ad-fast-chargers",
+  "tag": "Docks and charger kits",
+  "title": "Fast chargers",
+  "text": "From Anker, Samsung, JOYROOM, XO and more.",
+  "background": "#f3dcc2",
+  "ink": "dark",
+  "ad": {
+    "image": "/assets/slides/ad-fast-chargers.webp",
+    "color": "#f3dcc2",
+    "scale": 1
+  },
+  "media": null,
+  "ctas": [
+    {
+      "label": "Shop docks",
+      "href": "/accessories/docks",
+      "style": "navy"
+    },
+    {
+      "label": "Order on WhatsApp",
+      "href": "whatsapp",
+      "style": "whatsapp"
+    }
+  ],
+  "order": 2,
+  "startDate": "",
+  "endDate": ""
+}

@@ -2,7 +2,9 @@
    Crossfades every 6 s; pauses on hover, on focus inside, while the tab is hidden and after the
    pause button. Swipe, arrow keys (only while focus is inside), progress segments and arrows
    change slide. Only the active slide's video plays. Under reduced motion nothing animates and
-   it starts paused. The page template can re-render, so the Slideshow is rebuilt if its content
+   it starts paused. An ad (a slide with a product picture, `ad`) moves to the next ad behind the liquid
+   edge of assets/liquid-drag.js and can be dragged; without WebGL2 ads crossfade like the rest.
+   The page template can re-render, so the Slideshow is rebuilt if its content
    is removed. */
 (function () {
   var DELAY = 6000;
@@ -121,12 +123,61 @@
     return box;
   }
 
+  function buildButtons(list) {
+    var ctas = h('div', 'ss-ctas');
+    list.forEach(function (c) {
+      var a = h('a', 'ss-btn ' + (c.style || 'light'));
+      a.href = c.href;
+      if (c.style === 'whatsapp') a.appendChild(icon('chat', 18, { stroke: 2.2 }));
+      a.appendChild(h('span', null, c.label));
+      ctas.appendChild(a);
+    });
+    return ctas;
+  }
+  function buildPill(d) {
+    var pill = h('span', 'ss-pill');
+    if (d.tagStyle) { pill.style.background = d.tagStyle.bg; pill.style.color = d.tagStyle.color; }
+    if (d.tagIcon === 'dot') pill.appendChild(h('span', 'ss-dot'));
+    if (d.tagIcon === 'play') pill.appendChild(icon('play', 12, { fill: true }));
+    pill.appendChild(document.createTextNode(d.tag));
+    return pill;
+  }
+
+  function isAd(d) { return !!(d.ad && d.ad.image && /^#[0-9a-f]{6}$/i.test(d.ad.color || '')); }
+  function inkOf(d) { return d.ink === 'dark' ? '#0f1b2d' : '#ffffff'; }
+
+  // an ad: a big title behind a product picture. The canvas draws both while it can; the title and
+  // picture here are what search engines and screen readers get, and what shows without WebGL2.
+  function buildAd(d, first) {
+    var box = h('div', 'ss-ad');
+    var title = h(first ? 'h1' : 'h2', 'ss-ad-title', d.title);
+    title.style.setProperty('--mx', window.LiquidDrag ? window.LiquidDrag.measure(d.title) / 200 : Math.max(3.65, d.title.length * 0.6));
+    box.appendChild(title);
+    var img = image(d.ad.image, '', first);
+    img.className = 'ss-ad-img';
+    img.draggable = false;
+    img.style.setProperty('--s', d.ad.scale || 1);
+    box.appendChild(img);
+    var say = h('div', 'ss-ad-say');
+    if (d.tag) say.appendChild(buildPill(d));
+    if (d.text) say.appendChild(h('p', 'ss-text', d.text));
+    box.appendChild(say);
+    if (d.ctas && d.ctas.length) box.appendChild(buildButtons(d.ctas));
+    return box;
+  }
+
   function buildSlide(d, i, n) {
     var first = i === 0;
     var slide = h('div', 'ss-slide ink-' + (d.ink === 'dark' ? 'dark' : 'light'));
     slide.setAttribute('role', 'group');
     slide.setAttribute('aria-roledescription', 'slide');
     slide.setAttribute('aria-label', (i + 1) + ' of ' + n);
+    if (isAd(d)) {
+      slide.classList.add('is-ad');
+      slide.style.setProperty('--ad', d.ad.color);
+      slide.appendChild(buildAd(d, first));
+      return slide;
+    }
     slide.style.background = d.background || '#0f1b2d';
 
     if (d.media && d.media.src) {
@@ -141,14 +192,7 @@
 
     var grid = h('div', 'ss-grid');
     var copy = h('div', 'ss-copy');
-    if (d.tag) {
-      var pill = h('span', 'ss-pill');
-      if (d.tagStyle) { pill.style.background = d.tagStyle.bg; pill.style.color = d.tagStyle.color; }
-      if (d.tagIcon === 'dot') pill.appendChild(h('span', 'ss-dot'));
-      if (d.tagIcon === 'play') pill.appendChild(icon('play', 12, { fill: true }));
-      pill.appendChild(document.createTextNode(d.tag));
-      copy.appendChild(pill);
-    }
+    if (d.tag) copy.appendChild(buildPill(d));
     var title = h(first ? 'h1' : 'h2', 'ss-title');
     if (d.titleCycle && d.titleCycle.length) {
       // screen readers get one stable sentence; the changing word is visual only
@@ -174,17 +218,7 @@
     }
     copy.appendChild(title);
     if (d.text) copy.appendChild(h('p', 'ss-text', d.text));
-    if (d.ctas && d.ctas.length) {
-      var ctas = h('div', 'ss-ctas');
-      d.ctas.forEach(function (c) {
-        var a = h('a', 'ss-btn ' + (c.style || 'light'));
-        a.href = c.href;
-        if (c.style === 'whatsapp') a.appendChild(icon('chat', 18, { stroke: 2.2 }));
-        a.appendChild(document.createTextNode(c.label));
-        ctas.appendChild(a);
-      });
-      copy.appendChild(ctas);
-    }
+    if (d.ctas && d.ctas.length) copy.appendChild(buildButtons(d.ctas));
     grid.appendChild(copy);
     if (d.side) grid.appendChild(buildSide(d.side, first));
     slide.appendChild(grid);
@@ -249,7 +283,7 @@
       var tr = h('span', 'ss-track');
       tr.appendChild(h('span', 'ss-fill'));
       b.appendChild(tr);
-      b.addEventListener('click', function () { show(i); });
+      b.addEventListener('click', function () { show(i, i < idx ? -1 : 1); });
       segBox.appendChild(b);
       return b;
     });
@@ -263,10 +297,10 @@
     bar.appendChild(arrows);
     root.appendChild(bar);
 
-    var idx = -1, paused = reduce, hovered = false, focused = false;
+    var idx = -1, paused = reduce, hovered = false, focused = false, held = false;
     var timer = null, cycleTimer = null, runningSince = null, remaining = DELAY;
 
-    function shouldRun() { return !paused && !hovered && !focused && !document.hidden; }
+    function shouldRun() { return !paused && !hovered && !focused && !held && !document.hidden; }
     function stopClock() {
       if (runningSince !== null) { remaining -= Date.now() - runningSince; runningSince = null; }
       clearTimeout(timer);
@@ -314,7 +348,45 @@
       }, CYCLE);
     }
 
-    function show(i) {
+    /* the liquid edge between ads */
+    var ads = data.map(function (d, i) { return isAd(d) ? i : -1; }).filter(function (i) { return i >= 0; });
+    var liquid = null, place = {};
+    // where the title and picture sit: beside the words on a wide screen, above them on a narrow one
+    function setPlace() {
+      var w = root.clientWidth;
+      var p = w >= 1000 ? [0.16, 0.54, 0.8, 0.98] : w > 700 ? [0.135, 0.43, 0.8, 0.74] : [0.15, 0.43, 1, 1.15];
+      place.titleY = p[0]; place.imageY = p[1]; place.titleSize = p[2]; place.imageSize = p[3];
+      ['--ty', '--iy', '--ts', '--is'].forEach(function (k, n) { stage.style.setProperty(k, p[n]); });
+      if (liquid) liquid.refresh();
+    }
+    setPlace();
+    on(window, 'resize', setPlace);
+    if (ads.length && window.LiquidDrag && !reduce) {
+      var canvas = h('canvas', 'ss-canvas');
+      canvas.setAttribute('aria-hidden', 'true');
+      stage.insertBefore(canvas, stage.firstChild);
+      liquid = window.LiquidDrag.create(canvas, ads.map(function (i) {
+        return { title: data[i].title, image: data[i].ad.image, color: data[i].ad.color, scale: data[i].ad.scale, ink: inkOf(data[i]) };
+      }), {
+        place: place,
+        neighbour: function (dir) { return slides.length > 1 ? ads.indexOf((idx + dir + slides.length) % slides.length) : -1; },
+        canDrag: function () { return slides.length > 1 && ads.indexOf(idx) >= 0; },
+        // a drag that passed the halfway point: the edge finishes on its own (moved), or it is a plain slide's turn
+        onCommit: function (dir, moved) { show(idx + dir, dir, moved); },
+        onHold: function (v) { held = v; sync(); },
+        onMove: function (v) { stage.classList.toggle('is-moving', v); },
+        onLive: function (v) { stage.classList.toggle('is-liquid', v); }
+      });
+      if (!liquid) canvas.remove();
+    }
+    // move the canvas along with the slides; between an ad and another kind of slide they crossfade
+    function moveLiquid(from, to, dir) {
+      var b = ads.indexOf(to);
+      if (!liquid || b < 0) return;
+      if (ads.indexOf(from) >= 0) liquid.go(b, dir); else liquid.rest(b);
+    }
+
+    function show(i, dir, moved) {
       var n = (i + slides.length) % slides.length;
       var old = slides[idx];
       // keep keyboard focus in the slideshow when the focused link's slide is hidden
@@ -322,7 +394,9 @@
         root.focus({ preventScroll: true });
         focused = true;
       }
+      var was = idx;
       idx = n;
+      if (!moved) moveLiquid(was, n, dir || 1);
       slides.forEach(function (s, k) {
         var on = k === n;
         s.classList.toggle('is-active', on);
@@ -349,7 +423,7 @@
       if (p) sync(); else resetClock();
     }
 
-    prev.addEventListener('click', function () { show(idx - 1); });
+    prev.addEventListener('click', function () { show(idx - 1, -1); });
     next.addEventListener('click', function () { show(idx + 1); });
     pauseBtn.addEventListener('click', function () { setPaused(!paused); });
     // hover holds it for a mouse only; a tap must not leave it stuck
@@ -365,18 +439,19 @@
       if (!root.contains(e.relatedTarget)) { focused = false; sync(); }
     });
     on(root, 'keydown', function (e) {
-      if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1, -1); }
       else if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
     });
-    var x0 = null, y0 = null;
+    var x0 = null, y0 = null, startedOn = -1;
     on(stage, 'touchstart', function (e) {
-      var t = e.changedTouches[0]; x0 = t.clientX; y0 = t.clientY;
+      var t = e.changedTouches[0]; x0 = t.clientX; y0 = t.clientY; startedOn = idx;
     }, { passive: true });
     on(stage, 'touchend', function (e) {
       if (x0 === null) return;
+      if (liquid && stage.classList.contains('is-liquid') && ads.indexOf(startedOn) >= 0) { x0 = y0 = null; return; }   // the drag has it
       var t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
       x0 = y0 = null;
-      if (Math.abs(dx) >= SWIPE && Math.abs(dx) > Math.abs(dy)) show(idx + (dx < 0 ? 1 : -1));
+      if (Math.abs(dx) >= SWIPE && Math.abs(dx) > Math.abs(dy)) show(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
     }, { passive: true });
     on(document, 'visibilitychange', sync);
 
@@ -385,6 +460,7 @@
         stopClock();
         clearInterval(cycleTimer);
         if (ac) ac.abort(); else document.removeEventListener('visibilitychange', sync);
+        if (liquid) liquid.dispose();
         slides.forEach(function (s) { setVideos(s, false); });
         root.__ss = null;
       }

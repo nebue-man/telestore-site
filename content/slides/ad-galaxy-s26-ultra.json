@@ -1,0 +1,29 @@
+{
+  "id": "ad-galaxy-s26-ultra",
+  "tag": "Samsung",
+  "title": "Galaxy S26 Ultra",
+  "text": "Brand new, with company warranty.",
+  "background": "#c9d4f0",
+  "ink": "dark",
+  "ad": {
+    "image": "/assets/slides/ad-galaxy-s26-ultra.webp",
+    "color": "#c9d4f0",
+    "scale": 1.12
+  },
+  "media": null,
+  "ctas": [
+    {
+      "label": "See Galaxy S26 Ultra",
+      "href": "/product/galaxy-s26-ultra",
+      "style": "navy"
+    },
+    {
+      "label": "Order on WhatsApp",
+      "href": "whatsapp",
+      "style": "whatsapp"
+    }
+  ],
+  "order": 3,
+  "startDate": "",
+  "endDate": ""
+}

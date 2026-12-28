@@ -764,8 +764,15 @@
             { key: 'style', type: 'select', label: 'Style', options: [['navy', 'Dark blue'], ['light', 'White'], ['outline', 'Outline'], ['whatsapp', 'WhatsApp green']] }
           ] }
       ] },
+      { type: 'section', label: 'Product ad', intro: 'With a picture here, the slide is an ad: its title is set large behind the product, and it slides to the next ad with the liquid effect. Keep the title to one to three words. Remove the picture for an ordinary slide.', fields: [
+        { key: 'ad', type: 'group', grid: true, fields: [
+          { key: 'image', type: 'file', label: 'Product picture (transparent background)', folder: 'slides' },
+          { key: 'color', type: 'color', label: 'Background colour' },
+          { key: 'scale', type: 'number', label: 'Picture size', placeholder: '1', help: 'From 0.5 to 1.5. 1 is the usual size.' }
+        ] }
+      ] },
       { type: 'section', label: 'Look', fields: [
-        { key: 'background', type: 'text', label: 'Background colour', help: 'A colour like #1864ab, or a CSS gradient.' },
+        { key: 'background', type: 'text', label: 'Background colour of an ordinary slide', help: 'A colour like #1864ab, or a CSS gradient.' },
         { key: 'ink', type: 'select', label: 'Text colour', options: [['light', 'White text, for dark backgrounds'], ['dark', 'Dark text, for light backgrounds']] },
         { key: 'media', type: 'media', label: 'Background picture or video' },
         { key: 'side', type: 'group', label: 'Right-hand side', fields: [

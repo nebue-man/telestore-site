@@ -1,0 +1,29 @@
+{
+  "id": "ad-earbuds",
+  "tag": "Earbuds & Audio",
+  "title": "Earbuds",
+  "text": "From soundcore, XO and VEN-DENS.",
+  "background": "#cfe6da",
+  "ink": "dark",
+  "ad": {
+    "image": "/assets/slides/ad-earbuds.webp",
+    "color": "#cfe6da",
+    "scale": 1.12
+  },
+  "media": null,
+  "ctas": [
+    {
+      "label": "Shop earbuds",
+      "href": "/accessories/earbuds-audio",
+      "style": "navy"
+    },
+    {
+      "label": "Order on WhatsApp",
+      "href": "whatsapp",
+      "style": "whatsapp"
+    }
+  ],
+  "order": 4,
+  "startDate": "",
+  "endDate": ""
+}
