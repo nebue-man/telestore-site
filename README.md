@@ -178,6 +178,10 @@ Everything a customer reads, apart from menus, buttons and layout, is in `conten
   colour's second photo (its close-up). 3 photos at most.
 - **highlights** (optional): up to four Key facts `{ "value": "6.3\"", "label": "ProMotion display" }` shown beside the
   description. A colour's second photo (e.g. a close-up) shows there too.
+- **Highlights** (accessories): the rows on the Home page, 4 Products each. `hotSelling: true` puts it in Hot selling;
+  `isNew: true` with `newSince` (`"2026-12-28"`, the latest comes first) in New arrivals; `salePriceLkr`, lower than its
+  usual price, in Special sale. `saleEndDate` (optional) is the sale's last day; the usual price then comes back by itself.
+  While `showSamples` is on, an empty Special sale row shows placeholders. `showOnHome` is for phones only.
 - **stock**: `in-stock`, `out-of-stock` or `pre-order`.
 - **retired**: `true` takes it off every list but keeps its page, marked as no longer sold, so shared links still work.
 - **order**: lower comes first on its page.

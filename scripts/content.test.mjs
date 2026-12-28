@@ -172,3 +172,42 @@ test('every Phone brand address opens the Phone brand page, on Vercel and in the
     }
   }
 });
+
+test('a Special sale needs an accessory with one price, a lower sale price and a real last day', () => {
+  const c = base();
+  const sale = (slug, over) => accessory(Object.assign({ slug, prices: [{ priceLkr: 2500 }], salePriceLkr: 2200 }, over));
+  c.products = [
+    sale('good', { saleEndDate: '2027-01-31' }),
+    sale('no-end', { saleEndDate: '' }),
+    sale('not-lower', { salePriceLkr: 2500 }),
+    sale('words', { salePriceLkr: 'cheap' }),
+    sale('no-price', { prices: [] }),
+    sale('two-prices', { prices: [{ option: 'A', priceLkr: 2500 }, { option: 'B', priceLkr: 3000 }] }),
+    sale('bad-day', { saleEndDate: '2027-02-31' }),
+    sale('only-day', { salePriceLkr: null, saleEndDate: '2027-01-31' }),
+    phone({ salePriceLkr: 1000 })
+  ];
+  assert.deepEqual(checkContent(c), [
+    'not-lower: the sale price must be lower than the usual price, Rs 2,500',
+    'words: the sale price must be a whole number of rupees, or empty',
+    'no-price: a Special sale needs a usual price first',
+    'two-prices: a Special sale needs the same usual price for every option and colour',
+    'bad-day: the last day of the sale must be a real date like 2026-12-31, or be empty',
+    'only-day: the sale has a last day but no sale price',
+    'iphone-17: only accessories can be on Special sale'
+  ]);
+});
+
+test('the day an accessory became a New arrival must be a real date', () => {
+  const c = base();
+  c.products = [accessory({ isNew: true, newSince: '2026-12-28' }), accessory({ slug: 'b', isNew: true, newSince: 'today' })];
+  assert.deepEqual(checkContent(c), ['b: the New arrival date must be a real date like 2026-12-31, or be empty']);
+});
+
+test('a link preview says the Special sale price, its last day and the old price, and stays right after it ends', () => {
+  const p = accessory({ tagline: 'Fits a pocket', prices: [{ priceLkr: 2500 }], salePriceLkr: 2200 });
+  const about = (over, today) => productMeta(Object.assign({}, p, over), { name: 'TeleStore' }, '', today).description;
+  assert.equal(about({}, '2026-12-28'), 'Fits a pocket. Special sale: Rs 2,200 (was Rs 2,500).');
+  assert.equal(about({ saleEndDate: '2027-01-05' }, '2026-12-28'), 'Fits a pocket. Rs 2,500. Special sale until 5 January 2027: Rs 2,200.');
+  assert.equal(about({ saleEndDate: '2027-01-05' }, '2027-01-06'), 'Fits a pocket. Rs 2,500.');
+});

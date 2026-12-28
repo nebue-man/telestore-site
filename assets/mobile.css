@@ -129,7 +129,8 @@
   html body .shop-name{margin:4px 0 0;font-size:18px}
   html body .shop-row{padding-top:8px}
   html body .shop-price{font-size:22px}
-  html body .shop-add{grid-column:1 / -1;min-height:48px}
+  html body .shop-add,html body .shop-out{grid-column:1 / -1;min-height:48px}
+  html body .hl-all{width:auto}
 
   /* ---------- 6. Android ---------- */
   html body .a-hero{padding:32px 20px}

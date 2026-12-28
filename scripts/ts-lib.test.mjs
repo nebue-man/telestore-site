@@ -294,3 +294,93 @@ test('a Phone brand with no page text yet gets plain words with its name', () =>
   assert.deepEqual(lib.phoneBrandPage('/nokia', PHONE_BRANDS),
     { slug: 'nokia', name: 'Nokia', menuHref: '/android', eyebrow: 'Nokia at TeleStore', lineupTitle: 'Meet the Nokia family.' });
 });
+
+/* ---------- Special sale ---------- */
+const SALE = Object.assign({}, CABLE, { salePriceLkr: 1900, saleEndDate: '2027-01-05' });
+
+test('an accessory on Special sale shows and adds its sale price, with the old price beside it', () => {
+  const c = lib.productCard(SALE, TS_FIX, '2027-01-05');   // the last day still counts
+  assert.equal(c.price, 'Rs 1,900');
+  assert.equal(c.oldPrice, 'Rs 2,500');
+  assert.equal(c.priceLkr, 1900);
+  assert.equal(c.cart.priceLkr, 1900);
+});
+
+test('the old price returns by itself the day after a Special sale ends', () => {
+  const c = lib.productCard(SALE, TS_FIX, '2027-01-06');
+  assert.equal(c.price, 'Rs 2,500');
+  assert.equal(c.oldPrice, '');
+  assert.equal(c.cart.priceLkr, 2500);
+});
+
+test('a Special sale with no last day keeps running', () => {
+  assert.equal(lib.productCard(Object.assign({}, SALE, { saleEndDate: '' }), TS_FIX, '2030-01-01').price, 'Rs 1,900');
+});
+
+test('phones, and a choice the shop has not priced, get no sale price', () => {
+  assert.equal(lib.productCard(Object.assign({}, IPHONE, { salePriceLkr: 1000 }), TS_FIX, '2027-01-01').oldPrice, '');
+  const halfPriced = Object.assign({}, SALE, { colours: [{ name: 'Black' }, { name: 'White' }], prices: [{ colour: 'Black', priceLkr: 2500 }] });
+  assert.equal(lib.choice(halfPriced, { colour: 1 }, '2027-01-01').price, 'Ask for price');
+  assert.equal(lib.choice(halfPriced, { colour: 1 }, '2027-01-01').priceLkr, null);
+});
+
+/* ---------- Highlights ---------- */
+const acc = (slug, over) => Object.assign({}, CABLE, { slug, order: 1 }, over);
+const rowsOf = (products, over) => lib.highlightRows(Object.assign({}, TS_FIX, { site: { showSamples: false }, products }, over), '2027-01-01')
+  .map((r) => [r.title, r.cards.map((c) => c.slug)]);
+
+test('Highlights come in three rows, and a Product can be in more than one', () => {
+  assert.deepEqual(rowsOf([
+    acc('plain'), acc('hot', { hotSelling: true }), acc('new', { isNew: true }),
+    acc('all', { hotSelling: true, isNew: true, salePriceLkr: 2000 })
+  ]), [['Special sale', ['all']], ['Hot selling', ['hot', 'all']], ['New arrivals', ['new', 'all']]]);
+});
+
+test('a row shows its first four Products, New arrivals newest first', () => {
+  const five = ['a', 'b', 'c', 'd', 'e'];
+  assert.deepEqual(rowsOf(five.map((s) => acc(s, { hotSelling: true }))), [['Hot selling', ['a', 'b', 'c', 'd']]]);
+  const dates = ['', '2026-12-01', '2026-12-20', '2026-12-10', '2026-12-20'];
+  assert.deepEqual(rowsOf(five.map((s, i) => acc(s, { isNew: true, newSince: dates[i] }))), [['New arrivals', ['c', 'e', 'd', 'b']]]);
+});
+
+test('phones are never Highlights, and a sale that has ended leaves its row', () => {
+  assert.deepEqual(rowsOf([
+    Object.assign({}, IPHONE, { isNew: true, hotSelling: true }),
+    acc('ended', { salePriceLkr: 2000, saleEndDate: '2026-12-31' })
+  ]), []);
+});
+
+test('an out of stock Highlight stays in its row and cannot be added to the Cart', () => {
+  const [row] = lib.highlightRows(Object.assign({}, TS_FIX, { site: {}, products: [acc('gone', { hotSelling: true, stock: 'out-of-stock' }), acc('here', { hotSelling: true, stock: 'in-stock' })] }), '2027-01-01');
+  assert.deepEqual(row.cards.map((c) => [c.slug, c.canAdd]), [['gone', false], ['here', true]]);
+});
+
+test('until launch day an empty Special sale row shows four placeholders; a real sale replaces them', () => {
+  const samples = { site: { showSamples: true } };
+  const [row] = lib.highlightRows(Object.assign({}, TS_FIX, samples, { products: [] }), '2027-01-01');
+  assert.equal(row.title, 'Special sale');
+  assert.equal(row.placeholder, true);
+  assert.equal(row.cards.length, 4);
+  assert.deepEqual(rowsOf([acc('real', { salePriceLkr: 2000 })], samples), [['Special sale', ['real']]]);
+});
+
+/* ---------- Cart prices ---------- */
+test('a saved Cart line follows a Special sale starting and ending', () => {
+  const ts = Object.assign({}, TS_FIX, { products: [SALE] });
+  assert.deepEqual(lib.cartPrice({ id: SALE.slug, price: 2500 }, ts, '2027-01-05'), { priceLkr: 1900, onSale: true });
+  assert.deepEqual(lib.cartPrice({ id: SALE.slug, price: 1900 }, ts, '2027-01-06'), { priceLkr: 2500, onSale: false });
+  const kit = Object.assign({}, SALE, { prices: [{ option: 'Type-C', priceLkr: 1800 }, { option: 'Lightning', priceLkr: 1800 }], salePriceLkr: 1500 });
+  assert.deepEqual(lib.cartPrice({ id: SALE.slug + '|Lightning', price: 1800 }, Object.assign({}, TS_FIX, { products: [kit] }), '2027-01-01'), { priceLkr: 1500, onSale: true });
+});
+
+test('a saved Cart line keeps its price when the Product is a phone, is gone or has no price', () => {
+  const ts = Object.assign({}, TS_FIX, { products: [IPHONE, acc('no-price', { prices: [] })] });
+  assert.deepEqual(lib.cartPrice({ id: 'iphone-17|Black / 512 GB', price: 449000 }, ts, '2027-01-01'), { priceLkr: 449000, onSale: false });
+  assert.deepEqual(lib.cartPrice({ id: 'gone', price: 700 }, ts, '2027-01-01'), { priceLkr: 700, onSale: false });
+  assert.deepEqual(lib.cartPrice({ id: 'no-price' }, ts, '2027-01-01'), { priceLkr: null, onSale: false });
+});
+
+test('a Cart line saved without a price is not given the price of another choice', () => {
+  const p = Object.assign({}, SALE, { colours: [{ name: 'Black' }, { name: 'White' }], prices: [{ colour: 'Black', priceLkr: 2500 }] });
+  assert.deepEqual(lib.cartPrice({ id: p.slug + '|White', price: null }, Object.assign({}, TS_FIX, { products: [p] }), '2027-01-01'), { priceLkr: null, onSale: false });
+});

@@ -106,8 +106,8 @@
     }
   ],
   "stock": "in-stock",
-  "isNew": false,
-  "showOnHome": true,
+  "isNew": true,
+  "newSince": "2026-12-28",
   "retired": false,
   "order": 883
 }

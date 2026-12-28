@@ -20,13 +20,18 @@
     return low;
   }
 
+  // whether every known price is the same
+  function onePrice(p) {
+    var low = lowestPrice(p);
+    return low !== null && !(p.prices || []).some(function (r) { return isPrice(r.priceLkr) && r.priceLkr !== low; });
+  }
+
   // what a card shows: 'Rs 4,500', 'From Rs 389,000' when the prices differ, 'Ask for price' when
   // there is none, and the [PRICE] placeholder for sample Products until launch day
   function priceLabel(p) {
     var low = lowestPrice(p);
     if (low === null) return p.sample ? '[PRICE]' : 'Ask for price';
-    var differ = (p.prices || []).some(function (r) { return isPrice(r.priceLkr) && r.priceLkr !== low; });
-    return (differ ? 'From ' : '') + rupees(low);
+    return (onePrice(p) ? '' : 'From ') + rupees(low);
   }
 
   // the price of one choice ({ colour, storage, option }), or null when that choice has no price.
@@ -45,6 +50,15 @@
       if (fits && score > bestScore) { best = r; bestScore = score; }
     });
     return best && isPrice(best.priceLkr) ? best.priceLkr : null;
+  }
+
+  /* ---------- Special sale ----------
+     An accessory on Special sale keeps its usual prices and has salePriceLkr beside them, so the
+     old price comes back by itself after saleEndDate (the last day; empty means no end). */
+  // the sale price that replaces a usual price today, or null when there is no sale
+  function saleFor(p, usual, today) {
+    if (p.kind !== 'accessory' || !isPrice(p.salePriceLkr) || usual === null || p.salePriceLkr >= usual) return null;
+    return !p.saleEndDate || (today || colomboToday()) <= p.saleEndDate ? p.salePriceLkr : null;
   }
 
   // 'low' / 'high' sort cards ({ priceLkr, rank }) by price; 'featured' keeps the list order.
@@ -170,7 +184,8 @@
 
   // one choice of a Product: sel holds the picked index of each list ({ colour, storage, option });
   // left out, each is 0, which is the Default choice. Clamped to the lists the Product has.
-  function choice(p, sel) {
+  // today ('2026-12-14', left out: today in Sri Lanka) decides whether a Special sale is on.
+  function choice(p, sel, today) {
     sel = sel || {};
     var at = function (list, i) { return Math.min(Math.max(0, i || 0), Math.max(0, list.length - 1)); };
     var colours = p.colours || [];
@@ -185,12 +200,14 @@
     // (a cable sold in one colour has no colour choice)
     var label = [colours.length > 1 ? colourLabel(colour, ci) : '', storage.length > 1 ? pick.storage : '',
       options.length > 1 ? pick.option : ''].filter(Boolean).join(' / ');
-    var exact = priceFor(p, pick);
+    var usual = priceFor(p, pick), sale = saleFor(p, usual, today);
+    var exact = sale === null ? usual : sale;
     // a choice the shop has not priced says so; with no prices at all the usual wording is kept
     var price = exact !== null ? rupees(exact)
       : (lowestPrice(p) !== null && (pick.colour || pick.storage || pick.option) ? 'Ask for price' : priceLabel(p));
     return { colourIndex: ci, storageIndex: si, optionIndex: oi, colour: colour, options: options,
-      pick: pick, label: label, priceLkr: exact, price: price, photos: photos, photo: photos[0] || '' };
+      pick: pick, label: label, priceLkr: exact, price: price,
+      oldPrice: sale === null ? '' : rupees(usual), photos: photos, photo: photos[0] || '' };
   }
 
   function find(list, slug) { return (list || []).find(function (x) { return x.slug === slug; }) || null; }
@@ -203,8 +220,8 @@
 
   // the Cart line for one choice (sel as in choice). The id carries the choice, so a card (the
   // Default choice) and an untouched Product page add the same line.
-  function cartLine(p, sel, ts) {
-    var c = choice(p, sel), phone = p.kind === 'phone';
+  function cartLine(p, sel, ts, today) {
+    var c = choice(p, sel, today), phone = p.kind === 'phone';
     return {
       id: p.slug + (c.label ? '|' + c.label : ''),
       name: phone ? p.name : brandName(p, ts) + ' ' + p.name,
@@ -214,8 +231,8 @@
     };
   }
 
-  function productCard(p, ts) {
-    var d = choice(p), photo = d.photo;
+  function productCard(p, ts, today) {
+    var d = choice(p, {}, today), photo = d.photo;
     var phone = p.kind === 'phone', look = Object.assign({}, DEFAULT_LOOK, p.look || {});
     return {
       slug: p.slug, name: p.name, brand: p.brand, brandName: brandName(p, ts),
@@ -224,12 +241,52 @@
       tagline: p.tagline || '', isNew: !!p.isNew, rank: look.rank,
       colors: (p.colours || []).map(function (c) { return c.hex; }),
       href: productHref(p),
-      price: d.price, priceLkr: d.priceLkr, cart: cartLine(p, {}, ts),
+      price: d.price, oldPrice: d.oldPrice, priceLkr: d.priceLkr, cart: cartLine(p, {}, ts, today),
       photo: photo,
       isPhone: phone && !photo && look.shape !== 'fold', isFold: phone && !photo && look.shape === 'fold', isIcon: !phone && !photo,
       icon: phone ? '' : (ICONS[p.icon] || ICONS.charger),
       three: !!look.threeCameras, back: look.back, screen: SCREENS[look.screen] || SCREENS.blue, tile: look.tile
     };
+  }
+
+  /* ---------- Highlights ----------
+     The rows of accessories on the Home page (GLOSSARY.md: Highlight). The store picks them:
+     salePriceLkr, hotSelling and isNew in content/products/. A row shows its first 4 in list
+     order, New arrivals by newSince with the latest first, and an empty row is left out. */
+  var ROW_SIZE = 4;
+  function highlightRows(ts, today) {
+    var all = (ts.products || []).filter(function (p) { return p.kind === 'accessory'; }).map(function (p) {
+      return { p: p, card: Object.assign(productCard(p, ts, today), { canAdd: p.stock !== 'out-of-stock' }) };
+    });
+    var row = function (key, title, list) {
+      return { key: key, title: title, placeholder: false, cards: list.slice(0, ROW_SIZE).map(function (x) { return x.card; }) };
+    };
+    var sale = row('sale', 'Special sale', all.filter(function (x) { return x.card.oldPrice; }));
+    // until launch day the empty row shows what a sale will look like
+    if (!sale.cards.length && ts.site.showSamples) {
+      sale.placeholder = true;
+      for (var i = 0; i < ROW_SIZE; i++) sale.cards.push({ slug: 'sale-placeholder-' + (i + 1), icon: ICONS.charger });
+    }
+    var since = function (x) { return x.p.newSince || ''; };
+    return [
+      sale,
+      row('hot', 'Hot selling', all.filter(function (x) { return x.p.hotSelling; })),
+      row('new', 'New arrivals', all.filter(function (x) { return x.p.isNew; }).sort(function (a, b) {
+        return since(a) === since(b) ? 0 : since(a) < since(b) ? 1 : -1;
+      }))
+    ].filter(function (r) { return r.cards.length; });
+  }
+
+  // today's price for a saved Cart line ({ id, price }), so a Special sale that starts or ends is
+  // followed. An accessory has one price for every choice whenever it can be on sale; anything else
+  // keeps the price it was saved with.
+  function cartPrice(item, ts, today) {
+    if (!isPrice(item.price)) return { priceLkr: null, onSale: false };   // its choice had no price
+    var p = find(ts.products, String(item.id).split('|')[0]);
+    var usual = p && p.kind === 'accessory' && onePrice(p) ? lowestPrice(p) : null;
+    var sale = usual === null ? null : saleFor(p, usual, today);
+    if (sale !== null) return { priceLkr: sale, onSale: true };
+    return { priceLkr: usual !== null ? usual : item.price, onSale: false };
   }
 
   /* ---------- Phone brand page ----------
@@ -266,7 +323,7 @@
   // a button address in the content: 'whatsapp' means the store's WhatsApp chat
   function linkHref(href, wa) { return href === 'whatsapp' ? wa : href; }
 
-  var lib = { sortByPrice: sortByPrice, SCREENS: SCREENS, productCard: productCard, choice: choice, cartLine: cartLine, phoneBrandPage: phoneBrandPage, colourLabel: colourLabel, ICONS: ICONS, slidesShowing: slidesShowing, colomboToday: colomboToday, linkHref: linkHref, rupees: rupees, lowestPrice: lowestPrice, priceLabel: priceLabel, priceFor: priceFor,
+  var lib = { sortByPrice: sortByPrice, SCREENS: SCREENS, productCard: productCard, choice: choice, cartLine: cartLine, highlightRows: highlightRows, cartPrice: cartPrice, phoneBrandPage: phoneBrandPage, colourLabel: colourLabel, ICONS: ICONS, slidesShowing: slidesShowing, colomboToday: colomboToday, linkHref: linkHref, rupees: rupees, lowestPrice: lowestPrice, priceLabel: priceLabel, priceFor: priceFor,
     productHref: productHref, slugify: slugify, clock: clock, hoursLines: hoursLines, hoursMinutes: hoursMinutes };
   if (typeof module === 'object' && module.exports) module.exports = lib;
   else root.TSLib = lib;

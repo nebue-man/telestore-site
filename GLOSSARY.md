@@ -84,6 +84,22 @@ _Avoid_: detail page, PDP
 The small tile that shows one Product in a list: its main photo (or, without one, the drawn phone or the accessory's icon), name, the Default choice's price, a link to its Product page and Add to cart. Every page that lists Products shows the same Product card.
 _Avoid_: tile, listing, item card
 
+**Highlight**:
+An accessory the store has chosen by hand to show in the Home page's Accessories section. It belongs to one or more of three groups: Special sale, Hot selling and New arrivals. Phones are not Highlights.
+_Avoid_: featured product
+
+**Special sale**:
+The Highlights whose price is really cut: each shows its old price, which the store did charge, crossed out next to the lower price the customer pays now.
+_Avoid_: Sale on its own, discount, Offer (an Offer is a slide in the Slideshow)
+
+**Hot selling**:
+The Highlights the store says are selling well. It is the store's own judgement, not a sales figure.
+_Avoid_: bestseller, trending, popular
+
+**New arrival**:
+A Product the store has recently started to sell. Accessories chosen as New arrivals are Highlights; a slide in the Slideshow can also announce one.
+_Avoid_: just in, latest
+
 **Default choice**:
 The colour, storage and option a Product page opens with: the first of each, in the order the Editor set in the Content portal. A Product card shows its photo and price and adds it to the Cart, so a card and an untouched Product page add the same Cart line.
 _Avoid_: default configuration, preset

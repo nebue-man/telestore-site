@@ -74,7 +74,7 @@
   ],
   "stock": "in-stock",
   "isNew": false,
-  "showOnHome": true,
+  "hotSelling": true,
   "retired": false,
   "order": 881
 }

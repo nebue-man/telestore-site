@@ -34,6 +34,14 @@ function contentFromFiles(files) {
   return c;
 }
 
+// '2027-01-31' is a real date; '2027-02-31' is not
+function isDate(v) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v)) return false;
+  const d = new Date(v + 'T00:00:00Z');
+  return !isNaN(d) && d.toISOString().slice(0, 10) === v;
+}
+const rupees = (n) => 'Rs ' + n.toLocaleString('en-US');
+
 const STOCK = ['in-stock', 'out-of-stock', 'pre-order'];
 
 // every problem in the content, as one readable line each; [] when it is all good
@@ -80,6 +88,20 @@ function checkContent(c) {
       rows.add(label);
       if (r.priceLkr != null && !(Number.isInteger(r.priceLkr) && r.priceLkr > 0)) say(p, 'price for ' + label + ' must be a whole number of rupees, or empty');
     }
+
+    // Special sale and New arrivals (GLOSSARY.md: Highlight)
+    if (p.salePriceLkr != null) {
+      const usual = [...new Set((p.prices || []).map((r) => r.priceLkr).filter((v) => v != null))];
+      if (p.kind !== 'accessory') say(p, 'only accessories can be on Special sale');
+      else if (!(Number.isInteger(p.salePriceLkr) && p.salePriceLkr > 0)) say(p, 'the sale price must be a whole number of rupees, or empty');
+      else if (!usual.length) say(p, 'a Special sale needs a usual price first');
+      else if (usual.length > 1) say(p, 'a Special sale needs the same usual price for every option and colour');
+      else if (p.salePriceLkr >= usual[0]) say(p, 'the sale price must be lower than the usual price, ' + rupees(usual[0]));
+    } else if (p.saleEndDate) {
+      say(p, 'the sale has a last day but no sale price');
+    }
+    if (p.saleEndDate && !isDate(p.saleEndDate)) say(p, 'the last day of the sale must be a real date like 2026-12-31, or be empty');
+    if (p.newSince && !isDate(p.newSince)) say(p, 'the New arrival date must be a real date like 2026-12-31, or be empty');
   }
 
   const slideIds = new Set();

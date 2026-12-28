@@ -383,6 +383,12 @@
       }
       case 'text': case 'textarea': case 'number': case 'date': case 'time': case 'url':
         return field(f, id, textInput(f, obj, ctx, id));
+      // a price: kept as typed until it is a whole number, so the checks can say what is wrong
+      case 'rupees': {
+        var money = h('input', { class: 'pt-input', id: id, inputmode: 'numeric', placeholder: f.placeholder, value: obj[f.key] == null ? '' : String(obj[f.key]) });
+        money.addEventListener('input', function () { obj[f.key] = readRupees(money.value); ctx.dirty(); });
+        return field(f, id, money);
+      }
       case 'bool': {
         var cb = h('input', { type: 'checkbox', id: id, checked: !!obj[f.key] });
         cb.addEventListener('change', function () { obj[f.key] = cb.checked; ctx.dirty(); if (f.rerender) ctx.rerender(); });
@@ -565,18 +571,23 @@
     }
     return p.__grid[k];
   }
+  // 'Rs 4,500' -> 4500; an empty box -> null; anything else stays as typed
+  function readRupees(text) {
+    var v = String(text).replace(/^\s*rs\.?/i, '').replace(/[,\s]/g, '');
+    return v === '' ? null : /^\d+$/.test(v) ? Number(v) : v;
+  }
   function pricesFromGrid(p) {
     var shape = gridShape(p), out = [];
     // column by column, so the options first appear in the rows in the Editor's order: the site
     // reads that order for the Default choice (assets/ts-lib.js optionsOf)
     shape.cols.forEach(function (c) {
       shape.rows.forEach(function (r) {
-        var v = gridCell(p, shape, r, c).replace(/^\s*rs\.?/i, '').replace(/[,\s]/g, '');
-        if (v === '') return;
+        var v = readRupees(gridCell(p, shape, r, c));
+        if (v === null) return;
         var row = {};
         if (r) row.colour = r;
         if (c) row[shape.colKey] = c;
-        row.priceLkr = /^\d+$/.test(v) ? Number(v) : v;
+        row.priceLkr = v;
         out.push(row);
       });
     });
@@ -687,6 +698,9 @@
       ] },
       { type: 'section', label: 'Price and stock', fields: [
         { key: 'prices', type: 'prices', label: 'Prices (Rs)' },
+        { key: 'salePriceLkr', type: 'rupees', label: 'Special sale price (Rs)', show: isAcc, placeholder: 'No sale',
+          help: 'Puts it in the Special sale row on the Home page, with the usual price above crossed out. Must be lower than the usual price. Empty it to end the sale.' },
+        { key: 'saleEndDate', type: 'date', label: 'Last day of the sale', show: isAcc, help: 'Optional. The usual price comes back by itself the next day.' },
         { key: 'stock', type: 'select', label: 'Stock status', options: [['in-stock', 'In stock'], ['out-of-stock', 'Out of stock'], ['pre-order', 'Pre-order']] }
       ] },
       { type: 'section', label: 'Specs', fields: [
@@ -696,8 +710,11 @@
           fields: [{ key: 'label', type: 'text', label: 'Name', placeholder: 'Water resistance' }, { key: 'value', type: 'text', label: 'Value', placeholder: 'IP68' }] }
       ] },
       { type: 'section', label: 'Where it shows', fields: [
-        { key: 'isNew', type: 'bool', label: 'Show the NEW badge' },
-        { key: 'showOnHome', type: 'bool', label: 'Show on the Home page' },
+        { key: 'isNew', type: 'bool', label: 'Show the NEW badge', show: isPhone },
+        { key: 'showOnHome', type: 'bool', label: 'Show on the Home page', show: isPhone },
+        // accessories reach the Home page as Highlights, in rows of four (assets/ts-lib.js highlightRows)
+        { key: 'hotSelling', type: 'bool', label: 'Hot selling', show: isAcc, help: 'Shows it in the Hot selling row on the Home page. The row shows the first 4 in the order of the Products list.' },
+        { key: 'isNew', type: 'bool', label: 'New arrival', show: isAcc, help: 'Shows it in the New arrivals row on the Home page, with a NEW badge on its page. The row shows the 4 ticked most recently.' },
         // Apple, Samsung and Honor have their own pages, with a big slideshow of chosen phones
         { type: 'brandHero', show: function (p) { var b = brandOf(p); return isPhone(p) && !!(b && b.page); } },
         { key: 'retired', type: 'bool', label: 'Retired: no longer sold', help: 'Hides it from every list. Its page stays, marked as no longer sold, so shared links keep working.' },
@@ -709,12 +726,17 @@
     var same = S.overview.products.filter(function (p) { return p.kind === kind; });
     var order = same.reduce(function (m, p) { return Math.max(m, p.order || 0); }, kind === 'phone' ? 0 : 1000) + 1;
     var base = { slug: '', kind: kind, sample: false, name: '', brand: '', tagline: '', description: '', photos: [], colours: [], storage: [], prices: [], specs: {}, extraSpecs: [], highlights: [], heroPhotos: [], detailPhotos: [],
-      stock: 'in-stock', isNew: true, showOnHome: false, retired: false, order: order };
-    if (kind === 'phone') return Object.assign(base, { series: '', specs: { display: '', chip: '', memory: '', rearCameras: '', frontCamera: '', battery: '', sim: '', connectivity: '' }, brandHero: null });
+      stock: 'in-stock', isNew: kind === 'phone', retired: false, order: order };
+    if (kind === 'phone') return Object.assign(base, { showOnHome: false, series: '', specs: { display: '', chip: '', memory: '', rearCameras: '', frontCamera: '', battery: '', sim: '', connectivity: '' }, brandHero: null });
     return Object.assign(base, { category: '', type: '', model: '', icon: 'charger', worksWith: '' });
   }
   function finishProduct(p, isNew) {
     p.prices = pricesFromGrid(p);
+    if (p.kind === 'accessory') {
+      // the day it was ticked as a New arrival puts the latest first
+      p.newSince = p.isNew ? p.newSince || lib.colomboToday() : '';
+      if (p.salePriceLkr == null) p.saleEndDate = '';
+    }
     if (isNew && p.kind === 'phone' && !p.look) {
       var b = (S.refs.phoneBrands || []).find(function (x) { return x.slug === p.brand; });
       var s = b && (b.series || []).find(function (x) { return x.name === p.series; });

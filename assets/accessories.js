@@ -3,7 +3,7 @@
    content/products/*.json (kind "accessory"), content/accessory-categories.json and
    content/accessory-brands.json. The build turns them into window.TS (assets/content.js), which
    must load before this file. Read by the Accessories page, the eight category pages
-   (Category.dc.html), the Brands page (Brands.dc.html) and the Home "Everything your phone needs" grid. */
+   (Category.dc.html) and the Brands page (Brands.dc.html). */
 (function () {
   'use strict';
 
@@ -26,10 +26,9 @@
   // the CSS colour for a brand's text: white or the site's dark ink
   function textColour(b) { return b.text === 'white' ? '#ffffff' : '#0f1b2d'; }
 
-  // the listed accessories as Product cards (assets/ts-lib.js productCard): what every card shows,
-  // with home marking the ones on the Home grid
+  // the listed accessories as Product cards (assets/ts-lib.js productCard)
   var PRODUCTS = TS.products.filter(function (p) { return p.kind === 'accessory'; }).map(function (p) {
-    return Object.assign(lib.productCard(p, TS), { home: !!p.showOnHome });
+    return lib.productCard(p, TS);
   });
 
   /* ---------- helpers (pure: no page access) ---------- */

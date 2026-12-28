@@ -24,6 +24,8 @@
     try { localStorage.setItem(KEY, JSON.stringify(items)); } catch (e) { /* private mode: cart lasts for this page only */ }
     sync();
   }
+  // each line at today's price (assets/ts-lib.js cartPrice), so a Special sale is followed
+  function priceNow(it) { return window.TSLib.cartPrice(it, window.TS); }
   function count() { return items.reduce(function (n, it) { return n + it.qty; }, 0); }
 
   function sync() {
@@ -49,7 +51,9 @@
   function message() {
     var lines = ['Hi TeleStore, I would like to order:'];
     items.forEach(function (it) {
-      lines.push('- ' + it.qty + ' x ' + it.name + (it.detail ? ' (' + it.detail + ')' : ''));
+      var now = priceNow(it);
+      lines.push('- ' + it.qty + ' x ' + it.name + (it.detail ? ' (' + it.detail + ')' : '') +
+        (now.onSale ? ', special sale price ' + window.TSLib.rupees(now.priceLkr) : ''));
     });
     lines.push('', 'Please send me the total bill.');
     return lines.join('\n');
@@ -98,7 +102,8 @@
       info.appendChild(el('span', { class: 'cart-name' }, it.name));
       if (it.detail) info.appendChild(el('span', { class: 'cart-detail' }, it.detail));
       // the line's price, shown in the panel only; lines saved before prices were kept have none
-      if (typeof it.price === 'number' && window.TSLib) info.appendChild(el('span', { class: 'cart-price' }, window.TSLib.rupees(it.price)));
+      var now = priceNow(it);
+      if (now.priceLkr !== null) info.appendChild(el('span', { class: 'cart-price' }, window.TSLib.rupees(now.priceLkr)));
       var qty = el('div', { class: 'cart-qty' });
       var minus = el('button', { type: 'button', 'aria-label': 'One less ' + it.name }, '−');
       var plus = el('button', { type: 'button', 'aria-label': 'One more ' + it.name }, '+');

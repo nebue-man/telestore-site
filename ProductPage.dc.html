@@ -168,7 +168,7 @@ a{color:#1d6590}a:hover{color:#155074}
         <sc-if value="{{ p.tagline }}" hint-placeholder-val="{{ true }}"><p class="pp-tagline">{{ p.tagline }}</p></sc-if>
         <sc-if value="{{ p.retired }}" hint-placeholder-val="{{ false }}"><p class="pp-retired">We no longer sell this model. <a href="{{ brandHref }}">See what we have now</a>.</p></sc-if>
         <sc-if value="{{ forSale }}" hint-placeholder-val="{{ true }}">
-          <p class="pp-price" aria-live="polite">{{ price }}</p>
+          <p class="pp-price" aria-live="polite">{{ price }}<sc-if value="{{ oldPrice }}" hint-placeholder-val="{{ false }}"> <span class="was"><span class="was-say">Old price </span><s>{{ oldPrice }}</s></span></sc-if></p>
           <span class="pp-stock pp-stock--{{ p.stock }}">{{ stockLabel }}</span>
 
           <sc-if value="{{ hasColours }}" hint-placeholder-val="{{ true }}">
@@ -361,7 +361,7 @@ class Component extends DCLogic {
       hasThumbs: photos.length > 1,
       thumbs: top.map(({ src, fill }, i) => ({ src, fit: fill ? 'pp-thumb--fill' : '', n: i + 1, pressed: i === pi ? 'true' : 'false', pick: () => this.setState({ photo: i }) })),
       forSale: !p.retired,
-      price, stockLabel: STOCK[p.stock] || '',
+      price, oldPrice: ch.oldPrice, stockLabel: STOCK[p.stock] || '',
       hasColours: colours.length > 0,
       colourName: colour ? colourLabel(colour, ci) : '',
       colours: colours.map((c, i) => ({ hex: c.hex, label: colourLabel(c, i), pressed: i === ci ? 'true' : 'false', pick: () => this.setState({ colour: i, photo: 0 }) })),
