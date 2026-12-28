@@ -74,14 +74,16 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 .sec-link:hover{color:#1d6590}
 
 .cats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.cat{position:relative;display:flex;flex-direction:column;min-height:300px;padding:28px;border-radius:24px;overflow:hidden;color:#0f1b2d;border:1px solid #e3e8ee;transition:transform .25s ease,box-shadow .25s ease}
+.cat{position:relative;display:flex;flex-direction:column;min-height:320px;padding:28px;border-radius:24px;overflow:hidden;color:#0f1b2d;border:1px solid #e3e8ee;transition:transform .25s ease,box-shadow .25s ease}
 .cat:hover{transform:translateY(-4px);box-shadow:0 20px 40px rgba(15,40,80,.12);color:#0f1b2d}
 .cat-eyebrow{font-size:11px;font-weight:700;letter-spacing:1px;color:#1d6590}
 .cat-title{margin:8px 0 0;font-size:28px;font-weight:700;letter-spacing:-.6px}
 .cat-desc{margin:10px 0 0;max-width:210px;font-size:14px;line-height:1.55;color:#3d4b5b}
 .cat-go{margin-top:auto;font-size:14px;font-weight:600}
-.cat-art{position:absolute;right:-18px;bottom:-24px;width:190px;height:190px;color:#0f1b2d;opacity:.9;transition:transform .3s ease}
-.cat:hover .cat-art{transform:rotate(-6deg) scale(1.04)}
+/* real product photos, combined into one picture per card (assets/departments/) */
+.cat > :not(.cat-photo){position:relative;z-index:1}
+.cat-photo{position:absolute;right:0;bottom:0;width:255px;height:auto;transform-origin:70% 80%;transition:transform .35s ease}
+.cat:hover .cat-photo{transform:scale(1.04)}
 
 /* shop sections: filter chips and product cards with Add to cart (cart: assets/cart.js) */
 .sec-sub{margin:10px 0 0;font-size:17px;line-height:1.5;color:#4a5b6e}
@@ -151,6 +153,8 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 
 
 @media (max-width:1100px){.search{display:none}.shop-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* three narrow cards: the words on top, the picture below them */
+@media (min-width:761px) and (max-width:1160px){.cat{min-height:400px}.cat-go{margin-top:16px}.cat-photo{width:220px}}
 @media (max-width:760px){.menu{display:none}.wa-btn .wa-label{display:none}.cats{grid-template-columns:1fr}.foot-in{grid-template-columns:1fr 1fr}.sec-h{font-size:30px}.chat-bubble{display:none}}
 @media (max-width:560px){.shop-grid{grid-template-columns:1fr}.shop-art{height:160px}}
 </style>
@@ -202,7 +206,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
             <h3 class="cat-title">{{ c.title }}</h3>
             <p class="cat-desc">{{ c.desc }}</p>
             <span class="cat-go">Browse →</span>
-            <svg class="cat-art" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.icon }}"></path></svg>
+            <img class="cat-photo" src="{{ c.photo }}" alt="" width="280" height="300" loading="lazy">
           </a>
         </sc-for>
       </div>
@@ -319,18 +323,6 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2950}}'>
 class Component extends DCLogic {
   renderVals() {
-    const I = {
-      buds: 'M7 6a3 3 0 0 1 3 3v6a2 2 0 0 1-4 0V9M17 6a3 3 0 0 0-3 3v6a2 2 0 0 0 4 0V9M5 9a2 2 0 0 1 2-3M19 9a2 2 0 0 0-2-3',
-      watch: 'M9 2h6l1 4H8zM8 18h8l-1 4H9zM7 6h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM12 9v3l2 1',
-      charger: 'M7 3h10v11a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3zM10 3V1M14 3V1M12 17v6M10 8l-1 3h3l-1 3',
-      case: 'M8 2h8a3 3 0 0 1 3 3v14a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V5a3 3 0 0 1 3-3zM9 5h2v2H9z',
-      glass: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6zM9 12l2 2 4-4',
-      phone: 'M8 2h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM11 18h2',
-      cable: 'M6 3v5a6 6 0 0 0 12 0V3M4 3h4M16 3h4M12 14v7',
-      car: 'M9 2h6v4H9zM8 6h8l-1 9H9zM12 15v7M12.5 8.5l-1.5 2.5h2l-1.5 2.5',
-      battery: 'M4 7h13a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM22 11v2M11.5 9l-2.5 3h4l-2.5 3',
-      android: 'M7 4h10a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM10 2v2M14 2v2M10 18h4'
-    };
     const lib = window.TSLib;
     const PHONE_CHIPS = [['iphone', 'Apple'], ['samsung', 'Samsung'], ['honor', 'Honor'], ['android', 'Other Android']];
     const chipOf = (brand) => ({ apple: 'iphone', samsung: 'samsung', honor: 'honor' })[brand] || 'android';
@@ -345,9 +337,9 @@ class Component extends DCLogic {
       wa: window.TS.view.wa,
       // the three Department cards: the words are page text (content/pages.json), the rest stays here
       cats: [
-        { href: '/accessories', bg: '#e6f0fb', icon: I.buds },
-        { href: '/iphone', bg: '#f5f6f8', icon: I.phone },
-        { href: '/android', bg: '#f1f3f6', icon: I.android }
+        { href: '/accessories', bg: '#e6f0fb', photo: '/assets/departments/accessories.webp' },
+        { href: '/iphone', bg: '#f5f6f8', photo: '/assets/departments/apple.webp' },
+        { href: '/android', bg: '#f1f3f6', photo: '/assets/departments/android.webp' }
       ].map((c, i) => { const t = window.TS.pages.home.departments[i] || {}; return Object.assign(c, { eyebrow: t.eyebrow, title: t.title, desc: t.text }); }),
       // shop sections: placeholders until TeleStore sends real stock, models and prices
       // accessories: the rows of Highlights (assets/ts-lib.js highlightRows)
