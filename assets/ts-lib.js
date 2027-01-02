@@ -231,9 +231,23 @@
     };
   }
 
+  /* ---------- Stock status ----------
+     What each Stock status (GLOSSARY.md) means to a customer: its name, and the words on the
+     button that adds the Product to the Cart. Out of stock has no button. */
+  var STOCK = {
+    'in-stock': { label: 'In stock', addLabel: 'Add to cart' },
+    'pre-order': { label: 'Pre-order', addLabel: 'Pre-order' },
+    'out-of-stock': { label: 'Out of stock', addLabel: '' }
+  };
+  function stockStatus(p) {
+    var s = STOCK[p.stock] || STOCK['in-stock'];
+    return { label: s.label, addLabel: s.addLabel, canAdd: !!s.addLabel, soldOut: !s.addLabel };
+  }
+
   function productCard(p, ts, today) {
     var d = choice(p, {}, today), photo = d.photo;
     var phone = p.kind === 'phone', look = Object.assign({}, DEFAULT_LOOK, p.look || {});
+    var stock = stockStatus(p), line = cartLine(p, {}, ts, today);
     return {
       slug: p.slug, name: p.name, brand: p.brand, brandName: brandName(p, ts),
       category: phone ? '' : p.category, catName: phone ? '' : ((find(ts.accessoryCategories, p.category) || {}).name || ''),
@@ -241,7 +255,9 @@
       tagline: p.tagline || '', isNew: !!p.isNew, rank: look.rank,
       colors: (p.colours || []).map(function (c) { return c.hex; }),
       href: productHref(p),
-      price: d.price, oldPrice: d.oldPrice, priceLkr: d.priceLkr, cart: cartLine(p, {}, ts, today),
+      price: d.price, oldPrice: d.oldPrice, priceLkr: d.priceLkr, cart: line,
+      canAdd: stock.canAdd, soldOut: stock.soldOut, addLabel: stock.addLabel,
+      addSay: p.stock === 'pre-order' ? 'Pre-order ' + line.name : 'Add ' + line.name + ' to cart',
       photo: photo,
       isPhone: phone && !photo && look.shape !== 'fold', isFold: phone && !photo && look.shape === 'fold', isIcon: !phone && !photo,
       icon: phone ? '' : (ICONS[p.icon] || ICONS.charger),
@@ -256,7 +272,7 @@
   var ROW_SIZE = 4;
   function highlightRows(ts, today) {
     var all = (ts.products || []).filter(function (p) { return p.kind === 'accessory'; }).map(function (p) {
-      return { p: p, card: Object.assign(productCard(p, ts, today), { canAdd: p.stock !== 'out-of-stock' }) };
+      return { p: p, card: productCard(p, ts, today) };
     });
     var row = function (key, title, list) {
       return { key: key, title: title, placeholder: false, cards: list.slice(0, ROW_SIZE).map(function (x) { return x.card; }) };
@@ -287,6 +303,26 @@
     var sale = usual === null ? null : saleFor(p, usual, today);
     if (sale !== null) return { priceLkr: sale, onSale: true };
     return { priceLkr: usual !== null ? usual : item.price, onSale: false };
+  }
+
+  // what the Cart says beside a saved line about today's Stock status: nothing when it is in stock,
+  // or when its Product is no longer listed
+  function cartStock(item, ts) {
+    var p = find(ts.products, String(item.id).split('|')[0]);
+    return p && p.stock !== 'in-stock' && STOCK[p.stock] ? STOCK[p.stock].label : '';
+  }
+
+  // the Cart as one WhatsApp message to the store
+  function orderMessage(items, ts, today) {
+    var lines = ['Hi TeleStore, I would like to order:'];
+    items.forEach(function (it) {
+      var now = cartPrice(it, ts, today), stock = cartStock(it, ts);
+      lines.push('- ' + it.qty + ' x ' + it.name + (it.detail ? ' (' + it.detail + ')' : '') +
+        (stock ? ', ' + stock.toLowerCase() : '') +
+        (now.onSale ? ', special sale price ' + rupees(now.priceLkr) : ''));
+    });
+    lines.push('', 'Please send me the total bill.');
+    return lines.join('\n');
   }
 
   /* ---------- Phone brand page ----------
@@ -323,7 +359,7 @@
   // a button address in the content: 'whatsapp' means the store's WhatsApp chat
   function linkHref(href, wa) { return href === 'whatsapp' ? wa : href; }
 
-  var lib = { sortByPrice: sortByPrice, SCREENS: SCREENS, productCard: productCard, choice: choice, cartLine: cartLine, highlightRows: highlightRows, cartPrice: cartPrice, phoneBrandPage: phoneBrandPage, colourLabel: colourLabel, ICONS: ICONS, slidesShowing: slidesShowing, colomboToday: colomboToday, linkHref: linkHref, rupees: rupees, lowestPrice: lowestPrice, priceLabel: priceLabel, priceFor: priceFor,
+  var lib = { sortByPrice: sortByPrice, SCREENS: SCREENS, productCard: productCard, choice: choice, cartLine: cartLine, highlightRows: highlightRows, cartPrice: cartPrice, cartStock: cartStock, orderMessage: orderMessage, stockStatus: stockStatus, phoneBrandPage: phoneBrandPage, colourLabel: colourLabel, ICONS: ICONS, slidesShowing: slidesShowing, colomboToday: colomboToday, linkHref: linkHref, rupees: rupees, lowestPrice: lowestPrice, priceLabel: priceLabel, priceFor: priceFor,
     productHref: productHref, slugify: slugify, clock: clock, hoursLines: hoursLines, hoursMinutes: hoursMinutes };
   if (typeof module === 'object' && module.exports) module.exports = lib;
   else root.TSLib = lib;

@@ -384,3 +384,49 @@ test('a Cart line saved without a price is not given the price of another choice
   const p = Object.assign({}, SALE, { colours: [{ name: 'Black' }, { name: 'White' }], prices: [{ colour: 'Black', priceLkr: 2500 }] });
   assert.deepEqual(lib.cartPrice({ id: p.slug + '|White', price: null }, Object.assign({}, TS_FIX, { products: [p] }), '2027-01-01'), { priceLkr: null, onSale: false });
 });
+
+/* ---------- Stock status ---------- */
+const stockCard = (p, stock) => lib.productCard(Object.assign({}, p, { stock }), TS_FIX);
+
+test('a Product card says whether its Product can be added to the Cart, for phones and accessories', () => {
+  for (const p of [IPHONE, CABLE]) {
+    assert.deepEqual([stockCard(p, 'in-stock').canAdd, stockCard(p, 'in-stock').soldOut], [true, false]);
+    assert.deepEqual([stockCard(p, 'pre-order').canAdd, stockCard(p, 'pre-order').soldOut], [true, false]);
+    assert.deepEqual([stockCard(p, 'out-of-stock').canAdd, stockCard(p, 'out-of-stock').soldOut], [false, true]);
+  }
+});
+
+test('the button says Add to cart, or Pre-order for a Pre-order Product, and names the Product for screen readers', () => {
+  const words = (stock) => { const c = stockCard(CABLE, stock); return [c.addLabel, c.addSay]; };
+  const name = stockCard(CABLE, 'in-stock').cart.name;
+  assert.deepEqual(words('in-stock'), ['Add to cart', 'Add ' + name + ' to cart']);
+  assert.deepEqual(words('pre-order'), ['Pre-order', 'Pre-order ' + name]);
+});
+
+test('the WhatsApp order follows today\'s Stock status, and a Product no longer listed stays as it was', () => {
+  const ts = Object.assign({}, TS_FIX, { products: [
+    acc('ready', { stock: 'in-stock' }), acc('gone', { stock: 'out-of-stock' }),
+    Object.assign({}, IPHONE, { slug: 'wait', stock: 'pre-order' }),
+    Object.assign({}, SALE, { slug: 'sale-wait', stock: 'pre-order' })
+  ] });
+  const line = (id, name, detail, qty) => ({ id, name, detail, qty, price: 2500 });
+  assert.equal(lib.orderMessage([
+    line('ready', 'Anker Cable', 'A81', 2), line('gone', 'XO Charger', '', 1),
+    line('wait|Black / 256GB', 'iPhone 18 Pro', 'Black / 256GB', 1), line('sale-wait', 'XO Cable', '', 1),
+    line('retired', 'Old Case', '', 1)
+  ], ts, '2027-01-02'), [
+    'Hi TeleStore, I would like to order:',
+    '- 2 x Anker Cable (A81)',
+    '- 1 x XO Charger, out of stock',
+    '- 1 x iPhone 18 Pro (Black / 256GB), pre-order',
+    '- 1 x XO Cable, pre-order, special sale price Rs 1,900',
+    '- 1 x Old Case',
+    '',
+    'Please send me the total bill.'
+  ].join('\n'));
+});
+
+test('the Cart marks a line only when its Product is on Pre-order or Out of stock today', () => {
+  const ts = Object.assign({}, TS_FIX, { products: [acc('ready', { stock: 'in-stock' }), acc('wait', { stock: 'pre-order' }), acc('gone', { stock: 'out-of-stock' })] });
+  assert.deepEqual(['ready', 'wait', 'gone|Black', 'retired'].map((id) => lib.cartStock({ id }, ts)), ['', 'Pre-order', 'Out of stock', '']);
+});

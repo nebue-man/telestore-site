@@ -116,6 +116,7 @@
 .ax-add:active{transform:scale(.98)}
 .ax-add:focus-visible{outline:3px solid #1d6590;outline-offset:2px}
 .ax-add.is-added{background:#178a47}
+.ax-out{display:flex;align-items:center;justify-content:center;min-height:44px;margin:12px 0 0;border-radius:12px;background:#fdeaea;color:#a12828;font-size:14px;font-weight:600}
 .ax-add .add-idle{display:inline-flex;align-items:center;gap:8px}
 
 .ax-empty{margin:0;padding:36px 24px;border:2px dashed #c3cfdc;border-radius:24px;background:#ffffff;text-align:center;font-size:16px;line-height:1.55;color:#3d4b5b}

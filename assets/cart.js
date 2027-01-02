@@ -48,17 +48,6 @@
     save();
   }
 
-  function message() {
-    var lines = ['Hi TeleStore, I would like to order:'];
-    items.forEach(function (it) {
-      var now = priceNow(it);
-      lines.push('- ' + it.qty + ' x ' + it.name + (it.detail ? ' (' + it.detail + ')' : '') +
-        (now.onSale ? ', special sale price ' + window.TSLib.rupees(now.priceLkr) : ''));
-    });
-    lines.push('', 'Please send me the total bill.');
-    return lines.join('\n');
-  }
-
   function el(tag, attrs, text) {
     var e = document.createElement(tag);
     for (var k in attrs) e.setAttribute(k, attrs[k]);
@@ -104,6 +93,9 @@
       // the line's price, shown in the panel only; lines saved before prices were kept have none
       var now = priceNow(it);
       if (now.priceLkr !== null) info.appendChild(el('span', { class: 'cart-price' }, window.TSLib.rupees(now.priceLkr)));
+      // today's Stock status, when the customer should know: Pre-order or Out of stock
+      var stock = window.TSLib.cartStock(it, window.TS);
+      if (stock) info.appendChild(el('span', { class: 'cart-stock' + (stock === 'Out of stock' ? ' cart-stock--out' : '') }, stock));
       var qty = el('div', { class: 'cart-qty' });
       var minus = el('button', { type: 'button', 'aria-label': 'One less ' + it.name }, '−');
       var plus = el('button', { type: 'button', 'aria-label': 'One more ' + it.name }, '+');
@@ -119,7 +111,7 @@
     });
     var empty = !items.length;
     panel.querySelector('.cart-foot').hidden = empty;
-    sendBtn.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(message());
+    sendBtn.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(window.TSLib.orderMessage(items, window.TS));
   }
 
   function open() {

@@ -81,7 +81,7 @@ The page for one phone or accessory, at its own address, showing its photos, des
 _Avoid_: detail page, PDP
 
 **Product card**:
-The small tile that shows one Product in a list: its main photo (or, without one, the drawn phone or the accessory's icon), name, the Default choice's price, a link to its Product page and Add to cart. Every page that lists Products shows the same Product card.
+The small tile that shows one Product in a list: its main photo (or, without one, the drawn phone or the accessory's icon), name, the Default choice's price, a link to its Product page and Add to cart. An Out of stock Product's card says so in place of Add to cart, and a Pre-order Product's button says Pre-order. Every page that lists Products to buy shows the same Product card; the sliding row of phones on a Phone brand page and "More from" on a Product page are not Product cards.
 _Avoid_: tile, listing, item card
 
 **Highlight**:
@@ -105,7 +105,7 @@ The colour, storage and option a Product page opens with: the first of each, in 
 _Avoid_: default configuration, preset
 
 **Stock status**:
-Whether a product can be bought now: In stock, Out of stock or Pre-order. Set by hand, with no quantities.
+Whether a Product can be bought now: In stock, Out of stock or Pre-order. A Pre-order Product can be ordered now but the customer waits for it, and the Cart says so; an Out of stock Product stays in the lists but cannot be added to the Cart. Set by hand, with no quantities.
 _Avoid_: availability, inventory
 
 **Product**:
