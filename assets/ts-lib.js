@@ -233,15 +233,16 @@
 
   /* ---------- Stock status ----------
      What each Stock status (GLOSSARY.md) means to a customer: its name, and the words on the
-     button that adds the Product to the Cart. Out of stock has no button. */
+     button that adds the Product to the Cart (addSay: the same for screen readers, with the
+     Product's name). Out of stock has no button. */
   var STOCK = {
-    'in-stock': { label: 'In stock', addLabel: 'Add to cart' },
-    'pre-order': { label: 'Pre-order', addLabel: 'Pre-order' },
-    'out-of-stock': { label: 'Out of stock', addLabel: '' }
+    'in-stock': { label: 'In stock', addLabel: 'Add to cart', addSay: 'Add {name} to cart' },
+    'pre-order': { label: 'Pre-order', addLabel: 'Pre-order', addSay: 'Pre-order {name}' },
+    'out-of-stock': { label: 'Out of stock', addLabel: '', addSay: '' }
   };
   function stockStatus(p) {
     var s = STOCK[p.stock] || STOCK['in-stock'];
-    return { label: s.label, addLabel: s.addLabel, canAdd: !!s.addLabel, soldOut: !s.addLabel };
+    return { label: s.label, addLabel: s.addLabel, addSay: s.addSay, canAdd: !!s.addLabel, soldOut: !s.addLabel };
   }
 
   function productCard(p, ts, today) {
@@ -258,7 +259,7 @@
       href: productHref(p),
       price: d.price, oldPrice: d.oldPrice, priceLkr: d.priceLkr, cart: line,
       canAdd: stock.canAdd, soldOut: stock.soldOut, addLabel: stock.addLabel,
-      addSay: p.stock === 'pre-order' ? 'Pre-order ' + line.name : 'Add ' + line.name + ' to cart',
+      addSay: stock.addSay.replace('{name}', function () { return line.name; }),
       photo: photo,
       isPhone: phone && !photo && look.shape !== 'fold', isFold: phone && !photo && look.shape === 'fold', isIcon: !phone && !photo,
       icon: phone ? '' : (ICONS[p.icon] || ICONS.charger),
@@ -294,12 +295,15 @@
     ].filter(function (r) { return r.cards.length; });
   }
 
+  // the Product a saved Cart line is for (its id is slug|choice, see cartLine), if still listed
+  function productOf(item, ts) { return find(ts.products, String(item.id).split('|')[0]); }
+
   // today's price for a saved Cart line ({ id, price }), so a Special sale that starts or ends is
   // followed. An accessory has one price for every choice whenever it can be on sale; anything else
   // keeps the price it was saved with.
   function cartPrice(item, ts, today) {
     if (!isPrice(item.price)) return { priceLkr: null, onSale: false };   // its choice had no price
-    var p = find(ts.products, String(item.id).split('|')[0]);
+    var p = productOf(item, ts);
     var usual = p && p.kind === 'accessory' && onePrice(p) ? lowestPrice(p) : null;
     var sale = usual === null ? null : saleFor(p, usual, today);
     if (sale !== null) return { priceLkr: sale, onSale: true };
@@ -309,7 +313,7 @@
   // what the Cart says beside a saved line about today's Stock status: nothing when it is in stock,
   // or when its Product is no longer listed
   function cartStock(item, ts) {
-    var p = find(ts.products, String(item.id).split('|')[0]);
+    var p = productOf(item, ts);
     return p && p.stock !== 'in-stock' && STOCK[p.stock] ? STOCK[p.stock].label : '';
   }
 

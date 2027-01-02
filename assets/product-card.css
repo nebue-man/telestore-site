@@ -50,7 +50,7 @@
   .pc-warranty{padding:2px 8px;font-size:11px}
   .pc-add,.pc-out{font-size:13px}
 
-  /* .pc-rows: one wide card per row, the picture beside the details */
+  /* .pc-rows: wide cards, the picture beside the details */
   .pc-rows .pc{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:16px;padding:16px;border-radius:24px;align-items:start}
   .pc-rows .pc-art{grid-row:1 / span 4;height:96px}
   .pc-rows .pc-art svg{width:48px;height:48px}

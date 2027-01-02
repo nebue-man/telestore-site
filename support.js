@@ -76,7 +76,7 @@
     '</article>'
   ].join('');
   let cardTpl;
-  function productCard() {
+  function cardTemplate() {
     if (!cardTpl) { cardTpl = document.createElement('template'); cardTpl.innerHTML = PRODUCT_CARD; }
     return cardTpl.content.childNodes;
   }
@@ -104,7 +104,7 @@
         continue;
       }
       if (tag === 'sc-product-card') {
-        build(productCard(), [{ p: lookup(n.getAttribute('value').replace(HOLE, '$1'), scopes) }], out);
+        build(cardTemplate(), [{ p: lookup(n.getAttribute('value').replace(HOLE, '$1'), scopes) }], out);
         continue;
       }
       const el = n.namespaceURI && n.namespaceURI !== 'http://www.w3.org/1999/xhtml'

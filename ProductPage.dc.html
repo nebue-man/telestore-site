@@ -379,7 +379,7 @@ class Component extends DCLogic {
       aboutPhotos: aboutPhotos.map((src, i) => ({ src, alt: p.name + (i === 0 && pick.colour ? ' in ' + pick.colour : '') + ', detail ' + (i + 1) })),
       aboutClass: aboutPhotos.length ? 'pp-about--n' + aboutPhotos.length : 'pp-about--text',
       hasMore: more.length > 0,
-      // the same Product cards as everywhere else (assets/ts-lib.js productCard)
+      // small links built from Product card data (assets/ts-lib.js productCard)
       more: more.map((x) => lib.productCard(x, TS))
     };
   }
