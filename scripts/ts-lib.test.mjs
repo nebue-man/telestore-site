@@ -430,3 +430,9 @@ test('the Cart marks a line only when its Product is on Pre-order or Out of stoc
   const ts = Object.assign({}, TS_FIX, { products: [acc('ready', { stock: 'in-stock' }), acc('wait', { stock: 'pre-order' }), acc('gone', { stock: 'out-of-stock' })] });
   assert.deepEqual(['ready', 'wait', 'gone|Black', 'retired'].map((id) => lib.cartStock({ id }, ts)), ['', 'Pre-order', 'Out of stock', '']);
 });
+
+test('the line under the name is the model for an accessory and the tagline for a phone', () => {
+  assert.equal(lib.productCard(Object.assign({}, CABLE, { model: 'A81', tagline: 'Tough' }), TS_FIX).detail, 'A81');
+  assert.equal(lib.productCard(Object.assign({}, IPHONE, { model: 'X1', tagline: 'So thin' }), TS_FIX).detail, 'So thin');
+  assert.equal(lib.productCard(acc('bare', { model: '', sample: false }), TS_FIX).detail, '');
+});

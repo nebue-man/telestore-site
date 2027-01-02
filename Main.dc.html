@@ -16,6 +16,7 @@
 <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/animated-content.js" defer></script>
 <link rel="stylesheet" href="assets/pill-nav.css">
+<link rel="stylesheet" href="assets/product-card.css">
 <link rel="stylesheet" href="assets/mobile.css">
 <link rel="stylesheet" href="assets/foot-cards.css">
 <script src="assets/foot-cards.js" defer></script>
@@ -92,37 +93,11 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 .chip{min-height:44px;padding:0 20px;border-radius:999px;border:1px solid #dde4ec;background:#ffffff;font:inherit;font-size:15px;font-weight:600;color:#0f1b2d;cursor:pointer;transition:background .2s ease,border-color .2s ease,color .2s ease}
 .chip:hover{border-color:#b6c4d3}
 .chip[aria-pressed="true"]{background:#0f1b2d;border-color:#0f1b2d;color:#ffffff}
-.shop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
-/* card type scale, the same on .ax-card (assets/accessories.css): label 11, name 16, model 13, price 18, tag 12, button 14 */
-.shop-card{display:flex;flex-direction:column;padding:18px;border-radius:24px;background:#ffffff;border:1px solid #e6ebf1;transition:transform .25s ease,box-shadow .25s ease}
-.shop-card[hidden]{display:none}
-.shop-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(15,40,80,.1)}
-.shop-art{display:grid;place-items:center;height:188px;border-radius:16px;background:linear-gradient(160deg,#eaf2fb 0%,#f6f9fd 100%)}
-.shop-art svg{transition:transform .3s ease}
-.shop-card:hover .shop-art svg{transform:scale(1.06)}
-.shop-art{position:relative;overflow:hidden}
-.shop-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;transition:transform .3s ease}
-.shop-card:hover .shop-art img{transform:scale(1.04)}
-.shop-drawn{position:absolute;left:50%;top:50%;width:372px;height:420px;transform:translate(-50%,-50%) scale(.44)}
-.shop-drawn .lens{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 38%,#56708f 0%,#121a28 48%,#05080e 72%);box-shadow:0 0 0 4px rgba(20,28,42,.55),0 0 0 5px rgba(255,255,255,.25)}
-.shop-drawn .big-screen{display:block;width:100%;height:100%}
-.shop-cat{margin:16px 0 0;font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#1d6590}
-.shop-name{margin:6px 0 0;font-size:16px;line-height:1.35;font-weight:600;letter-spacing:-.1px;color:#0f1b2d}
-.shop-link,.shop-link:hover{color:inherit}.shop-link:hover{text-decoration:underline}
-.shop-detail{margin:4px 0 0;font-size:13px;color:#4a5b6e}
-.shop-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:14px}
-.shop-price{font-size:18px;font-weight:700;letter-spacing:-.2px;color:#0f1b2d}
-.shop-badge{padding:3px 9px;border-radius:999px;background:#e3f4ea;color:#17703b;font-size:12px;font-weight:600}
-.shop-add{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:12px;border:0;border-radius:12px;background:#0f1b2d;color:#ffffff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background .2s ease,transform .15s ease}
-.shop-add:hover{background:#1d2e47}
-.shop-add:active{transform:scale(.98)}
-.shop-add.is-added{background:#178a47}
-.add-idle{display:inline-flex;align-items:center;gap:8px}
+.shop-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
 
 /* Highlights: rows of accessories the store picked */
 .hl-row + .hl-row{margin-top:44px}
 .hl-h{margin:0 0 16px;font-size:20px;line-height:1.2;font-weight:700;letter-spacing:-.3px;color:#0f1b2d}
-.shop-out{display:flex;align-items:center;justify-content:center;min-height:44px;margin:12px 0 0;border-radius:12px;background:#fdeaea;color:#a12828;font-size:14px;font-weight:600}
 .hl-all{display:flex;align-items:center;justify-content:center;width:fit-content;min-height:48px;margin:32px auto 0;padding:0 24px;border-radius:12px;border:1px solid #0f1b2d;color:#0f1b2d;font-size:15px;font-weight:600;transition:background .2s ease,color .2s ease}
 .hl-all:hover{background:#0f1b2d;color:#ffffff}
 
@@ -158,7 +133,7 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
 /* three narrow cards: the words on top, the picture below them */
 @media (min-width:761px) and (max-width:1160px){.cat{min-height:400px}.cat-go{margin-top:16px}.cat-photo{width:220px}}
 @media (max-width:760px){.menu{display:none}.wa-btn .wa-label{display:none}.cats{grid-template-columns:1fr}.foot-in{grid-template-columns:1fr 1fr}.sec-h{font-size:30px}.chat-bubble{display:none}}
-@media (max-width:560px){.shop-grid{grid-template-columns:1fr}.shop-art{height:160px}}
+@media (max-width:560px){.shop-grid{grid-template-columns:1fr}}
 </style>
 </helmet>
 <div class="page">
@@ -222,19 +197,11 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
       <sc-for list="{{ highlights }}" as="r" hint-placeholder-count="3">
         <div class="hl-row" role="group" aria-label="{{ r.title }}">
           <h3 class="hl-h">{{ r.title }}</h3>
-          <div class="shop-grid">
+          <ul class="shop-grid pc-rows">
             <sc-for list="{{ r.cards }}" as="p" hint-placeholder-count="4">
-              <article class="shop-card">
-                <div class="shop-art"><sc-if value="{{ p.photo }}" hint-placeholder-val="{{ false }}"><img src="{{ p.photo }}" alt="" loading="lazy"></sc-if><sc-if value="{{ p.noPhoto }}" hint-placeholder-val="{{ true }}"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#2f6aa8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ p.icon }}"></path></svg></sc-if></div>
-                <p class="shop-cat">{{ p.catName }}</p>
-                <h4 class="shop-name"><sc-if value="{{ p.href }}" hint-placeholder-val="{{ true }}"><a class="shop-link" href="{{ p.href }}">{{ p.title }}</a></sc-if><sc-if value="{{ p.placeholder }}" hint-placeholder-val="{{ false }}">{{ p.title }}</sc-if></h4>
-                <p class="shop-detail">{{ p.detail }}</p>
-                <div class="shop-row"><span class="shop-price">{{ p.price }}<sc-if value="{{ p.oldPrice }}" hint-placeholder-val="{{ false }}"> <span class="was"><span class="was-say">Old price </span><s>{{ p.oldPrice }}</s></span></sc-if></span><span class="shop-badge">Warranty</span></div>
-                <sc-if value="{{ p.canAdd }}" hint-placeholder-val="{{ true }}"><button type="button" class="shop-add" data-cart-add data-id="{{ p.cart.id }}" data-name="{{ p.cart.name }}" data-detail="{{ p.cart.detail }}" data-cat="{{ p.cart.cat }}" data-price="{{ p.cart.priceLkr }}" aria-label="{{ p.addSay }}"><span class="add-idle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7zM9 7V6a3 3 0 0 1 6 0v1"></path></svg>{{ p.addLabel }}</span><span class="add-done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Added</span></button></sc-if>
-                <sc-if value="{{ p.soldOut }}" hint-placeholder-val="{{ false }}"><p class="shop-out">Out of stock</p></sc-if>
-              </article>
+              <li><sc-product-card value="{{ p }}"></sc-product-card></li>
             </sc-for>
-          </div>
+          </ul>
         </div>
       </sc-for>
       <a class="hl-all" href="/accessories">View all accessories</a>
@@ -250,25 +217,11 @@ a{color:#1d6590;text-decoration:none}a:hover{color:#155074}
           <button type="button" class="chip" data-filter="{{ c.key }}" aria-pressed="{{ c.pressed }}">{{ c.label }}</button>
         </sc-for>
       </div>
-      <div class="shop-grid">
+      <ul class="shop-grid pc-rows">
         <sc-for list="{{ shopPhones }}" as="p" hint-placeholder-count="8">
-          <article class="shop-card" data-card data-cat="{{ p.chip }}">
-            <div class="shop-art"><sc-if value="{{ p.photo }}" hint-placeholder-val="{{ false }}"><img src="{{ p.photo }}" alt="" loading="lazy"></sc-if><sc-if value="{{ p.isIcon }}" hint-placeholder-val="{{ true }}"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#2f6aa8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ p.icon }}"></path></svg></sc-if><sc-if value="{{ p.isPhone }}" hint-placeholder-val="{{ false }}"><span class="shop-drawn" aria-hidden="true">
-                  <span style="position: absolute; left: 70px; top: 60px; width: 112px; height: 240px; border-radius: 26px; background: {{ p.back }}; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 20px 34px rgba(15,40,80,.2); transform: rotate(-6deg)"><span style="position: absolute; left: 10px; top: 10px; width: 56px; height: 56px; border-radius: 16px; background: rgba(255,255,255,.18)"><span class="lens" style="left: 6px; top: 6px; width: 20px; height: 20px"></span><span class="lens" style="left: 6px; top: 30px; width: 20px; height: 20px"></span></span></span>
-                  <span style="position: absolute; left: 170px; top: 44px; width: 126px; height: 262px; border-radius: 28px; background: #0b1019; padding: 6px; box-shadow: 0 20px 34px rgba(15,40,80,.22); transform: rotate(5deg)"><span class="big-screen" style="border-radius: 22px; background: {{ p.screen }}"></span></span>
-                </span></sc-if><sc-if value="{{ p.isFold }}" hint-placeholder-val="{{ false }}"><span class="shop-drawn" aria-hidden="true">
-                  <span style="position: absolute; left: 40px; top: 70px; width: 100px; height: 230px; border-radius: 22px; background: {{ p.back }}; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 20px 34px rgba(15,40,80,.2); transform: rotate(-5deg)"><span style="position: absolute; left: 10px; top: 10px; width: 30px; height: 56px; border-radius: 12px; background: rgba(255,255,255,.18)"><span class="lens" style="left: 5px; top: 5px; width: 20px; height: 20px"></span><span class="lens" style="left: 5px; top: 30px; width: 20px; height: 20px"></span></span></span>
-                  <span style="position: absolute; left: 130px; top: 54px; width: 200px; height: 250px; border-radius: 24px; background: #0b1019; padding: 6px; box-shadow: 0 20px 34px rgba(15,40,80,.22)"><span class="big-screen" style="border-radius: 18px; background: {{ p.screen }}"></span><span style="position: absolute; left: 50%; top: 6px; bottom: 6px; width: 1px; background: rgba(255,255,255,.14)"></span></span>
-                </span></sc-if></div>
-            <p class="shop-cat">{{ p.chipLabel }}</p>
-            <h3 class="shop-name"><a class="shop-link" href="{{ p.href }}">{{ p.title }}</a></h3>
-            <p class="shop-detail">{{ p.detail }}</p>
-            <div class="shop-row"><span class="shop-price">{{ p.price }}</span><span class="shop-badge">Warranty</span></div>
-            <sc-if value="{{ p.canAdd }}" hint-placeholder-val="{{ true }}"><button type="button" class="shop-add" data-cart-add data-id="{{ p.cart.id }}" data-name="{{ p.cart.name }}" data-detail="{{ p.cart.detail }}" data-cat="{{ p.cart.cat }}" data-price="{{ p.cart.priceLkr }}" aria-label="{{ p.addSay }}"><span class="add-idle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7zM9 7V6a3 3 0 0 1 6 0v1"></path></svg>{{ p.addLabel }}</span><span class="add-done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Added</span></button></sc-if>
-            <sc-if value="{{ p.soldOut }}" hint-placeholder-val="{{ false }}"><p class="shop-out">Out of stock</p></sc-if>
-          </article>
+          <li data-card data-cat="{{ p.chip }}"><sc-product-card value="{{ p }}"></sc-product-card></li>
         </sc-for>
-      </div>
+      </ul>
     </section>
 
   </main>
@@ -329,11 +282,9 @@ class Component extends DCLogic {
     const lib = window.TSLib;
     const PHONE_CHIPS = [['iphone', 'Apple'], ['samsung', 'Samsung'], ['honor', 'Honor'], ['android', 'Other Android']];
     const chipOf = (brand) => ({ apple: 'iphone', samsung: 'samsung', honor: 'honor' })[brand] || 'android';
-    // each card is a Product card (assets/ts-lib.js productCard) plus its filter chip, title and detail line
+    // each is a Product card (assets/ts-lib.js productCard) plus its filter chip
     const shopPhones = window.TS.products.filter(p => p.kind === 'phone' && p.showOnHome).map(p => {
-      const c = lib.productCard(p, window.TS), chip = chipOf(p.brand);
-      return Object.assign(c, { chip, chipLabel: PHONE_CHIPS.find(x => x[0] === chip)[1], title: c.name,
-        detail: p.sample ? '[STORAGE / COLOUR]' : c.cart.detail });
+      return Object.assign(lib.productCard(p, window.TS), { chip: chipOf(p.brand) });
     });
     const chips = (list) => list.map(([key, label], i) => ({ key, label, pressed: i === 0 ? 'true' : 'false' }));
     return {
@@ -346,9 +297,9 @@ class Component extends DCLogic {
       ].map((c, i) => { const t = window.TS.pages.home.departments[i] || {}; return Object.assign(c, { eyebrow: t.eyebrow, title: t.title, desc: t.text }); }),
       // shop sections: placeholders until TeleStore sends real stock, models and prices
       // accessories: the rows of Highlights (assets/ts-lib.js highlightRows)
-      highlights: lib.highlightRows(window.TS).map(r => ({ title: r.title, cards: r.cards.map(c => r.placeholder
-        ? Object.assign({}, c, { placeholder: true, noPhoto: true, catName: 'Coming soon', title: '[SALE PRODUCT]', detail: '[BRAND / MODEL]', price: '[PRICE]', oldPrice: '[OLD PRICE]' })
-        : Object.assign({}, c, { noPhoto: !c.photo, title: c.cart.name, detail: c.model || '[BRAND / MODEL]' })) })),
+      // (level: the card's name sits under the row's own heading)
+      highlights: lib.highlightRows(window.TS).map(r => ({ title: r.title, cards: r.cards.map(c => Object.assign({}, c, { level: 4 }, r.placeholder
+        ? { isIcon: true, brandName: 'Coming soon', name: '[SALE PRODUCT]', detail: '[BRAND / MODEL]', price: '[PRICE]', oldPrice: '[OLD PRICE]' } : {})) })),
       // phones: the phones marked showOnHome in content/products/, filtered by Phone brand
       phoneChips: chips([['all', 'All']].concat(PHONE_CHIPS.filter(([key]) => shopPhones.some(p => p.chip === key)))),
       shopPhones

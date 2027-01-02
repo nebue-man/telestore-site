@@ -18,6 +18,7 @@
 <script src="/assets/animated-content.js" defer></script>
 <link rel="stylesheet" href="/assets/pill-nav.css">
 <link rel="stylesheet" href="/assets/accessories.css">
+<link rel="stylesheet" href="/assets/product-card.css">
 <link rel="stylesheet" href="/assets/mobile.css">
 <link rel="stylesheet" href="/assets/foot-cards.css">
 <script src="/assets/foot-cards.js" defer></script>
@@ -88,10 +89,6 @@ a{text-decoration:none}a:hover{text-decoration:none}
 
 a{color:#1d6590}a:hover{color:#155074}
 /* drawn phones (as on Home), until a phone has photos */
-.ap-drawn{position:absolute;left:50%;top:50%;width:372px;height:420px;transform:translate(-50%,-50%) scale(.36)}
-.ap-drawn .lens{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 38%,#56708f 0%,#121a28 48%,#05080e 72%);box-shadow:0 0 0 4px rgba(20,28,42,.55),0 0 0 5px rgba(255,255,255,.25)}
-.ap-drawn .big-screen{display:block;width:100%;height:100%}
-@media (max-width:760px){.ap-drawn{transform:translate(-50%,-50%) scale(.28)}}
 </style>
 </helmet>
 <div class="page">
@@ -149,21 +146,7 @@ a{color:#1d6590}a:hover{color:#155074}
       <sc-if value="{{ hasItems }}" hint-placeholder-val="{{ true }}">
         <ul class="ax-grid">
           <sc-for list="{{ items }}" as="p" hint-placeholder-count="8">
-          <li><article class="ax-card">
-            <div class="ax-card-art" aria-hidden="true"><sc-if value="{{ p.photo }}" hint-placeholder-val="{{ false }}"><img src="{{ p.photo }}" alt="" loading="lazy"></sc-if><sc-if value="{{ p.isPhone }}" hint-placeholder-val="{{ false }}"><span class="ap-drawn" aria-hidden="true">
-                  <span style="position: absolute; left: 70px; top: 60px; width: 112px; height: 240px; border-radius: 26px; background: {{ p.back }}; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 20px 34px rgba(15,40,80,.2); transform: rotate(-6deg)"><span style="position: absolute; left: 10px; top: 10px; width: 56px; height: 56px; border-radius: 16px; background: rgba(255,255,255,.18)"><span class="lens" style="left: 6px; top: 6px; width: 20px; height: 20px"></span><span class="lens" style="left: 6px; top: 30px; width: 20px; height: 20px"></span></span></span>
-                  <span style="position: absolute; left: 170px; top: 44px; width: 126px; height: 262px; border-radius: 28px; background: #0b1019; padding: 6px; box-shadow: 0 20px 34px rgba(15,40,80,.22); transform: rotate(5deg)"><span class="big-screen" style="border-radius: 22px; background: {{ p.screen }}"></span></span>
-                </span></sc-if><sc-if value="{{ p.isFold }}" hint-placeholder-val="{{ false }}"><span class="ap-drawn" aria-hidden="true">
-                  <span style="position: absolute; left: 40px; top: 70px; width: 100px; height: 230px; border-radius: 22px; background: {{ p.back }}; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 20px 34px rgba(15,40,80,.2); transform: rotate(-5deg)"><span style="position: absolute; left: 10px; top: 10px; width: 30px; height: 56px; border-radius: 12px; background: rgba(255,255,255,.18)"><span class="lens" style="left: 5px; top: 5px; width: 20px; height: 20px"></span><span class="lens" style="left: 5px; top: 30px; width: 20px; height: 20px"></span></span></span>
-                  <span style="position: absolute; left: 130px; top: 54px; width: 200px; height: 250px; border-radius: 24px; background: #0b1019; padding: 6px; box-shadow: 0 20px 34px rgba(15,40,80,.22)"><span class="big-screen" style="border-radius: 18px; background: {{ p.screen }}"></span><span style="position: absolute; left: 50%; top: 6px; bottom: 6px; width: 1px; background: rgba(255,255,255,.14)"></span></span>
-                </span></sc-if></div>
-            <p class="ax-card-meta"><span class="ax-card-brand">{{ p.brandName }}</span></p>
-            <h3 class="ax-card-name"><a class="ax-card-link" href="{{ p.href }}">{{ p.name }}</a></h3>
-            <p class="ax-card-model">{{ p.tagline }}</p>
-            <div class="ax-card-row"><span class="ax-card-price">{{ p.price }}</span><span class="ax-card-warranty">Warranty</span></div>
-            <sc-if value="{{ p.canAdd }}" hint-placeholder-val="{{ true }}"><button type="button" class="ax-add" data-cart-add data-id="{{ p.cart.id }}" data-name="{{ p.cart.name }}" data-detail="{{ p.cart.detail }}" data-cat="{{ p.cart.cat }}" data-price="{{ p.cart.priceLkr }}" aria-label="{{ p.addSay }}"><span class="add-idle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7zM9 7V6a3 3 0 0 1 6 0v1"></path></svg>{{ p.addLabel }}</span><span class="add-done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Added</span></button></sc-if>
-            <sc-if value="{{ p.soldOut }}" hint-placeholder-val="{{ false }}"><p class="ax-out">Out of stock</p></sc-if>
-          </article></li>
+          <li><sc-product-card value="{{ p }}"></sc-product-card></li>
           </sc-for>
         </ul>
       </sc-if>

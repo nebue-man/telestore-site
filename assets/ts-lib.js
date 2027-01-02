@@ -248,11 +248,12 @@
     var d = choice(p, {}, today), photo = d.photo;
     var phone = p.kind === 'phone', look = Object.assign({}, DEFAULT_LOOK, p.look || {});
     var stock = stockStatus(p), line = cartLine(p, {}, ts, today);
+    var model = p.model || (p.sample && !phone ? '[MODEL]' : '');
     return {
       slug: p.slug, name: p.name, brand: p.brand, brandName: brandName(p, ts),
       category: phone ? '' : p.category, catName: phone ? '' : ((find(ts.accessoryCategories, p.category) || {}).name || ''),
-      type: p.type || '', model: p.model || (p.sample && !phone ? '[MODEL]' : ''),
-      tagline: p.tagline || '', isNew: !!p.isNew, rank: look.rank,
+      type: p.type || '', model: model,
+      tagline: p.tagline || '', detail: phone ? p.tagline || '' : model, isNew: !!p.isNew, rank: look.rank,
       colors: (p.colours || []).map(function (c) { return c.hex; }),
       href: productHref(p),
       price: d.price, oldPrice: d.oldPrice, priceLkr: d.priceLkr, cart: line,

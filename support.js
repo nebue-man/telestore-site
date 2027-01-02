@@ -2,7 +2,7 @@
  * TeleStore local preview runtime.
  * A small stand-in for the design canvas runtime: renders the <x-dc> template of each
  * page with the values returned by its Component's renderVals(), supporting
- * {{ path }} holes, <sc-for list as>, <sc-if value>, onClick/onChange handlers,
+ * {{ path }} holes, <sc-for list as>, <sc-if value>, <sc-product-card value>, onClick/onChange handlers,
  * setState and componentDidMount / componentWillUnmount. Every template can also read the shared
  * content as {{ site.* }} (window.TS, from assets/content.js).
  */
@@ -57,6 +57,30 @@
 
   const EVENT_MAP = { onclick: 'click', onchange: 'change', oninput: 'input', onsubmit: 'submit', onmouseenter: 'mouseenter', onmouseleave: 'mouseleave', onkeydown: 'keydown', onfocus: 'focus', onblur: 'blur' };
 
+  // The Product card (GLOSSARY.md), the same in every list: <sc-product-card value="{{ p }}">, where
+  // p is a card from assets/ts-lib.js productCard. Its styles are in assets/product-card.css.
+  const PRODUCT_CARD = [
+    '<article class="pc">',
+    '<div class="pc-art" aria-hidden="true">',
+    '<sc-if value="{{ p.photo }}"><img src="{{ p.photo }}" alt="" loading="lazy"></sc-if>',
+    '<sc-if value="{{ p.isIcon }}"><svg viewBox="0 0 24 24" fill="none" stroke="#2f6aa8" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="{{ p.icon }}"></path></svg></sc-if>',
+    '<sc-if value="{{ p.isPhone }}"><span class="pc-drawn"><span style="position: absolute; left: 70px; top: 60px; width: 112px; height: 240px; border-radius: 26px; background: {{ p.back }}; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 20px 34px rgba(15,40,80,.2); transform: rotate(-6deg)"><span style="position: absolute; left: 10px; top: 10px; width: 56px; height: 56px; border-radius: 16px; background: rgba(255,255,255,.18)"><span class="lens" style="left: 6px; top: 6px; width: 20px; height: 20px"></span><span class="lens" style="left: 6px; top: 30px; width: 20px; height: 20px"></span></span></span><span style="position: absolute; left: 170px; top: 44px; width: 126px; height: 262px; border-radius: 28px; background: #0b1019; padding: 6px; box-shadow: 0 20px 34px rgba(15,40,80,.22); transform: rotate(5deg)"><span class="big-screen" style="border-radius: 22px; background: {{ p.screen }}"></span></span></span></sc-if>',
+    '<sc-if value="{{ p.isFold }}"><span class="pc-drawn"><span style="position: absolute; left: 40px; top: 70px; width: 100px; height: 230px; border-radius: 22px; background: {{ p.back }}; box-shadow: inset 0 0 0 2px rgba(255,255,255,.35), 0 20px 34px rgba(15,40,80,.2); transform: rotate(-5deg)"><span style="position: absolute; left: 10px; top: 10px; width: 30px; height: 56px; border-radius: 12px; background: rgba(255,255,255,.18)"><span class="lens" style="left: 5px; top: 5px; width: 20px; height: 20px"></span><span class="lens" style="left: 5px; top: 30px; width: 20px; height: 20px"></span></span></span><span style="position: absolute; left: 130px; top: 54px; width: 200px; height: 250px; border-radius: 24px; background: #0b1019; padding: 6px; box-shadow: 0 20px 34px rgba(15,40,80,.22)"><span class="big-screen" style="border-radius: 18px; background: {{ p.screen }}"></span><span style="position: absolute; left: 50%; top: 6px; bottom: 6px; width: 1px; background: rgba(255,255,255,.14)"></span></span></span></sc-if>',
+    '</div>',
+    '<p class="pc-meta"><span class="pc-brand">{{ p.brandName }}</span><span class="pc-type">{{ p.type }}</span></p>',
+    '<h3 class="pc-name" aria-level="{{ p.level }}"><a class="pc-link" href="{{ p.href }}">{{ p.name }}</a></h3>',
+    '<p class="pc-detail">{{ p.detail }}</p>',
+    '<div class="pc-row"><span class="pc-price">{{ p.price }}<sc-if value="{{ p.oldPrice }}"> <span class="was"><span class="was-say">Old price </span><s>{{ p.oldPrice }}</s></span></sc-if></span><span class="pc-warranty">Warranty</span></div>',
+    '<sc-if value="{{ p.canAdd }}"><button type="button" class="pc-add" data-cart-add data-id="{{ p.cart.id }}" data-name="{{ p.cart.name }}" data-detail="{{ p.cart.detail }}" data-cat="{{ p.cart.cat }}" data-price="{{ p.cart.priceLkr }}" aria-label="{{ p.addSay }}"><span class="add-idle"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 7h12l-1 13H7zM9 7V6a3 3 0 0 1 6 0v1"></path></svg>{{ p.addLabel }}</span><span class="add-done"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg>Added</span></button></sc-if>',
+    '<sc-if value="{{ p.soldOut }}"><p class="pc-out">Out of stock</p></sc-if>',
+    '</article>'
+  ].join('');
+  let cardTpl;
+  function productCard() {
+    if (!cardTpl) { cardTpl = document.createElement('template'); cardTpl.innerHTML = PRODUCT_CARD; }
+    return cardTpl.content.childNodes;
+  }
+
   // Build a fresh (detached) DOM subtree from template nodes.
   function build(nodes, scopes, out) {
     for (const n of nodes) {
@@ -77,6 +101,10 @@
       }
       if (tag === 'sc-if') {
         if (lookup(n.getAttribute('value').replace(HOLE, '$1'), scopes)) build(n.childNodes, scopes, out);
+        continue;
+      }
+      if (tag === 'sc-product-card') {
+        build(productCard(), [{ p: lookup(n.getAttribute('value').replace(HOLE, '$1'), scopes) }], out);
         continue;
       }
       const el = n.namespaceURI && n.namespaceURI !== 'http://www.w3.org/1999/xhtml'

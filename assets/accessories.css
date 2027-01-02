@@ -91,33 +91,8 @@
 .ax-field select:focus-visible{outline:3px solid #1d6590;outline-offset:2px}
 .ax-count{margin:20px 0 14px;font-size:15px;font-weight:600;color:#55657a}
 
-/* product cards */
+/* the grid of Product cards (assets/product-card.css) */
 .ax-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin:0;padding:0;list-style:none}
-.ax-card{display:flex;flex-direction:column;height:100%;padding:18px;border-radius:24px;background:#ffffff;border:1px solid #e3e8ee;box-shadow:0 10px 30px rgba(15,40,80,.05);transition:transform .25s ease,box-shadow .25s ease}
-.ax-card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(15,40,80,.1)}
-.ax-card-art{display:grid;place-items:center;height:150px;border-radius:16px;background:linear-gradient(160deg,#e3f1fb 0%,#f3f8fd 100%)}
-.ax-card-art svg{width:64px;height:64px;transition:transform .3s ease}
-.ax-card:hover .ax-card-art svg{transform:scale(1.06)}
-/* a Product's photo, when it has one, in place of the icon */
-.ax-card-art{position:relative;overflow:hidden}
-.ax-card-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:12px;transition:transform .3s ease}
-.ax-card:hover .ax-card-art img{transform:scale(1.04)}
-.ax-card-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 0 0;font-size:11px}
-.ax-card-brand{font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#155074}
-.ax-card-type{color:#55657a;text-align:right}
-.ax-card-name{margin:6px 0 0;font-size:16px;line-height:1.35;font-weight:600;letter-spacing:-.1px;color:#0f1b2d}
-.ax-card-link,.ax-card-link:hover{color:inherit}.ax-card-link:hover{text-decoration:underline}
-.ax-card-model{margin:4px 0 0;font-size:13px;color:#55657a}
-.ax-card-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:14px}
-.ax-card-price{font-size:18px;font-weight:700;letter-spacing:-.2px;color:#0f1b2d}
-.ax-card-warranty{padding:3px 9px;border-radius:999px;background:#e3f4ea;color:#17703b;font-size:12px;font-weight:600}
-.ax-add{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin-top:12px;border:0;border-radius:12px;background:#0f1b2d;color:#ffffff;font:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:background-color .2s ease,transform .15s ease}
-.ax-add:hover{background:#1d2e47}
-.ax-add:active{transform:scale(.98)}
-.ax-add:focus-visible{outline:3px solid #1d6590;outline-offset:2px}
-.ax-add.is-added{background:#178a47}
-.ax-out{display:flex;align-items:center;justify-content:center;min-height:44px;margin:12px 0 0;border-radius:12px;background:#fdeaea;color:#a12828;font-size:14px;font-weight:600}
-.ax-add .add-idle{display:inline-flex;align-items:center;gap:8px}
 
 .ax-empty{margin:0;padding:36px 24px;border:2px dashed #c3cfdc;border-radius:24px;background:#ffffff;text-align:center;font-size:16px;line-height:1.55;color:#3d4b5b}
 .ax-empty a{font-weight:700;color:#127a3e}
@@ -166,21 +141,11 @@
   .ax-selects{display:grid;grid-template-columns:1fr 1fr}
   .ax-field select{min-width:0;width:100%}
   .ax-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .ax-card{padding:12px;border-radius:20px}
-  .ax-card-art{height:120px;border-radius:14px}
-  .ax-card-art svg{width:52px;height:52px}
-  .ax-card-meta{flex-direction:column;gap:2px;margin-top:12px;font-size:11px}
-  .ax-card-type{text-align:left}
-  .ax-card-name{font-size:14px}
-  .ax-card-model{font-size:12px}
-  .ax-card-price{font-size:16px}
-  .ax-card-warranty{padding:2px 8px;font-size:11px}
-  .ax-add{font-size:13px}
   .ax-panel{margin-top:20px;padding:28px 20px;border-radius:24px}
   .ax-h2{font-size:26px}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .ax-cat,.ax-brand,.ax-card,.ax-pick,.ax-card-art svg,.ax-card-art img,.ax-hero--brand,.ax-hero--brand h1,.ax-hero--brand .ax-eyebrow,.ax-hero--brand .ax-hero-desc{transition:none}
-  .ax-cat:hover,.ax-brand:hover,.ax-card:hover,.ax-pick:hover{transform:none}
+  .ax-cat,.ax-brand,.ax-pick,.ax-hero--brand,.ax-hero--brand h1,.ax-hero--brand .ax-eyebrow,.ax-hero--brand .ax-hero-desc{transition:none}
+  .ax-cat:hover,.ax-brand:hover,.ax-pick:hover{transform:none}
 }

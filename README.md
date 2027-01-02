@@ -131,6 +131,9 @@ generated, git-ignored outputs:
 - `product/<slug>.html`: one page per Product, from `ProductPage.dc.html`, with the Product's own
   title, description and link-preview picture for WhatsApp, Facebook and search engines.
 
+Every list of Products draws the same Product card: `<sc-product-card value="{{ p }}">`, where `p` comes from
+`productCard` in `assets/ts-lib.js`. Its markup is in `support.js` and its styles in `assets/product-card.css`.
+
 `assets/ts-lib.js` holds the rules the pages and the build share: price labels, opening hours,
 slide dates and phone cards. Images are in `assets/`. Fonts load from Google Fonts.
 

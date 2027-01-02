@@ -1,0 +1,69 @@
+/* The Product card, the same in every list. Drawn by support.js (<sc-product-card>) from
+   assets/ts-lib.js productCard. The list around it sets the columns; a list with .pc-rows shows
+   the picture beside the details on a phone.
+   Type scale: brand 11, name 16, detail 13, price 18, tag 12, button 14. */
+.pc{display:flex;flex-direction:column;height:100%;padding:18px;border-radius:24px;background:#ffffff;border:1px solid #e3e8ee;box-shadow:0 10px 30px rgba(15,40,80,.05);transition:transform .25s ease,box-shadow .25s ease}
+.pc:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(15,40,80,.1)}
+
+/* picture: the photo, else the accessory's icon or the drawn phone */
+.pc-art{position:relative;display:grid;place-items:center;height:188px;overflow:hidden;border-radius:16px;background:linear-gradient(160deg,#eaf2fb 0%,#f6f9fd 100%)}
+.pc-art svg{width:72px;height:72px;transition:transform .3s ease}
+.pc-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;padding:14px;transition:transform .3s ease}
+.pc:hover .pc-art svg{transform:scale(1.06)}
+.pc:hover .pc-art img{transform:scale(1.04)}
+.pc-drawn{position:absolute;left:50%;top:50%;width:372px;height:420px;transform:translate(-50%,-50%) scale(.44)}
+.pc-drawn .lens{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 38%,#56708f 0%,#121a28 48%,#05080e 72%);box-shadow:0 0 0 4px rgba(20,28,42,.55),0 0 0 5px rgba(255,255,255,.25)}
+.pc-drawn .big-screen{display:block;width:100%;height:100%}
+
+.pc-meta{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:16px 0 0;font-size:11px}
+.pc-brand{font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:#155074}
+.pc-type{color:#55657a;text-align:right}
+.pc-name{margin:6px 0 0;font-size:16px;line-height:1.35;font-weight:600;letter-spacing:-.1px;color:#0f1b2d}
+.pc-link,.pc-link:hover{color:inherit}
+.pc-link[href]:hover{text-decoration:underline}
+.pc-detail{margin:4px 0 0;font-size:13px;color:#55657a}
+.pc-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:14px}
+.pc-price{font-size:18px;font-weight:700;letter-spacing:-.2px;color:#0f1b2d;white-space:nowrap}
+.pc-warranty{padding:3px 9px;border-radius:999px;background:#e3f4ea;color:#17703b;font-size:12px;font-weight:600}
+
+/* the button, or Out of stock in its place */
+.pc-add,.pc-out{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:12px 0 0;border:0;border-radius:12px;font:inherit;font-size:14px;font-weight:600}
+.pc-add{background:#0f1b2d;color:#ffffff;cursor:pointer;transition:background-color .2s ease,transform .15s ease}
+.pc-add:hover{background:#1d2e47}
+.pc-add:active{transform:scale(.98)}
+.pc-add:focus-visible{outline:3px solid #1d6590;outline-offset:2px}
+.pc-add.is-added{background:#178a47}
+.pc-add .add-idle{display:inline-flex;align-items:center;gap:8px}
+.pc-out{background:#fdeaea;color:#a12828}
+
+/* ---------- phone: two cards side by side ---------- */
+@media (max-width:760px){
+  .pc{padding:12px;border-radius:20px}
+  .pc-art{height:120px;border-radius:14px}
+  .pc-art svg{width:52px;height:52px}
+  .pc-drawn{transform:translate(-50%,-50%) scale(.28)}
+  .pc-meta{flex-direction:column;gap:2px;margin-top:12px}
+  .pc-type{text-align:left}
+  .pc-name{font-size:14px}
+  .pc-detail{font-size:12px}
+  .pc-price{font-size:16px}
+  .pc-warranty{padding:2px 8px;font-size:11px}
+  .pc-add,.pc-out{font-size:13px}
+
+  /* .pc-rows: one wide card per row, the picture beside the details */
+  .pc-rows .pc{display:grid;grid-template-columns:96px minmax(0,1fr);column-gap:16px;padding:16px;border-radius:24px;align-items:start}
+  .pc-rows .pc-art{grid-row:1 / span 4;height:96px}
+  .pc-rows .pc-art svg{width:48px;height:48px}
+  .pc-rows .pc-drawn{transform:translate(-50%,-50%) scale(.24)}
+  .pc-rows .pc-meta{flex-direction:row;gap:8px;margin-top:2px}
+  .pc-rows .pc-name{margin-top:4px;font-size:15px}
+  .pc-rows .pc-detail{font-size:13px}
+  .pc-rows .pc-row{padding-top:8px}
+  .pc-rows .pc-price{font-size:17px}
+  .pc-rows .pc-add,.pc-rows .pc-out{grid-column:1 / -1;font-size:14px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .pc,.pc-art svg,.pc-art img,.pc-add{transition:none}
+  .pc:hover{transform:none}
+}
